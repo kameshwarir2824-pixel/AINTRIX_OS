@@ -1,0 +1,13 @@
+**
+!apps/
+!apps/aintrix_os/
+!apps/aintrix_os/**
+**/__pycache__
+**/*.pyc
+!infra/
+!infra/docker/
+!infra/docker/Dockerfile
+
+!frontend/
+!frontend/styles/
+!frontend/styles/tokens.css

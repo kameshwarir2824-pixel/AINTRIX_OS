@@ -1,0 +1,29 @@
+name: aintrix-phase1-pdfkit
+
+x-trial: &trial
+  image: aintrix-local/erpnext:phase1-pdfkit
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.phase1-pdfkit
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-pdfkit.localhost
+    ports: !override
+      - "127.0.0.1:18086:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_PDFKIT_DB_SECRET_FILE:?Set an absolute security-candidate-only database secret file}
+
+
+
+

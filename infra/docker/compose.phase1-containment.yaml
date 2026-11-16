@@ -1,0 +1,28 @@
+name: aintrix-phase1-containment
+
+x-trial: &trial
+  image: aintrix-local/erpnext:phase1-containment
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.phase1-containment
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-containment.localhost
+    ports: !override
+      - "127.0.0.1:18085:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_CONTAINMENT_DB_SECRET_FILE:?Set an absolute security-candidate-only database secret file}
+
+
+

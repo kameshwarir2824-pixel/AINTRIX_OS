@@ -1,0 +1,5 @@
+FROM aintrix-local/erpnext:phase1-containment
+
+COPY --chown=frappe:frappe apps/aintrix_os/aintrix_os/pdf_policy.py apps/aintrix_os/aintrix_os/pdf_policy.py
+COPY infra/docker/frappe-16.56.0-pdf-options.patch /tmp/frappe-pdf-options.patch
+RUN git -C /home/frappe/frappe-bench/apps/frappe apply /tmp/frappe-pdf-options.patch

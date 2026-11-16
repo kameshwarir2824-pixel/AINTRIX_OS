@@ -1,0 +1,4 @@
+FROM aintrix-local/erpnext:phase1-security-release
+
+COPY infra/docker/frappe-16.56.0-chromium-denial.patch /tmp/frappe-chromium-denial.patch
+RUN git -C /home/frappe/frappe-bench/apps/frappe apply /tmp/frappe-chromium-denial.patch

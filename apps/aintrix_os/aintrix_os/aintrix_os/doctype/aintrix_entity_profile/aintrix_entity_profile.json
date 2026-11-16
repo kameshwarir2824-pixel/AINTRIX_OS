@@ -1,0 +1,19 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Entity Profile",
+  "module": "Aintrix OS",
+  "autoname": "field:entity_code",
+  "field_order": ["company", "entity_code", "registered_name", "registration_reference", "inactive"],
+  "fields": [
+    {"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Company", "reqd": 1, "unique": 1, "in_list_view": 1},
+    {"fieldname": "entity_code", "label": "Entity Code", "fieldtype": "Data", "reqd": 1, "unique": 1, "in_list_view": 1},
+    {"fieldname": "registered_name", "label": "Registered Name", "fieldtype": "Data", "in_standard_filter": 1},
+    {"fieldname": "registration_reference", "label": "Registration Reference", "fieldtype": "Data"},
+    {"fieldname": "inactive", "label": "Inactive Registry Profile", "fieldtype": "Check", "default": "0", "in_standard_filter": 1}
+  ],
+  "permissions": [],
+  "allow_rename": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

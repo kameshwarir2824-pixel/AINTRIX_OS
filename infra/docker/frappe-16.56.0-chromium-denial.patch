@@ -1,0 +1,128 @@
+--- a/frappe/utils/print_utils.py
++++ b/frappe/utils/print_utils.py
+@@ -344,121 +344,13 @@
+ 
+ 
+ def find_or_download_chromium_executable():
+-	"""Finds the Chromium executable or downloads if not found."""
+-	import platform
+-	import shutil
+-	from pathlib import Path
+-
+-	import click
+-
+-	if chromium_path := shutil.which(frappe.get_common_site_config().get("chromium_path", "")):
+-		return chromium_path
+-
+-	bench_path = frappe.utils.get_bench_path()
+-	"""Determine the path to the Chromium executable."""
+-	chromium_dir = os.path.join(bench_path, "chromium")
+-
+-	platform_name = platform.system().lower()
+-
+-	if platform_name not in ["linux", "darwin", "windows"]:
+-		click.echo(f"Unsupported platform: {platform_name}")
+-
+-	executable_name = EXECUTABLE_PATHS.get(platform_name)
+-
+-	# Construct the full path to the executable
+-	exec_path = Path(chromium_dir).joinpath(*executable_name)
+-	if not exec_path.exists():
+-		click.echo("Chromium is not available. downloading...")
+-		download_chromium()
+-	else:
+-		make_chromium_executable(str(exec_path))
+-
+-	if not exec_path.exists():
+-		click.echo("Error while downloading chrome")
+-
+-	return str(exec_path)
++	"""Deny Chromium execution and installation in the local containment image."""
++	raise RuntimeError("Chromium PDF rendering is disabled in this Phase 1 image.")
+ 
+ 
+ def download_chromium():
+-	import platform
+-	import shutil
+-	import zipfile
+-
+-	import click
+-	import requests
+-
+-	bench_path = frappe.utils.get_bench_path()
+-	"""Download and extract Chromium for the specific version at the bench level."""
+-	chromium_dir = os.path.join(bench_path, "chromium")
+-
+-	# Remove old Chromium directory if it exists
+-	if os.path.exists(chromium_dir):
+-		click.echo("Removing old Chromium directory...")
+-		shutil.rmtree(chromium_dir, ignore_errors=True)
+-
+-	os.makedirs(chromium_dir, exist_ok=True)
+-
+-	download_url = get_chromium_download_url()
+-	file_name = os.path.basename(download_url)
+-	zip_path = os.path.join(chromium_dir, file_name)
+-
+-	try:
+-		click.echo(f"Downloading Chromium from {download_url}...")
+-		# playwright's requires a user agent
+-		headers = {"User-Agent": "Wget/1.21.1"}
+-		with requests.get(download_url, stream=True, timeout=(10, 60), headers=headers) as r:
+-			r.raise_for_status()  # Raise an error for bad status codes
+-			total_size = int(r.headers.get("content-length", 0))  # Get total file size
+-			bar = click.progressbar(length=total_size, label="Downloading Chromium")
+-			with open(zip_path, "wb") as f:
+-				for chunk in r.iter_content(chunk_size=65536):
+-					f.write(chunk)
+-					bar.update(len(chunk))
+-
+-		click.echo("Extracting Chromium...")
+-		with zipfile.ZipFile(zip_path, "r") as zip_ref:
+-			zip_ref.extractall(chromium_dir)
+-
+-		if os.path.exists(zip_path):
+-			os.remove(zip_path)
+-
+-		# There should be only one directory
+-		# Ensure the correct directory is renamed
+-		extracted = os.listdir(chromium_dir)[0]
+-		executable_path = EXECUTABLE_PATHS[platform.system().lower()]
+-		chrome_folder_name = executable_path[0]
+-
+-		if extracted != chrome_folder_name:
+-			extracted_dir = os.path.join(chromium_dir, extracted)
+-			renamed_dir = os.path.join(chromium_dir, chrome_folder_name)
+-			if os.path.exists(extracted_dir):
+-				click.echo(f"Renaming {extracted_dir} to {renamed_dir}")
+-				os.rename(extracted_dir, renamed_dir)
+-			else:
+-				raise RuntimeError(f"Failed to rename extracted directory. Expected {chrome_folder_name}.")
+-			if os.path.exists(renamed_dir):
+-				executable_shell = os.path.join(renamed_dir, "chrome-headless-shell")
+-				if os.path.exists(executable_shell):
+-					os.rename(executable_shell, os.path.join(renamed_dir, "headless_shell"))
+-				else:
+-					raise RuntimeError("Failed to rename executable. Expected chrome-headless-shell.")
+-			# Make the `headless_shell` executable
+-			exec_path = os.path.join(renamed_dir, executable_path[1])
+-			make_chromium_executable(exec_path)
+-
+-		click.echo(f"Chromium is ready to use at: {chromium_dir}")
+-	except requests.Timeout:
+-		click.echo("Download timed out. Check your internet connection.")
+-		raise RuntimeError("Download timed out.")
+-	except requests.ConnectionError:
+-		click.echo("Failed to connect to Chromium download server.")
+-		raise RuntimeError("Connection error.")
+-	except requests.RequestException as e:
+-		click.echo(f"Failed to download Chromium: {e}")
+-		raise RuntimeError(f"Failed to download Chromium: {e}")
+-	except zipfile.BadZipFile as e:
+-		click.echo(f"Failed to extract Chromium: {e}")
+-		raise RuntimeError(f"Failed to extract Chromium: {e}")
++	"""Deny Chromium execution and installation in the local containment image."""
++	raise RuntimeError("Chromium PDF rendering is disabled in this Phase 1 image.")
+ 
+ 
+ def get_chromium_download_url():

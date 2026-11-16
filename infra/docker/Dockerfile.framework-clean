@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+FROM aintrix-local/erpnext:phase1-trial-base
+
+WORKDIR /home/frappe/frappe-bench
+RUN mv apps/frappe /tmp/baseline-frappe \
+    && git clone --depth 1 --branch v16.56.0 https://github.com/frappe/frappe.git apps/frappe \
+    && test "$(git -C apps/frappe rev-parse HEAD)" = 49789a1711d4dde2be9c6888efe35651465f4b64 \
+    && rm -rf /tmp/baseline-frappe
+RUN env/bin/python -m pip install --no-cache-dir -e apps/frappe \
+    && env/bin/python -m pip check \
+    && env/bin/python -c 'import frappe, erpnext, aintrix_os, PIL, jwt; print(frappe.__version__, erpnext.__version__, PIL.__version__, jwt.__version__)'
+RUN --mount=type=cache,target=/home/frappe/.cache/yarn,uid=1000,gid=1000,sharing=locked yarn --cwd apps/frappe install --frozen-lockfile \
+    && mkdir -p sites/assets \
+    && printf '%s\n' frappe erpnext aintrix_os > sites/apps.txt \
+    && bench build --production \
+    && mv assets /tmp/baseline-assets \
+    && mv sites/assets assets \
+    && rm -rf /tmp/baseline-assets

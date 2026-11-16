@@ -1,0 +1,25 @@
+name: aintrix-framework-clean
+
+x-trial: &trial
+  image: aintrix-local/erpnext:frappe-16.56.0-clean
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.framework-clean
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-clean.localhost
+    ports: !override
+      - "127.0.0.1:18082:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_CLEAN_DB_SECRET_FILE:?Set an absolute clean-candidate-only database secret file}

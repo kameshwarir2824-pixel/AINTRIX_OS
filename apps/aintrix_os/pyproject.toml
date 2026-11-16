@@ -1,0 +1,16 @@
+[project]
+name = "aintrix_os"
+version = "0.1.0"
+description = "AINTRIX OS Frappe application foundation"
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["aintrix_os*"]
+
+[tool.setuptools.package-data]
+aintrix_os = ["modules.txt", "patches.txt"]

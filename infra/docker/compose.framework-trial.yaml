@@ -1,0 +1,25 @@
+name: aintrix-framework-trial
+
+x-trial: &trial
+  image: aintrix-local/erpnext:frappe-16.56.0-trial
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.framework-trial
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-trial.localhost
+    ports: !override
+      - "127.0.0.1:18081:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_TRIAL_DB_SECRET_FILE:?Set an absolute trial-only database secret file}

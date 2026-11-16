@@ -1,0 +1,4 @@
+ARG ALIGNED_BASE=aintrix-local/erpnext:phase1-patched
+FROM ${ALIGNED_BASE}
+WORKDIR /home/frappe/frappe-bench
+COPY --chown=frappe:frappe apps/aintrix_os/aintrix_os/site_security.py apps/aintrix_os/aintrix_os/site_security.py

@@ -1,0 +1,30 @@
+name: aintrix-phase2
+
+x-trial: &trial
+  image: aintrix-local/erpnext:phase2
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.phase2
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-phase2.localhost
+    ports: !override
+      - "127.0.0.1:18087:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_PHASE2_DB_SECRET_FILE:?Set an absolute Phase 2-only database secret file}
+
+
+
+
+

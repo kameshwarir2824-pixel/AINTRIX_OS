@@ -1,0 +1,30 @@
+# Backup and isolated restore
+
+Use a Linux-container engine at the pinned baseline. Run a synthetic restore drill against the development site only. The separate name uses a different DB and is outside the fixed frontend route. Record elapsed time between starting the recovery and successful verification, alongside artifact sizes and any errors.
+
+```sh
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix.localhost execute aintrix_os.smoke.seed
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix.localhost backup --with-files --compress
+docker compose -f infra/docker/compose.yaml exec backend ls -l sites/aintrix.localhost/private/backups
+```
+
+Select the matching database, public files, private files and site configuration artifacts from the backup output. Copy the complete backup set with `docker compose -f infra/docker/compose.yaml cp backend:/home/frappe/frappe-bench/sites/aintrix.localhost/private/backups/. <private-backup-directory>`. Use a restricted directory outside OneDrive. Site configuration contains secrets and must be protected alongside the backups.
+
+Create a fresh disposable site, then restore the source snapshot into that site. Bench prompts for the local database root password when needed. Substitute the actual filenames reported by the backup command and use absolute container paths.
+
+```sh
+docker compose -f infra/docker/compose.yaml exec backend bench new-site aintrix-restore.localhost --db-host db --mariadb-user-host-login-scope '%'
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix-restore.localhost restore /home/frappe/frappe-bench/sites/aintrix.localhost/private/backups/<timestamp>-database.sql.gz --with-public-files /home/frappe/frappe-bench/sites/aintrix.localhost/private/backups/<timestamp>-files.tgz --with-private-files /home/frappe/frappe-bench/sites/aintrix.localhost/private/backups/<timestamp>-private-files.tgz
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix-restore.localhost disable-scheduler
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix-restore.localhost migrate
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix-restore.localhost list-apps
+docker compose -f infra/docker/compose.yaml exec backend bench --site aintrix-restore.localhost execute aintrix_os.smoke.verify
+```
+
+Verify the app list, both File records and the exact bytes of the public and private fixtures. For recovery involving encrypted Frappe fields, securely recover the source encryption key into the target while retaining the target DB connection and site identity. The synthetic drill does not exercise encrypted fields. If restore fails, preserve the source and inspect backup completeness, compatible versions and disposable-site logs. After capturing evidence, check the name and use `bench drop-site aintrix-restore.localhost` from the backend with confirmation.
+
+The 15 November 2026 local drill restored the synthetic database and both file archives, migrated the target, and verified both fixture records and file contents in 111.1 seconds. The disposable site was retained with its scheduler disabled.
+
+For the [aligned candidate](../engineering/phase-1-aligned-candidate.md), create the recovery site on a dedicated schema using the isolated Compose network scope. Use actual filenames from Bench backup output because file archives may be plain TAR. Compare records and exact file bytes after restoring under the tested image.
+
+The [Phase 1 security candidate](../engineering/phase-1-security-candidate.md) uses an independent rollback checkpoint and an unpublished recovery site. Rollback stops only the security project. Use the matching pre-change image and backup in separate recovery and keep the previous renderer off any promoted endpoint.

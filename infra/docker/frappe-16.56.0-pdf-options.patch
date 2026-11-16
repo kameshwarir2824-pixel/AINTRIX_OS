@@ -1,0 +1,19 @@
+--- a/frappe/utils/pdf.py
++++ b/frappe/utils/pdf.py
+@@ -113,8 +113,16 @@
+ 	:param smart_shrinking: scale content that is wider than the page down to fit it, instead of
+ 	        clipping the overflow.
+ 	"""
++	from aintrix_os.pdf_policy import PRESENTATION, validate_pdf_options
++
++	options = validate_pdf_options({} if options is None else options)
+ 	html = scrub_urls(html)
+ 	html, options = prepare_options(html, options)
++	try:
++		validate_pdf_options({key: options[key] for key in PRESENTATION & options.keys()}, presentation_only=True)
++	except Exception:
++		cleanup(options)
++		raise
+ 
+ 	options.update({"disable-javascript": "", "disable-local-file-access": ""})
+ 

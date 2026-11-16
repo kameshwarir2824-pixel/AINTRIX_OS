@@ -1,0 +1,26 @@
+name: aintrix-phase1-aligned
+
+x-trial: &trial
+  image: aintrix-local/erpnext:phase1-evaluation
+
+services:
+  configurator:
+    <<: *trial
+    build:
+      dockerfile: infra/docker/Dockerfile.phase1-aligned
+  backend: *trial
+  frontend:
+    <<: *trial
+    environment:
+      FRAPPE_SITE_NAME_HEADER: aintrix-aligned.localhost
+    ports: !override
+      - "127.0.0.1:18083:8080"
+  websocket: *trial
+  queue-short: *trial
+  queue-long: *trial
+  scheduler: *trial
+
+secrets:
+  db-root:
+    file: ${AINTRIX_ALIGNED_DB_SECRET_FILE:?Set an absolute aligned-candidate-only database secret file}
+
