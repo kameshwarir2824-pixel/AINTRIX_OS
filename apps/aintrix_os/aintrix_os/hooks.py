@@ -12,6 +12,10 @@ doctype_js = {"Company": "public/js/company_registry.js"}
 before_request = ["aintrix_os.lab_pdf.set_lab_pdf_origin"]
 app_include_css = ["/assets/aintrix_os/css/registry.css"]
 
+override_whitelisted_methods = {
+    "frappe.desk.reportview.export_query": "aintrix_os.registry_export.export_query",
+}
+
 doc_events = {
     "File": {"before_validate": "aintrix_os.registry_files.require_private_registry_file"},
 }

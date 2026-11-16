@@ -191,3 +191,20 @@ Changed infra/scripts/check_phase2_desk.cjs and these records only. Revert the n
 Positive create and edit in Desk remain BLOCKED. No disposable browser-routed site was used. The current frontend pins requests to the baseline site and the registry controller intentionally disallows deletion. The existing baseline was not used for successful profile creation or editing.
 
 Native Report Builder background export remains BLOCKED. Installed reportview.py enqueues before the worker performs the export, and desk/utils.py creates a private File and sends a download link by email. Runtime job initiation, status, and artifact tests remain incomplete. This result is separate from the tested synchronous Data Export and Report Builder downloads. Phase 2 engineering and development acceptance remain blocked and ADR-0002 remains pending.
+
+## Isolated workflow and background export closeout
+
+The Phase 2 synthetic lab **passes the engineering checks**. Phase 2 acceptance remains **BLOCKED** pending ADR-0002 and authorized owner review. Organizational provisioning and real entity onboarding remain outside the lab grant.
+
+| Check | Observed result |
+| --- | --- |
+| Disposable site isolation | A fresh site, `aintrix-phase2-workflow.localhost`, used a database name distinct from the baseline. A separate NGINX frontend published only `127.0.0.1:18088` and pinned the Frappe site header. Playwright confirmed the Desk boot site and an empty registry before creating records. |
+| Desk create and edit | Playwright saved a synthetic Company and linked profile in Desk, rejected an invalid identifier, reopened the profile, saved and reopened a registered-name edit, and verified the change in the timeline. Requests through the authenticated browser context rejected both immutable-field changes and a read confirmed the original identifiers. |
+| Queue initiation | On the installed native path, the restricted user received HTTP 200 and a long-queue job was created before the worker denied it. The AINTRIX override now checks registry read and export permission before enqueue. The restricted user and Guest received HTTP 403 and the job list stayed unchanged. Administrator received the queue confirmation. |
+| Queue and file | The long worker finished the Administrator job. The authorized CSV contained the selected synthetic profile and excluded a second fixture. The result was an Administrator-owned private File. Administrator read the finished job and downloaded the result. Restricted and Guest sessions were denied the job list and direct status, File metadata, and download. |
+| Mail isolation | The disposable site's `mute_emails` flag was verified through Frappe. Its Email Queue stayed empty after the positive and negative requests. The private artifact URL used by native notification was exercised directly. |
+| Baseline regressions | All 12 Bench tests and the existing Playwright Desk runner passed after the rebuild. PDFKit option protection, Chromium launch denial, Compose loopback publication, and the disabled built-in MCP state passed. The baseline registry still contained exactly DMA, DMB and DMG. |
+
+The workflow runners are `infra/scripts/check_phase2_workflow.cjs` and `infra/scripts/check_phase2_background_export.cjs`. Use local Playwright and Chrome with `NODE_PATH` pointing to the Playwright install and `AINTRIX_PHASE2_SECRET_DIR` pointing to the private lab directory. The workflow expects an empty registry on the disposable site and a locally generated `workflow-admin` credential. The export check expects the saved WTV profile, an excluded WSC fixture, the restricted synthetic Desk user, and mail muted. Give any rerun of the create workflow a fresh database. Keep the baseline frontend pinned to port 18087.
+
+The export permission change uses the existing Report Builder endpoint and retains the framework worker's permission checks. It adds no schema or stored policy. To roll back, revert the override hook and module, rebuild the Phase 2 image, recreate its application services, and clear the affected site caches. Preserve the named volumes. No restore or dependency rescan was run for this change.

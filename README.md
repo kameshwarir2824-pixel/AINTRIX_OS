@@ -4,7 +4,7 @@ AINTRIX OS is an enterprise operating system for managing group entities, ventur
 
 ## Development status
 
-- [Phase 0](docs/engineering/phase-0-acceptance.md) records the requirements reconciliation, architecture decisions, and engineering foundation.
+- [Phase 0](docs/engineering/phase-0-acceptance.md) was accepted on 15 November 2026 and records the requirements reconciliation, architecture decisions, and engineering foundation.
 - [Phase 1](docs/engineering/phase-1-acceptance.md) is engineering-complete for isolated synthetic-data evaluation. [ADR-0001](docs/decisions/ADR-0001-technology-stack.md) approves the local ERPNext and Frappe v16 stack with Python, MariaDB, Redis, and Docker Compose. Final independent security review is deferred to Phase 15.
 - [Phase 2](docs/engineering/phase-2-acceptance.md) implements a synthetic entity registry linked to native ERPNext Companies. See the acceptance record for current verification and the [ADR-0002 decision request](docs/decisions/phase-2-adr-0002-decision-request.md) for pending governance decisions. Phase 2 acceptance remains blocked.
 
