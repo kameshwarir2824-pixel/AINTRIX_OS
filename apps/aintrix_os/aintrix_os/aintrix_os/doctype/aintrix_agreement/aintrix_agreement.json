@@ -1,0 +1,104 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Agreement",
+  "module": "Aintrix OS",
+  "autoname": "AGR-.#####",
+  "title_field": "title",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "title",
+    "category",
+    "company",
+    "responsible_owner",
+    "counterparty",
+    "effective_date",
+    "expiry_date",
+    "renewal_date",
+    "agreement_status",
+    "review_status",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Agreement Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "category",
+      "label": "Category",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "responsible_owner",
+      "label": "Responsible Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "counterparty",
+      "label": "Synthetic Counterparty Reference",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "effective_date",
+      "label": "Effective Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expiry_date",
+      "label": "Expiry Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "renewal_date",
+      "label": "Renewal Review Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "agreement_status",
+      "label": "Agreement Status",
+      "fieldtype": "Select",
+      "options": "Draft\nArchived",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Draft"
+    },
+    {
+      "fieldname": "review_status",
+      "label": "Review Status",
+      "fieldtype": "Select",
+      "options": "Pending\nReviewed",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Pending"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

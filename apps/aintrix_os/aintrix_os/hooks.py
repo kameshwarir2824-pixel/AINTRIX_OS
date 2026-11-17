@@ -9,12 +9,19 @@ after_install = "aintrix_os.site_security.disable_builtin_mcp"
 after_migrate = "aintrix_os.site_security.disable_builtin_mcp"
 
 doctype_js = {"Company": "public/js/company_registry.js"}
-before_request = ["aintrix_os.lab_pdf.set_lab_pdf_origin"]
+before_request = [
+    "aintrix_os.lab_pdf.set_lab_pdf_origin",
+    "aintrix_os.registry_files.guard_v2_agreement_upload",
+]
 app_include_css = ["/assets/aintrix_os/css/registry.css"]
 
 override_whitelisted_methods = {
     "frappe.desk.reportview.export_query": "aintrix_os.registry_export.export_query",
+    "upload_file": "aintrix_os.registry_files.upload_private_agreement_file",
+    "frappe.handler.upload_file": "aintrix_os.registry_files.upload_private_agreement_file",
 }
+
+extend_doctype_class = {"File": ["aintrix_os.registry_files.AgreementFilePrivacy"]}
 
 doc_events = {
     "File": {"before_validate": "aintrix_os.registry_files.require_private_registry_file"},
