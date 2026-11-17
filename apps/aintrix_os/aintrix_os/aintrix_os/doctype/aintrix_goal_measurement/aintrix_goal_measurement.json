@@ -17,6 +17,7 @@
     "supersedes",
     "target_snapshot",
     "method_snapshot",
+    "direction_snapshot",
     "progress_percent",
     "event_key"
   ],
@@ -101,6 +102,12 @@
     {
       "fieldname": "method_snapshot",
       "label": "Progress Method at Recording",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "direction_snapshot",
+      "label": "Target Direction at Recording",
       "fieldtype": "Data",
       "read_only": 1
     },

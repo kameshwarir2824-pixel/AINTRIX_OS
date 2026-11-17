@@ -1,0 +1,58 @@
+frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
+    const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Synthetic Budget Inspection'), single_column: true });
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = __('Select a Company and reporting dates.');
+    const results = document.createElement('section');
+    results.className = 'aintrix-registry-actions';
+    results.setAttribute('aria-label', __('Cost Center comparisons'));
+    page.main.append(status, results);
+    page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
+    page.add_field({ label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' });
+    page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
+
+    let sequence = 0;
+    page.add_inner_button(__('Compare'), async () => {
+        const filters = page.get_form_values();
+        const request = ++sequence;
+        results.replaceChildren();
+        if (!filters.company || !filters.from_date || !filters.to_date) {
+            status.textContent = __('Select a Company and reporting dates.');
+            return;
+        }
+        status.textContent = __('Loading comparisons…');
+        try {
+            const { message } = await frappe.call({
+                method: 'aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection.compare',
+                type: 'GET', args: filters,
+            });
+            if (request !== sequence) return;
+            status.textContent = message.length
+                ? __('Synthetic estimates compared with native expense entries when present.')
+                : __('No budget scenarios within the selected dates.');
+            for (const row of message) {
+                const card = document.createElement('article');
+                const label = document.createElement('p');
+                const actual = document.createElement('p');
+                const link = document.createElement('button');
+                label.textContent = __('{0} · {1} to {2} · Budget {3} {4} · Forecast {5} · Forecast variance {6}', [
+                    row.cost_center, row.period_start, row.period_end, row.currency, row.budget_amount,
+                    row.forecast_amount, row.forecast_variance,
+                ]);
+                actual.textContent = row.expense_entries
+                    ? __('Expense actual {0} {1} · Diagnostic variance {2}', [
+                        row.currency, row.expense_actual, row.diagnostic_actual_variance,
+                    ])
+                    : __('NO ACTUAL DATA');
+                link.className = 'btn btn-default';
+                link.type = 'button';
+                link.textContent = __('Scenario version {0}', [row.version_number]);
+                link.addEventListener('click', () => frappe.set_route('Form', 'Aintrix Budget Scenario', row.name));
+                card.append(label, actual, link);
+                results.append(card);
+            }
+        } catch {
+            if (request === sequence) status.textContent = __('Budget comparisons could not be loaded.');
+        }
+    });
+};

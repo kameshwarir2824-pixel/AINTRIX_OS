@@ -14,6 +14,8 @@
     "start_date",
     "end_date",
     "parent_goal",
+    "measurement_unit",
+    "target_direction",
     "progress_method",
     "progress_percent"
   ],
@@ -80,6 +82,17 @@
       "fieldtype": "Link",
       "options": "Aintrix Strategic Goal",
       "in_standard_filter": 1
+    },
+    {
+      "fieldname": "measurement_unit",
+      "label": "Measurement Unit",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "target_direction",
+      "label": "Synthetic Target Direction",
+      "fieldtype": "Select",
+      "options": "\nAt Least\nAt Most"
     },
     {
       "fieldname": "progress_method",

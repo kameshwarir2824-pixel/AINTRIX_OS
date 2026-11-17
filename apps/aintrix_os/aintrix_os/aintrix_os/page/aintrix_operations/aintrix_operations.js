@@ -1,0 +1,52 @@
+frappe.pages['aintrix-operations'].on_page_load = wrapper => {
+    const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Synthetic Operations'), single_column: true });
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    const section = document.createElement('section');
+    section.className = 'aintrix-registry-actions';
+    section.setAttribute('aria-label', __('Tasks, risks and blockers'));
+    page.main.append(status, section);
+    page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
+    page.add_field({ label: __('Assignee or Issue Owner'), fieldname: 'assignee', fieldtype: 'Link', options: 'User' });
+    const link = (label, view, type, options) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-default';
+        button.textContent = label;
+        button.addEventListener('click', () => frappe.set_route(view, type, options));
+        section.append(button);
+    };
+    let sequence = 0;
+    status.textContent = __('Select a Company.');
+    page.add_inner_button(__('Show Operations'), async () => {
+        const { company, assignee } = page.get_form_values();
+        const request = ++sequence;
+        section.replaceChildren();
+        status.textContent = company ? __('Loading operations…') : __('Select a Company.');
+        if (!company) return;
+        try {
+            const { message } = await frappe.call({
+                method: 'aintrix_os.aintrix_os.page.aintrix_operations.aintrix_operations.get_operations',
+                type: 'GET', args: { company, assignee },
+            });
+            if (request !== sequence) return;
+            const { tasks, issues, risk_matrix } = message;
+            status.textContent = __('{0} Tasks · {1} overdue · {2} risks and blockers', [
+                tasks.length, tasks.filter(task => task.overdue).length, issues.length,
+            ]);
+            for (const task of tasks) {
+                const label = __('{0} · {1} · {2}', [task.subject, task.status, task.assignees.join(', ') || __('Unassigned')]);
+                link(label, 'Form', 'Task', task.name);
+            }
+            for (const issue of issues) link(__(' {0} · {1} · {2}', [issue.kind, issue.title, issue.status]),
+                'Form', 'Aintrix Operations Issue', issue.name);
+            for (const row of risk_matrix) {
+                const text = document.createElement('p');
+                text.textContent = __('Open risks · likelihood {0} · impact {1} · {2}', [row.likelihood, row.impact, row.count]);
+                section.append(text);
+            }
+        } catch {
+            if (request === sequence) status.textContent = __('Operations could not be loaded.');
+        }
+    });
+};

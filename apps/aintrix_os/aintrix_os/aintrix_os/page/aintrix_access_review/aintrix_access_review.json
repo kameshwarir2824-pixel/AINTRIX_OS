@@ -1,0 +1,13 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-access-review",
+  "page_name": "aintrix-access-review",
+  "title": "AINTRIX Access Review",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [
+    {
+      "role": "System Manager"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from aintrix_os.aintrix_os.page.aintrix_kpi_portfolio.aintrix_kpi_portfolio import get_portfolio
 
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Aintrix Strategic Goal", "Aintrix Goal Measurement"]
 
@@ -19,6 +20,8 @@ class TestAintrixGoalMeasurement(IntegrationTestCase):
             target=10,
             actual=1,
             progress_method="Actual / Target",
+            measurement_unit="activities",
+            target_direction="At Most",
         ).insert()
         values = dict(
             doctype="Aintrix Goal Measurement",
@@ -39,6 +42,11 @@ class TestAintrixGoalMeasurement(IntegrationTestCase):
         ).insert()
         self.assertEqual(correction.progress_percent, 60)
         self.assertEqual(original.reload().actual, 4)
+        rows = get_portfolio(goal.company, "2026-11-17", "2026-12-01")
+        row = next(row for row in rows if row.name == goal.name)
+        self.assertEqual(row.current.name, correction.name)
+        self.assertEqual(row.current.target_snapshot, 10)
+        self.assertEqual(row.outcome, "Met")
         with self.assertRaises(frappe.ValidationError):
             frappe.get_doc(values).insert()
         with self.assertRaises(frappe.ValidationError):

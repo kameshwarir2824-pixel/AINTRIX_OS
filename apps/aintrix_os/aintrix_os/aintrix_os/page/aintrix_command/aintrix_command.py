@@ -3,14 +3,16 @@
 import frappe
 from frappe.utils import today
 
-from aintrix_os.lab_commercial import SITE
+from aintrix_os.lab_reporting import company_scope, reporting_dates
 
 
 @frappe.whitelist(methods=["GET"])
-def get_summary(company):
-    if frappe.local.site != SITE or frappe.session.user != "Administrator":
-        raise frappe.PermissionError
-    frappe.get_doc("Company", company).check_permission("read")
+def get_summary(company=None, scope="Company", from_date=None, to_date=None):
+    companies = company_scope(company, scope)
+    window = {}
+    if from_date or to_date:
+        start, end = reporting_dates(from_date, to_date)
+        window["creation"] = ["between", [f"{start} 00:00:00", f"{end} 23:59:59.999999"]]
     as_of = today()
     panels = [
         ("Entity profiles", "Aintrix Entity Profile", {}),
@@ -29,16 +31,25 @@ def get_summary(company):
         ("Draft purchase requests", "Material Request", {"material_request_type": "Purchase", "docstatus": 0}),
         ("Due compliance reviews", "Aintrix Compliance Obligation", {"status": "Pending", "due_date": ["<=", as_of]}),
         ("Meetings with follow-up Tasks", "Aintrix Meeting Record", {"follow_up_task": ["is", "set"]}),
+        ("Native active GL entries", "GL Entry", {"is_cancelled": 0}),
+        ("Vendor reviews", "Aintrix Vendor Review", {}),
+        ("Capacity allocation windows", "Aintrix Capacity Allocation", {}),
+        ("Funding intake awaiting review", "Aintrix Funding Request", {"status": "Ready for Review"}),
+        ("Open native Tasks", "Task", {"status": ["not in", ["Completed", "Cancelled"]]}),
     ]
+    installed = set(frappe.get_list(
+        "DocType", filters={"name": ["in", sorted({doctype for _, doctype, _ in panels})]}, pluck="name", limit=0,
+    ))
     result = []
     activity = []
     for label, doctype, extra in panels:
-        if not frappe.db.exists("DocType", doctype):
+        if doctype not in installed:
             result.append({"label": label, "available": False})
             continue
         if not frappe.has_permission(doctype, "read"):
             continue
-        filters = {"company": company, **extra}
+        company_field = "source_company" if doctype == "Aintrix Funding Request" else "company"
+        filters = {company_field: companies, **extra, **window}
         result.append({"label": label, "doctype": doctype, "filters": filters, "count": frappe.db.count(doctype, filters)})
         recent = frappe.get_list(
             doctype, filters=filters, fields=["name", "modified"], order_by="modified desc, name desc", limit=1,
@@ -46,12 +57,12 @@ def get_summary(company):
         if recent:
             activity.append({"doctype": doctype, **recent[0]})
     activity.sort(key=lambda row: (row["modified"], row["doctype"], row["name"]), reverse=True)
-    return {"as_of": as_of, "panels": result, "recent": activity[:5]}
+    return {"as_of": as_of, "scope": scope, "panels": result, "recent": activity[:5]}
 
 
 @frappe.whitelist(methods=["POST"])
-def summarize_company(company):
-    data = get_summary(company)
+def summarize_company(company, from_date=None, to_date=None):
+    data = get_summary(company, from_date=from_date, to_date=to_date)
     snapshot = [{"label": row["label"], "count": row["count"]} for row in data["panels"] if "count" in row]
     sentences = [f'{row["label"]}: {row["count"]}' for row in snapshot]
     output = f'Synthetic counts as of {data["as_of"]}. ' + ". ".join(sentences) + "."

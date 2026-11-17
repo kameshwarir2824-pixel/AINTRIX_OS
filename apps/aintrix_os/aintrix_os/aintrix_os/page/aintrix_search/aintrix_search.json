@@ -1,0 +1,13 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-search",
+  "page_name": "aintrix-search",
+  "title": "AINTRIX Search",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [
+    {
+      "role": "System Manager"
+    }
+  ]
+}

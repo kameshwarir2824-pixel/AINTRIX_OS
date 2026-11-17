@@ -22,6 +22,9 @@ class AintrixGoalMeasurement(Document):
         goal.check_permission("read")
         if self.company != goal.company:
             frappe.throw(_("Measurement Company must match the goal Company."))
+        self.unit = (self.unit or "").strip()
+        if not self.unit:
+            frappe.throw(_("Enter a measurement unit."))
 
         start, end, measured = map(getdate, (self.period_start, self.period_end, self.measured_on))
         if not getdate(goal.start_date) <= start <= measured <= end <= getdate(goal.end_date):
@@ -38,10 +41,14 @@ class AintrixGoalMeasurement(Document):
                 frappe.throw(_("Describe why the measurement is being corrected."))
             self.target_snapshot = previous.target_snapshot
             self.method_snapshot = previous.method_snapshot
+            self.direction_snapshot = previous.direction_snapshot
             key = f"correction:{previous.name}"
         else:
+            if goal.measurement_unit and self.unit != goal.measurement_unit.strip():
+                frappe.throw(_("Measurement unit must match the goal unit."))
             self.target_snapshot = goal.target
             self.method_snapshot = goal.progress_method
+            self.direction_snapshot = goal.target_direction
             key = f"period:{self.goal}:{start}:{end}"
 
         self.event_key = sha256(key.encode()).hexdigest()

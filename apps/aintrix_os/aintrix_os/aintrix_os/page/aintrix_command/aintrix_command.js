@@ -21,41 +21,61 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
         region.append(link);
     };
     let selected;
+    let requestSequence = 0;
     let ready;
     page.add_inner_button(__('Generate Local Mock Summary'), async () => {
-        if (!ready) return;
-        const company = ready;
+        if (!ready?.company) {
+            summary.textContent = __('Select a Company before generating a local mock summary.');
+            return;
+        }
+        const selection = ready;
         summary.textContent = __('Generating local mock summary…');
         try {
             const { message } = await frappe.call({
                 method: 'aintrix_os.aintrix_os.page.aintrix_command.aintrix_command.summarize_company',
-                args: { company },
+                args: { company: selection.company, from_date: selection.from_date, to_date: selection.to_date },
             });
-            if (ready === company) summary.textContent = message.summary;
+            if (ready === selection) summary.textContent = message.summary;
         } catch {
-            if (ready === company) summary.textContent = __('The local mock summary could not be generated.');
+            if (ready === selection) summary.textContent = __('The local mock summary could not be generated.');
         }
     });
-    page.add_field({
-        label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company',
-        async change() {
-            const company = this.get_value();
-            if (company === selected) return;
-            selected = company;
+    async function refresh() {
+            const filters = page.get_form_values();
+            const scope = filters.scope || 'Company';
+            const company = scope === 'Group' ? undefined : filters.company;
+            const args = { company, scope, from_date: filters.from_date, to_date: filters.to_date };
+            const key = JSON.stringify(args);
+            if (key === selected) return;
+            selected = key;
+            const request = ++requestSequence;
             ready = undefined;
             panels.replaceChildren();
             recent.replaceChildren();
             summary.textContent = '';
-            status.textContent = company ? __('Loading Company indicators…') : __('Select a Company.');
-            if (!company) return;
+            if (!company && scope === 'Company') {
+                status.textContent = __('Select a Company.');
+                return;
+            }
+            if (Boolean(args.from_date) !== Boolean(args.to_date)) {
+                status.textContent = __('Enter both recorded-date filters.');
+                return;
+            }
+            if (args.from_date && args.from_date > args.to_date) {
+                status.textContent = __('From Date must be on or before To Date.');
+                return;
+            }
+            status.textContent = __('Loading indicators…');
             try {
                 const { message } = await frappe.call({
                     method: 'aintrix_os.aintrix_os.page.aintrix_command.aintrix_command.get_summary',
-                    type: 'GET', args: { company },
+                    type: 'GET', args,
                 });
-                if (selected !== company) return;
-                ready = company;
-                status.textContent = __('Synthetic lab records as of {0}', [message.as_of]);
+                if (request !== requestSequence) return;
+                ready = args;
+                status.textContent = scope === 'Group'
+                    ? __('Synthetic Group records as of {0}', [message.as_of])
+                    : __('Synthetic lab records as of {0}', [message.as_of]);
                 for (const row of message.panels) {
                     if (row.available === false) {
                         const unavailable = document.createElement('p');
@@ -69,11 +89,14 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
                     linkTo(recent, __('{0} · {1}', [row.doctype, row.name]), row.doctype, 'Form', row.name);
                 }
             } catch {
-                if (selected === company) {
+                if (request === requestSequence) {
                     selected = undefined;
                     status.textContent = __('Company indicators could not be loaded.');
                 }
             }
-        },
-    });
+    }
+    page.add_field({ label: __('View'), fieldname: 'scope', fieldtype: 'Select', options: 'Company\nGroup', change: refresh });
+    page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company', change: refresh });
+    page.add_field({ label: __('Recorded From'), fieldname: 'from_date', fieldtype: 'Date', change: refresh });
+    page.add_field({ label: __('Recorded To'), fieldname: 'to_date', fieldtype: 'Date', change: refresh });
 };

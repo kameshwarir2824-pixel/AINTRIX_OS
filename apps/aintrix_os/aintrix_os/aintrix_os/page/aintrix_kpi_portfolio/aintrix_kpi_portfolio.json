@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-kpi-portfolio",
+  "page_name": "aintrix-kpi-portfolio",
+  "title": "AINTRIX KPI Portfolio",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}

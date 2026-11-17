@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-budget-inspection",
+  "page_name": "aintrix-budget-inspection",
+  "title": "AINTRIX Budget Inspection",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}
