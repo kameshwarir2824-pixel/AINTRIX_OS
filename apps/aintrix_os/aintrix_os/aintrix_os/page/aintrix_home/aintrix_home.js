@@ -14,10 +14,10 @@ frappe.pages['aintrix-home'].on_page_load = function (wrapper) {
             for (const module of response.message) {
                 const link = document.createElement('a');
                 link.className = 'btn btn-default';
-                link.href = '/desk/' + frappe.router.slug(module.doctype);
-                link.textContent = __('{0} ({1})', [module.label, module.total]);
+                link.href = module.route || '/desk/' + frappe.router.slug(module.doctype);
+                link.textContent = module.route ? __(module.label) : __('{0} ({1})', [module.label, module.total]);
                 region.append(link);
-                if (module.recent.length) {
+                if (module.recent?.length) {
                     const latest = document.createElement('small');
                     latest.textContent = __('Last updated {0}', [frappe.datetime.str_to_user(module.recent[0].modified)]);
                     region.append(latest);

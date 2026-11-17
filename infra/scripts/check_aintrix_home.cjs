@@ -25,8 +25,9 @@ async function check() {
         const response = await admin.request.get(base + endpoint);
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
-        assert.equal(modules.length, 6);
+        assert.equal(modules.length, 16);
         for (const module of modules) {
+            if (module.route) continue;
             assert.ok(Number(module.total) > 0);
             assert.ok(module.recent[0]?.modified);
         }
@@ -35,7 +36,7 @@ async function check() {
         await admin.waitForURL(/aintrix-home/);
         const region = admin.getByRole('region', { name: 'Available modules' });
         for (const module of modules) {
-            await region.getByRole('link', { name: module.label + ' (' + module.total + ')' }).waitFor();
+            await region.getByRole('link', { name: module.route ? module.label : module.label + ' (' + module.total + ')' }).waitFor();
         }
         const agreement = region.getByRole('link', { name: /^Agreement Register/ });
         for (const width of [1280, 390]) {

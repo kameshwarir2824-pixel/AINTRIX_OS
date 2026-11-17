@@ -14,9 +14,22 @@ def get_modules():
         ("Strategic Goals", "Aintrix Strategic Goal"),
         ("Operations Issues", "Aintrix Operations Issue"),
         ("Budget Scenarios", "Aintrix Budget Scenario"),
+        ("Vendor Reviews", "Aintrix Vendor Review"),
+        ("Compliance Obligations", "Aintrix Compliance Obligation"),
+        ("Meeting Records", "Aintrix Meeting Record"),
+        ("Capacity Allocations", "Aintrix Capacity Allocation"),
+        ("Continuity Records", "Aintrix Continuity Record"),
+        ("Mock Signature Requests", "Aintrix Mock Signature"),
+        ("Funding Intake", "Aintrix Funding Request"),
     ):
         if not frappe.db.exists("DocType", doctype) or not frappe.has_permission(doctype, "read"):
             continue
         recent = frappe.get_list(doctype, fields=["name", "modified"], order_by="modified desc", limit=1)
         modules.append({"label": label, "doctype": doctype, "total": frappe.db.count(doctype), "recent": recent})
+    if frappe.db.exists("Page", "aintrix-crm") and frappe.has_permission("Opportunity", "read"):
+        modules.append({"label": "CRM Pipeline", "route": "/desk/aintrix-crm"})
+    if frappe.db.exists("Page", "aintrix-command"):
+        modules.append({"label": "Command Centre", "route": "/desk/aintrix-command"})
+    if frappe.db.exists("Page", "aintrix-accounting"):
+        modules.append({"label": "Accounting Inspection", "route": "/desk/aintrix-accounting"})
     return modules

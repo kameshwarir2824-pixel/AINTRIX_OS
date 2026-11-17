@@ -1,0 +1,48 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Summary Audit",
+  "module": "Aintrix OS",
+  "autoname": "SUMMARY-.#####",
+  "permissions": [],
+  "field_order": [
+    "company",
+    "engine",
+    "source_snapshot",
+    "summary_text"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "engine",
+      "label": "Engine",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "source_snapshot",
+      "label": "Source Snapshot",
+      "fieldtype": "Long Text",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "summary_text",
+      "label": "Synthetic Summary",
+      "fieldtype": "Small Text",
+      "read_only": 1,
+      "reqd": 1
+    }
+  ]
+}

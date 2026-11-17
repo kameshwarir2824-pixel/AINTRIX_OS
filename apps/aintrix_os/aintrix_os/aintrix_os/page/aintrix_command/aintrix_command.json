@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-command",
+  "page_name": "aintrix-command",
+  "title": "AINTRIX Command Centre",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}
