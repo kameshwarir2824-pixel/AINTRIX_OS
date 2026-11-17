@@ -64,6 +64,7 @@ async function check() {
             assert.equal((await actor.request.get(resource)).status(), 403);
             assert.equal((await actor.request.get(resource + '/' + name)).status(), 403);
             assert.equal((await actor.request.get(profile)).status(), 403);
+            assert.equal((await actor.request.get(base + '/api/resource/Aintrix%20Proposal%20Expiry')).status(), 403);
         }
         const expired = await admin.request.post(resource, options({
             ...draft, valid_from: '2000-01-01', valid_until: '2000-01-02',
@@ -71,6 +72,9 @@ async function check() {
         assert.equal(expired.status(), 200);
         const expiredName = (await expired.json()).data.name;
         assert.equal((await admin.request.put(resource + '/' + expiredName, options({ review_status: 'Reviewed' }))).status(), 417);
+        const extension = await admin.request.put(resource + '/' + expiredName, options({ valid_until: '2099-12-01' }));
+        assert.equal(extension.status(), 417);
+        assert.match(JSON.stringify(await extension.json()), /Expired proposal dates cannot change/);
         await admin.evaluate(() => frappe.set_route('List', 'Aintrix Access Proposal'));
         await admin.getByRole('button', { name: 'Expired', exact: true }).click();
         const expiredRow = admin.getByText(expiredName, { exact: true }).filter({ visible: true }).first();

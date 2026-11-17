@@ -1,0 +1,38 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Renewal Reminder",
+  "module": "Aintrix OS",
+  "permissions": [],
+  "field_order": [
+    "agreement",
+    "review_date",
+    "recorded_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "agreement",
+      "label": "Agreement",
+      "fieldtype": "Link",
+      "options": "Aintrix Agreement",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "review_date",
+      "label": "Due Review Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_on",
+      "label": "Recorded On",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate
+from frappe.utils import add_days, getdate
 
 
 class AintrixAgreement(Document):
@@ -17,6 +17,14 @@ class AintrixAgreement(Document):
             frappe.throw(_("Expiry Date must be on or after Effective Date."))
         if self.renewal_date and not effective <= getdate(self.renewal_date) <= expiry:
             frappe.throw(_("Renewal Review Date must fall within the agreement period."))
+        if self.renewal_owner and not self.renewal_owner.endswith("@example.invalid"):
+            frappe.throw(_("Select a synthetic renewal owner."))
+        if self.renewal_reviewed and not self.renewal_date:
+            frappe.throw(_("Set the renewal review date before marking the review complete."))
+        days = self.notice_days or 0
+        if not 0 <= days <= (expiry - effective).days:
+            frappe.throw(_("Notice Period must fall within the agreement duration."))
+        self.notice_due_date = add_days(expiry, -days) if days else None
         previous = self.get_doc_before_save()
         if previous and previous.company != self.company:
             frappe.throw(_("Company cannot change after an agreement is created."))

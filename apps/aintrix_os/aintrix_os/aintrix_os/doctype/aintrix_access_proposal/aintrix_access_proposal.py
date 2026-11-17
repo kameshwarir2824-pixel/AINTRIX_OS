@@ -23,6 +23,9 @@ class AintrixAccessProposal(Document):
         previous = self.get_doc_before_save()
         if previous and previous.withdrawn:
             frappe.throw(_("Withdrawn proposals cannot be edited."))
+        if previous and is_expired(previous.valid_until):
+            if getdate(previous.valid_until) != getdate(self.valid_until) or getdate(previous.valid_from) != getdate(self.valid_from):
+                frappe.throw(_("Expired proposal dates cannot change. Create a new proposal instead."))
         if previous and previous.review_status == "Reviewed":
             fields = ("company", "principal", "purpose", "review_status")
             dates = ("valid_from", "valid_until")

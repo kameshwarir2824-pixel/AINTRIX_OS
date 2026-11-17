@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -31,14 +32,17 @@ async function check() {
             title, category: 'Synthetic collaboration', company: 'Workflow Test Venture',
             responsible_owner: owner, counterparty: 'Fixture Party',
             effective_date: '2026-11-17', expiry_date: '2027-01-01',
-            renewal_date: '2026-12-15', notes: 'Initial synthetic note',
+            renewal_date: '2026-12-15', renewal_owner: owner, notice_days: 10, notes: 'Initial synthetic note',
         };
         const invalid = await admin.request.post(resource, { headers, data: { ...draft, expiry_date: '2026-11-16' } });
         assert.equal(invalid.status(), 417);
         assert.match(JSON.stringify(await invalid.json()), /Expiry Date must be on or after Effective Date/);
         const created = await admin.request.post(resource, { headers, data: draft });
         assert.equal(created.status(), 200);
-        const name = (await created.json()).data.name;
+        const saved = (await created.json()).data;
+        const name = saved.name;
+        assert.equal(saved.notice_due_date, '2026-12-22');
+        assert.equal((await admin.request.post(resource, { headers, data: { ...draft, notice_days: -1 } })).status(), 417);
         await admin.evaluate(([type, name]) => frappe.set_route('Form', type, name), [type, name]);
         const notes = admin.locator('textarea[data-fieldname="notes"]:visible');
         await notes.waitFor();
@@ -52,10 +56,13 @@ async function check() {
         assert.equal(await notes.inputValue(), 'Updated synthetic note');
         await admin.locator('.timeline-item').filter({ hasText: 'Updated synthetic note' }).first().waitFor();
 
-        const upload = (isPrivate, route = '/api/method/upload_file') => admin.request.post(base + route, {
+        const upload = (isPrivate, route = '/api/method/upload_file', suffix = '') => admin.request.post(base + route, {
             headers, multipart: {
                 doctype: type, docname: name, is_private: isPrivate,
-                file: { name: name + '.txt', mimeType: 'text/plain', buffer: Buffer.from('Synthetic agreement evidence ' + name) },
+                file: {
+                    name: name + suffix + '.txt', mimeType: 'text/plain',
+                    buffer: Buffer.from('Synthetic agreement evidence ' + name + suffix),
+                },
             },
         });
         const uploaded = await upload('1');
@@ -73,6 +80,32 @@ async function check() {
         assert.equal((await upload('0', '/api/v2/method/upload_file')).status(), 417);
         const publicPath = base + '/files/' + encodeURIComponent(name + '.txt');
         assert.equal((await guest.request.get(publicPath)).status(), 404);
+        const revisions = base + '/api/resource/Aintrix%20Agreement%20Revision';
+        const firstVersion = await admin.request.post(revisions, {
+            headers, data: { agreement: name, document_file: file.name, reason: 'Initial synthetic document' },
+        });
+        assert.equal(firstVersion.status(), 200);
+        const first = (await firstVersion.json()).data;
+        assert.equal(first.version_number, 1);
+        assert.equal(first.integrity_sha256,
+            createHash('sha256').update('Synthetic agreement evidence ' + name).digest('hex'));
+        assert.equal((await admin.request.put(revisions + '/' + first.name, { headers, data: { reason: 'Altered' } })).status(), 417);
+        assert.equal((await admin.request.delete(fileMetadata, { headers })).status(), 417);
+        const nextFile = await upload('1', '/api/method/upload_file', '-v2');
+        assert.equal(nextFile.status(), 200);
+        const nextData = {
+            agreement: name, document_file: (await nextFile.json()).message.name, reason: 'Synthetic correction',
+        };
+        assert.equal((await admin.request.post(revisions, { headers, data: nextData })).status(), 417);
+        const submissions = await Promise.all(Array.from({ length: 2 }, () => admin.request.post(revisions, {
+            headers, data: { ...nextData, previous_revision: first.name },
+        })));
+        assert.deepEqual(submissions.map(response => response.status()).sort(), [200, 417]);
+        const second = submissions.find(response => response.ok());
+        const latest = (await second.json()).data;
+        assert.equal(latest.version_number, 2);
+        await admin.reload();
+        await admin.getByRole('button', { name: 'Current Revision 2', exact: true }).waitFor();
 
         const search = base + '/api/method/frappe.desk.search.search_link?' + new URLSearchParams({
             doctype: type, txt: name,
@@ -89,7 +122,9 @@ async function check() {
         assert.equal(rendered.status(), 200);
         assert.equal((await rendered.body()).subarray(0, 4).toString(), '%PDF');
         for (const actor of [restricted, guest]) {
-            for (const route of [resource, resource + '/' + name, fileMetadata, base + file.file_url, exportRoute, pdfRoute]) {
+            for (const route of [resource, resource + '/' + name, fileMetadata, base + file.file_url,
+                exportRoute, pdfRoute, revisions, revisions + '/' + latest.name,
+                base + '/api/resource/Aintrix%20Renewal%20Reminder']) {
                 assert.equal((await actor.request.get(route)).status(), 403, route);
             }
             const lookup = await actor.request.get(search);
@@ -99,7 +134,21 @@ async function check() {
         await notes.focus();
         assert.ok(await notes.isVisible());
         assert.ok(await notes.evaluate(element => element === document.activeElement));
-        console.log('PASS agreement validation, Desk edit/history, private attachment, search/export and access denial');
+        const overdueTitle = title + ' overdue';
+        assert.equal((await admin.request.post(resource, {
+            headers, data: {
+                ...draft, title: overdueTitle, effective_date: '2000-01-01', expiry_date: '2000-02-01',
+                renewal_date: '2000-01-15',
+            },
+        })).status(), 200);
+        await admin.setViewportSize({ width: 1280, height: 850 });
+        await admin.evaluate(() => frappe.set_route('List', 'Aintrix Agreement'));
+        await admin.getByRole('button', { name: 'Overdue Renewal Reviews', exact: true }).click();
+        const overdue = admin.getByText(overdueTitle, { exact: true }).filter({ visible: true }).first();
+        await overdue.waitFor();
+        await admin.getByRole('button', { name: 'Upcoming Renewal Reviews', exact: true }).click();
+        await overdue.waitFor({ state: 'hidden' });
+        console.log('PASS agreement history, renewal queues, private attachment, search/export and access denial');
     } finally {
         await browser.close();
     }

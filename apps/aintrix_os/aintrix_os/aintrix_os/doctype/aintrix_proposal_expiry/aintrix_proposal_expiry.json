@@ -1,0 +1,39 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Proposal Expiry",
+  "module": "Aintrix OS",
+  "autoname": "field:proposal",
+  "permissions": [],
+  "field_order": [
+    "proposal",
+    "valid_until",
+    "evaluated_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "proposal",
+      "label": "Access Proposal",
+      "fieldtype": "Link",
+      "options": "Aintrix Access Proposal",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "valid_until",
+      "label": "Last Valid Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "evaluated_on",
+      "label": "Evaluated On",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    }
+  ]
+}

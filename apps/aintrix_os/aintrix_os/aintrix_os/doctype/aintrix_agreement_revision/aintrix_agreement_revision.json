@@ -1,0 +1,71 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Agreement Revision",
+  "module": "Aintrix OS",
+  "autoname": "AGR-REV-.#####",
+  "permissions": [],
+  "field_order": [
+    "agreement",
+    "document_file",
+    "reason",
+    "previous_revision",
+    "version_number",
+    "integrity_sha256",
+    "chain_slot"
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "fields": [
+    {
+      "fieldname": "agreement",
+      "label": "Agreement",
+      "fieldtype": "Link",
+      "options": "Aintrix Agreement",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "document_file",
+      "label": "Private Document",
+      "fieldtype": "Link",
+      "options": "File",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "reason",
+      "label": "Revision Reason",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "previous_revision",
+      "label": "Previous Revision",
+      "fieldtype": "Link",
+      "options": "Aintrix Agreement Revision"
+    },
+    {
+      "fieldname": "version_number",
+      "label": "Version",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "integrity_sha256",
+      "label": "SHA-256",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "chain_slot",
+      "label": "Chain Slot",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "unique": 1,
+      "hidden": 1
+    }
+  ]
+}

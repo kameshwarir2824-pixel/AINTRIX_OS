@@ -15,5 +15,9 @@ frappe.listview_settings['Aintrix Access Proposal'] = {
                 [list.doctype, 'valid_until', '<', frappe.datetime.get_today()],
             ]);
         });
+        list.page.add_inner_button(__('Withdrawn'), () => {
+            list.filter_area.clear();
+            list.filter_area.add([[list.doctype, 'withdrawn', '=', 1]]);
+        });
     },
 };

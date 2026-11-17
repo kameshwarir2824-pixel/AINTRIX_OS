@@ -15,6 +15,10 @@
     "effective_date",
     "expiry_date",
     "renewal_date",
+    "renewal_owner",
+    "notice_days",
+    "notice_due_date",
+    "renewal_reviewed",
     "agreement_status",
     "review_status",
     "notes"
@@ -74,6 +78,31 @@
       "fieldname": "renewal_date",
       "label": "Renewal Review Date",
       "fieldtype": "Date"
+    },
+    {
+      "fieldname": "renewal_owner",
+      "label": "Renewal Review Owner",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "notice_days",
+      "label": "Notice Period (Days)",
+      "fieldtype": "Int",
+      "description": "Optional synthetic notice period before expiry."
+    },
+    {
+      "fieldname": "notice_due_date",
+      "label": "Notice Due Date",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "renewal_reviewed",
+      "label": "Renewal Review Completed",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_standard_filter": 1
     },
     {
       "fieldname": "agreement_status",

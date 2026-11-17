@@ -23,6 +23,13 @@ override_whitelisted_methods = {
 
 extend_doctype_class = {"File": ["aintrix_os.registry_files.AgreementFilePrivacy"]}
 
+scheduler_events = {
+    "daily_long": [
+        "aintrix_os.aintrix_os.doctype.aintrix_proposal_expiry.aintrix_proposal_expiry.record_expired_proposals",
+        "aintrix_os.aintrix_os.doctype.aintrix_renewal_reminder.aintrix_renewal_reminder.record_due_renewals",
+    ],
+}
+
 doc_events = {
     "File": {"before_validate": "aintrix_os.registry_files.require_private_registry_file"},
 }
