@@ -1,0 +1,92 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Meeting Record",
+  "module": "Aintrix OS",
+  "autoname": "MTG-.#####",
+  "title_field": "title",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "title",
+    "company",
+    "organizer",
+    "meeting_date",
+    "participants",
+    "agenda",
+    "minutes",
+    "decisions",
+    "follow_up_task",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Meeting Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "organizer",
+      "label": "Organizer",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "meeting_date",
+      "label": "Meeting Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "participants",
+      "label": "Synthetic Participant Logins",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "agenda",
+      "label": "Agenda",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "minutes",
+      "label": "Minutes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "decisions",
+      "label": "Decisions",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "follow_up_task",
+      "label": "Follow-up Task",
+      "fieldtype": "Link",
+      "options": "Task"
+    },
+    {
+      "fieldname": "status",
+      "label": "Meeting Status",
+      "fieldtype": "Select",
+      "options": "Planned\nRecorded",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Planned"
+    }
+  ]
+}

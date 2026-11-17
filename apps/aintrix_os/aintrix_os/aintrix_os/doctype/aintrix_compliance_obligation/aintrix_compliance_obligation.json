@@ -1,0 +1,73 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Compliance Obligation",
+  "module": "Aintrix OS",
+  "autoname": "COMP-.#####",
+  "title_field": "title",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "title",
+    "company",
+    "category",
+    "responsible_owner",
+    "due_date",
+    "status",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Obligation",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "category",
+      "label": "Requirement Category",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "responsible_owner",
+      "label": "Responsible Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "due_date",
+      "label": "Due Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Review Status",
+      "fieldtype": "Select",
+      "options": "Pending\nReviewed",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Pending"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Review Notes",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

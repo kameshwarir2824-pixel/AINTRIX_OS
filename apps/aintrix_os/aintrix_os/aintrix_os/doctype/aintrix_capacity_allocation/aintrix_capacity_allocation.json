@@ -1,0 +1,82 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Capacity Allocation",
+  "module": "Aintrix OS",
+  "autoname": "CAP-.#####",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "company",
+    "project",
+    "capacity_pool",
+    "period_start",
+    "period_end",
+    "capacity_hours",
+    "allocated_hours",
+    "utilization_percent",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "project",
+      "label": "ERPNext Project",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "capacity_pool",
+      "label": "Synthetic Capacity Pool",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_start",
+      "label": "Period Start",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_end",
+      "label": "Period End",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "capacity_hours",
+      "label": "Available Hours",
+      "fieldtype": "Float",
+      "reqd": 1
+    },
+    {
+      "fieldname": "allocated_hours",
+      "label": "Allocated Hours",
+      "fieldtype": "Float",
+      "reqd": 1
+    },
+    {
+      "fieldname": "utilization_percent",
+      "label": "Utilization (%)",
+      "fieldtype": "Float",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Allocation Notes",
+      "fieldtype": "Small Text"
+    }
+  ]
+}
