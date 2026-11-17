@@ -12,7 +12,8 @@
     margin-bottom: .75rem;
 }
 
-.aintrix-registry-actions button {
+.aintrix-registry-actions button,
+.aintrix-registry-actions a.btn {
     min-block-size: 44px;
     min-inline-size: 44px;
     max-inline-size: 100%;
@@ -24,7 +25,8 @@
     border-radius: .375rem;
 }
 
-.aintrix-registry-actions button:focus-visible {
+.aintrix-registry-actions button:focus-visible,
+.aintrix-registry-actions a.btn:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }

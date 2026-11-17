@@ -30,7 +30,7 @@ async function check() {
         const options = data => ({ data, headers: { 'X-Frappe-CSRF-Token': csrf } });
         const draft = {
             company: 'Workflow Test Venture', principal, purpose: 'Synthetic access review',
-            valid_from: '2026-11-17', valid_until: '2026-12-01',
+            valid_from: '2026-11-17', valid_until: '2099-12-01',
         };
         const invalid = await admin.request.post(resource, options({ ...draft, valid_until: '2026-11-16' }));
         assert.equal(invalid.status(), 417);
@@ -42,8 +42,17 @@ async function check() {
         const purpose = admin.locator('textarea[data-fieldname="purpose"]:visible');
         await purpose.waitFor();
         assert.equal(await purpose.inputValue(), draft.purpose);
+        const review = admin.locator('select[data-fieldname="review_status"]:visible');
+        await review.selectOption('Reviewed');
+        await admin.waitForFunction(() => cur_frm.doc.review_status === 'Reviewed');
+        await admin.evaluate(() => cur_frm.save());
+        const reviewed = (await (await admin.request.get(resource + '/' + name)).json()).data;
+        assert.equal(reviewed.review_status, 'Reviewed');
+        assert.ok(reviewed.reviewed_at);
+        assert.equal((await admin.request.put(resource + '/' + name, options({ purpose: 'Changed after review' }))).status(), 417);
         const withdrawn = admin.locator('input[data-fieldname="withdrawn"]:visible');
         await withdrawn.check();
+        await admin.waitForFunction(() => Number(cur_frm.doc.withdrawn) === 1);
         await admin.evaluate(() => cur_frm.save());
         await admin.reload();
         await withdrawn.waitFor();
@@ -56,7 +65,19 @@ async function check() {
             assert.equal((await actor.request.get(resource + '/' + name)).status(), 403);
             assert.equal((await actor.request.get(profile)).status(), 403);
         }
-        console.log('PASS proposal validation, Desk withdrawal, history, irreversible withdrawal and access denial');
+        const expired = await admin.request.post(resource, options({
+            ...draft, valid_from: '2000-01-01', valid_until: '2000-01-02',
+        }));
+        assert.equal(expired.status(), 200);
+        const expiredName = (await expired.json()).data.name;
+        assert.equal((await admin.request.put(resource + '/' + expiredName, options({ review_status: 'Reviewed' }))).status(), 417);
+        await admin.evaluate(() => frappe.set_route('List', 'Aintrix Access Proposal'));
+        await admin.getByRole('button', { name: 'Expired', exact: true }).click();
+        const expiredRow = admin.getByText(expiredName, { exact: true }).filter({ visible: true }).first();
+        await expiredRow.waitFor();
+        await admin.getByRole('button', { name: 'Pending Review', exact: true }).click();
+        await expiredRow.waitFor({ state: 'hidden' });
+        console.log('PASS proposal review, immutable history, withdrawal, expiry queues and access denial');
     } finally {
         await browser.close();
     }

@@ -12,7 +12,10 @@
     "target",
     "actual",
     "start_date",
-    "end_date"
+    "end_date",
+    "parent_goal",
+    "progress_method",
+    "progress_percent"
   ],
   "fields": [
     {
@@ -70,6 +73,27 @@
       "label": "End Date",
       "fieldtype": "Date",
       "reqd": 1
+    },
+    {
+      "fieldname": "parent_goal",
+      "label": "Parent Goal",
+      "fieldtype": "Link",
+      "options": "Aintrix Strategic Goal",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "progress_method",
+      "label": "Synthetic Progress Method",
+      "fieldtype": "Select",
+      "options": "\nActual / Target",
+      "description": "Optional lab calculation. Actual divided by a positive target, multiplied by 100."
+    },
+    {
+      "fieldname": "progress_percent",
+      "label": "Progress (%)",
+      "fieldtype": "Float",
+      "read_only": 1,
+      "depends_on": "eval:doc.progress_method"
     }
   ],
   "permissions": [],

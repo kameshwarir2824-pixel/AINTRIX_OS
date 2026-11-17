@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-home",
+  "page_name": "aintrix-home",
+  "title": "AINTRIX Home",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}

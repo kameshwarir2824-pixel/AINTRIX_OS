@@ -29,7 +29,7 @@ async function check() {
         const options = data => ({ data, headers: { 'X-Frappe-CSRF-Token': csrf } });
         const goal = {
             title: 'Synthetic delivery goal', company: 'Workflow Test Venture', goal_owner: owner,
-            metric: 'Completed activities (count)', target: 12, actual: 3,
+            metric: 'Completed activities (count)', target: 10, actual: 3, progress_method: 'Actual / Target',
             start_date: '2026-11-17', end_date: '2026-12-01',
         };
         const invalid = await admin.request.post(resource, options({ ...goal, end_date: '2026-11-16' }));
@@ -37,7 +37,21 @@ async function check() {
         assert.match(JSON.stringify(await invalid.json()), /End Date must be on or after Start Date/);
         const created = await admin.request.post(resource, options(goal));
         assert.equal(created.status(), 200);
-        const name = (await created.json()).data.name;
+        const stored = (await created.json()).data;
+        assert.equal(stored.progress_percent, 30);
+        const name = stored.name;
+        assert.equal((await admin.request.post(resource, options({ ...goal, target: 0 }))).status(), 417);
+        const child = await admin.request.post(resource, { ...options({ ...goal, parent_goal: name, title: 'Child goal' }) });
+        assert.equal(child.status(), 200);
+        const childName = (await child.json()).data.name;
+        const crossCompany = await admin.request.post(resource, options({
+            ...goal, company: 'Workflow Setup Company', parent_goal: name,
+        }));
+        assert.equal(crossCompany.status(), 417);
+        assert.match(JSON.stringify(await crossCompany.json()), /same company/);
+        const cycle = await admin.request.put(resource + '/' + name, options({ parent_goal: childName }));
+        assert.equal(cycle.status(), 417);
+        assert.match(JSON.stringify(await cycle.json()), /parent goal are fixed/);
         await admin.evaluate(([type, name]) => frappe.set_route('Form', type, name), [type, name]);
         const actual = admin.locator('input[data-fieldname="actual"]:visible');
         await actual.waitFor();
@@ -49,6 +63,8 @@ async function check() {
         await admin.reload();
         await actual.waitFor();
         assert.equal(Number(await actual.inputValue()), 7);
+        const updated = (await (await admin.request.get(resource + '/' + name)).json()).data;
+        assert.equal(updated.progress_percent, 70);
         await admin.locator('.timeline-item').filter({ hasText: 'Latest Measurement' }).first().waitFor();
 
         for (const actor of [restricted, guest]) {

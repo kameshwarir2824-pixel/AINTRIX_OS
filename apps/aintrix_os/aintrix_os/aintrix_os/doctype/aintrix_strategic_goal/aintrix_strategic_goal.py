@@ -18,6 +18,21 @@ class AintrixStrategicGoal(Document):
             frappe.throw(_("End Date must be on or after Start Date."))
         if not all(isfinite(value) for value in (self.target, self.actual)):
             frappe.throw(_("Target and measurement must be finite numbers."))
+        self.progress_percent = None
+        if self.progress_method == "Actual / Target":
+            if self.target <= 0:
+                frappe.throw(_("Actual / Target requires a positive target."))
+            progress = self.actual / self.target * 100
+            if not isfinite(progress):
+                frappe.throw(_("Calculated progress must be finite."))
+            self.progress_percent = progress
+        previous = self.get_doc_before_save()
+        if previous and (previous.company, previous.parent_goal or "") != (self.company, self.parent_goal or ""):
+            frappe.throw(_("Company and parent goal are fixed after creation."))
+        if self.parent_goal:
+            parent_company = frappe.db.get_value(self.doctype, self.parent_goal, "company")
+            if self.parent_goal == self.name or parent_company != self.company:
+                frappe.throw(_("Select an existing parent goal in the same company."))
 
     def on_trash(self):
         frappe.throw(_("Strategic goals are retained with their measurement history."))
