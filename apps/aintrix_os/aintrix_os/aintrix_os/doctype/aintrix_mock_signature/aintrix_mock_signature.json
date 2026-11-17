@@ -1,0 +1,68 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Mock Signature",
+  "module": "Aintrix OS",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "revision",
+    "signer_role",
+    "sequence",
+    "expires_on",
+    "status",
+    "receipt",
+    "completed_at"
+  ],
+  "fields": [
+    {
+      "fieldname": "revision",
+      "label": "Agreement Revision",
+      "fieldtype": "Link",
+      "options": "Aintrix Agreement Revision",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "signer_role",
+      "label": "Synthetic Signer Role",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sequence",
+      "label": "Requested Sequence",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expires_on",
+      "label": "Expires On",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Mock Status",
+      "fieldtype": "Select",
+      "options": "Pending\nMock Completed\nCancelled",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Pending",
+      "read_only": 1
+    },
+    {
+      "fieldname": "receipt",
+      "label": "Mock Receipt",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "completed_at",
+      "label": "Mock Completed At",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    }
+  ]
+}

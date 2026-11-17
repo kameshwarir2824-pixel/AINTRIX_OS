@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-accounting",
+  "page_name": "aintrix-accounting",
+  "title": "AINTRIX Accounting Inspection",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}

@@ -1,0 +1,72 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Funding Request",
+  "module": "Aintrix OS",
+  "autoname": "FUND-.#####",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "source_company",
+    "destination_company",
+    "currency",
+    "amount",
+    "purpose",
+    "evidence_reference",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "source_company",
+      "label": "Source Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "destination_company",
+      "label": "Destination Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Requested Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "amount",
+      "label": "Requested Amount",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "purpose",
+      "label": "Synthetic Funding Purpose",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "evidence_reference",
+      "label": "Synthetic Evidence Reference",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "status",
+      "label": "Intake Status",
+      "fieldtype": "Select",
+      "options": "Draft\nReady for Review",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Draft"
+    }
+  ]
+}
