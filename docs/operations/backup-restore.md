@@ -28,3 +28,9 @@ The 15 November 2026 local drill restored the synthetic database and both file a
 For the [aligned candidate](../engineering/phase-1-aligned-candidate.md), create the recovery site on a dedicated schema using the isolated Compose network scope. Use actual filenames from Bench backup output because file archives may be plain TAR. Compare records and exact file bytes after restoring under the tested image.
 
 The [Phase 1 security candidate](../engineering/phase-1-security-candidate.md) uses an independent rollback checkpoint and an unpublished recovery site. Rollback stops only the security project. Use the matching pre-change image and backup in separate recovery and keep the previous renderer off any promoted endpoint.
+
+## Expanded synthetic lab recovery drill
+
+The `20261117_114921` backup of `aintrix-phase2-workflow.localhost` was restored into `aintrix-expanded-recovery.localhost` using Bench with both file archives. The destination kept its own database identity and credential. Mail was muted, automatic scheduling disabled, and MCP remained disabled. Encrypted fields were outside this drill.
+
+`infra/scripts/check_expanded_recovery.py` compares the source and target immediately after restoration, before new source writes or unrelated migrations. It verifies 29 custom and native table snapshots, 19 file hashes, configuration invariants, and a read over the short worker queue. Two native rows differed only in their unused top-level `idx` after migration. The comparison preserves child table ordering. `infra/scripts/check_expanded_recovery_desk.cjs` verifies restored authentication, record routes, private revision download and hash, authorization and logout through a temporary frontend pinned to the target at loopback port 18089. Run it with the same private credential directory and Playwright setup as the active lab. Retain the destination DB and volumes as recovery evidence.

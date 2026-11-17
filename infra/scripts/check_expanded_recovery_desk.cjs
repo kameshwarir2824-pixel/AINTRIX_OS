@@ -1,0 +1,67 @@
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const base = 'http://127.0.0.1:18089';
+const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type)
+    + (name ? '/' + encodeURIComponent(name) : '');
+
+async function login(page, usr, secret) {
+    const pwd = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, secret), 'utf8').trim();
+    assert.equal((await page.request.post(base + '/api/method/login', { form: { usr, pwd } })).status(), 200);
+}
+
+async function check() {
+    const browser = await chromium.launch({ channel: 'chrome' });
+    try {
+        const admin = await browser.newPage();
+        const restricted = await browser.newPage();
+        const guest = await browser.newPage();
+        await login(admin, 'Administrator', 'workflow-admin');
+        await admin.goto(base + '/desk');
+        await admin.waitForFunction(() => window.frappe?.boot);
+        assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-expanded-recovery.localhost');
+        await login(restricted, 'phase2-workflow-restricted@example.invalid', 'restricted');
+        for (const type of ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
+            'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit']) {
+            const collection = await admin.request.get(resource(type), { params: { limit_page_length: '1' } });
+            assert.equal(collection.status(), 200, type);
+            const [{ name }] = (await collection.json()).data;
+            const response = await admin.request.get(resource(type, name));
+            assert.equal(response.status(), 200, type);
+            if (type === 'Aintrix Agreement Revision') {
+                const revision = (await response.json()).data;
+                const fileApi = resource('File', revision.document_file);
+                const file = (await (await admin.request.get(fileApi)).json()).data;
+                const download = await admin.request.get(base + file.file_url);
+                assert.equal(download.status(), 200);
+                assert.equal(createHash('sha256').update(await download.body()).digest('hex'), revision.integrity_sha256);
+                for (const actor of [restricted, guest]) {
+                    assert.equal((await actor.request.get(fileApi)).status(), 403);
+                    assert.equal((await actor.request.get(base + file.file_url)).status(), 403);
+                }
+                await admin.evaluate(([type, name]) => frappe.set_route('Form', type, name), [type, name]);
+                const hash = admin.getByText(revision.integrity_sha256, { exact: true }).filter({ visible: true }).first();
+                await hash.waitFor();
+            }
+            for (const actor of [restricted, guest]) {
+                assert.equal((await actor.request.get(resource(type, name))).status(), 403, type);
+            }
+        }
+        const csrf = await admin.evaluate(() => frappe.csrf_token);
+        assert.equal((await admin.request.post(base + '/api/method/logout', {
+            headers: { 'X-Frappe-CSRF-Token': csrf },
+        })).status(), 200);
+        assert.equal((await admin.request.get(resource('Aintrix Agreement Revision'))).status(), 403);
+        console.log('PASS restored Desk, six module records, private revision integrity, authorization and logout');
+    } finally {
+        await browser.close();
+    }
+}
+
+check().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
