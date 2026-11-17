@@ -1,0 +1,74 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Vendor Review",
+  "module": "Aintrix OS",
+  "autoname": "VREV-.#####",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "company",
+    "supplier",
+    "purchase_request",
+    "review_owner",
+    "review_status",
+    "notes",
+    "review_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "supplier",
+      "label": "Supplier",
+      "fieldtype": "Link",
+      "options": "Supplier",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "purchase_request",
+      "label": "Draft Purchase Request",
+      "fieldtype": "Link",
+      "options": "Material Request"
+    },
+    {
+      "fieldname": "review_owner",
+      "label": "Review Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "review_status",
+      "label": "Review Status",
+      "fieldtype": "Select",
+      "options": "Pending\nReviewed",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Pending"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Review Notes",
+      "fieldtype": "Small Text",
+      "options": 1
+    },
+    {
+      "fieldname": "review_key",
+      "label": "Review Key",
+      "fieldtype": "Data",
+      "unique": 1,
+      "hidden": 1,
+      "read_only": 1
+    }
+  ]
+}

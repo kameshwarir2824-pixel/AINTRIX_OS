@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-crm",
+  "page_name": "aintrix-crm",
+  "title": "AINTRIX CRM Pipeline",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}

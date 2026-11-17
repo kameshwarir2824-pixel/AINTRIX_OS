@@ -1,0 +1,132 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const base = 'http://127.0.0.1:18088';
+const company = 'Workflow Test Venture';
+const owner = 'phase2-workflow-restricted@example.invalid';
+const pipeline = '/api/method/aintrix_os.aintrix_os.page.aintrix_crm.aintrix_crm.get_pipeline';
+
+async function login(page, usr, secret) {
+    const pwd = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, secret), 'utf8').trim();
+    assert.equal((await page.request.post(base + '/api/method/login', { form: { usr, pwd } })).status(), 200);
+}
+
+async function run() {
+    const browser = await chromium.launch({ channel: 'chrome' });
+    try {
+        const admin = await browser.newPage();
+        const restricted = await browser.newPage();
+        const guest = await browser.newPage();
+        await login(admin, 'Administrator', 'workflow-admin');
+        await admin.goto(base + '/desk');
+        await admin.waitForFunction(() => window.frappe?.boot);
+        assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        await login(restricted, owner, 'restricted');
+        const headers = { 'X-Frappe-CSRF-Token': await admin.evaluate(() => frappe.csrf_token) };
+        const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type)
+            + (name ? '/' + encodeURIComponent(name) : '');
+        const create = async (type, data) => {
+            const response = await admin.request.post(resource(type), { headers, data });
+            const payload = await response.json();
+            assert.equal(response.status(), 200, type + ' ' + (payload.exception || ''));
+            return payload.data;
+        };
+        const token = String(Date.now());
+        const lead = await create('Lead', {
+            company, first_name: 'Synthetic prospect ' + token, email_id: 'lead-' + token + '@example.invalid',
+        });
+        await admin.evaluate(name => frappe.set_route('Form', 'Lead', name), lead.name);
+        const leadStatus = admin.locator('select[data-fieldname="status"]:visible');
+        await leadStatus.selectOption('Interested');
+        await admin.waitForFunction(() => cur_frm.doc.status === 'Interested');
+        await admin.evaluate(() => cur_frm.save());
+        const qualified = await admin.request.get(resource('Lead', lead.name));
+        assert.equal((await qualified.json()).data.status, 'Interested');
+
+        await admin.evaluate(() => frappe.model.open_mapped_doc({
+            method: 'erpnext.crm.doctype.lead.lead.make_opportunity', frm: cur_frm,
+        }));
+        await admin.waitForFunction(name => window.cur_frm?.doctype === 'Opportunity' && cur_frm.doc.party_name === name, lead.name);
+        await admin.evaluate(company => cur_frm.set_value({
+            company, sales_stage: 'Qualification', opportunity_amount: 1000, probability: 40, currency: 'INR',
+        }), company);
+        await admin.evaluate(() => cur_frm.save());
+        await admin.waitForFunction(() => !cur_frm.is_new());
+        const opportunity = await admin.evaluate(() => cur_frm.doc.name);
+        const update = data => admin.request.put(resource('Opportunity', opportunity), { headers, data });
+        assert.equal((await update({ probability: 120 })).status(), 417);
+        assert.equal((await update({ company: 'Workflow Setup Company' })).status(), 417);
+        assert.equal((await update({ probability: 55 })).status(), 200);
+        const query = '?company=' + encodeURIComponent(company);
+        const summary = await admin.request.get(base + pipeline + query);
+        assert.equal(summary.status(), 200);
+        const { count, rows } = (await summary.json()).message;
+        assert.ok(count >= 1);
+        assert.equal(Number(rows.find(row => row.name === opportunity).weighted_estimate), 550);
+        await admin.goto(base + '/desk/aintrix-crm');
+        const companyField = admin.locator('input[data-fieldname="company"]:visible');
+        await companyField.fill(company);
+        await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();
+        const link = admin.getByRole('link', { name: new RegExp(opportunity) });
+        await link.waitFor();
+        await link.press('Enter');
+        await admin.waitForFunction(name => window.cur_frm?.doc.name === name, opportunity);
+
+        const vendor = await create('Supplier', {
+            supplier_name: 'Synthetic vendor ' + token, supplier_group: 'Services', supplier_type: 'Company',
+        });
+        const item = await create('Item', {
+            item_code: 'LAB-ITEM-' + token, item_name: 'Synthetic supply', item_group: 'Consumable',
+            stock_uom: 'Nos', is_stock_item: 0, is_purchase_item: 1,
+        });
+        const request = await create('Material Request', {
+            company, material_request_type: 'Purchase',
+            items: [{ item_code: item.name, qty: 2, schedule_date: '2090-01-01' }],
+        });
+        assert.equal(request.docstatus, 0);
+        const submit = await admin.request.put(resource('Material Request', request.name), { headers, data: { docstatus: 1 } });
+        assert.equal(submit.status(), 417);
+        const vendorData = {
+            company, supplier: vendor.name, purchase_request: request.name, review_owner: owner, notes: 'Synthetic review',
+        };
+        const review = await create('Aintrix Vendor Review', vendorData);
+        assert.equal((await admin.request.post(resource('Aintrix Vendor Review'), {
+            headers, data: { ...vendorData, company: 'Workflow Setup Company' },
+        })).status(), 417);
+        assert.equal((await admin.request.post(resource('Aintrix Vendor Review'), { headers, data: vendorData })).status(), 417);
+        await admin.evaluate(name => frappe.set_route('Form', 'Aintrix Vendor Review', name), review.name);
+        const reviewStatus = admin.locator('select[data-fieldname="review_status"]:visible');
+        await reviewStatus.selectOption('Reviewed');
+        await admin.waitForFunction(() => cur_frm.doc.review_status === 'Reviewed');
+        await admin.evaluate(() => cur_frm.save());
+        await admin.reload();
+        assert.equal(await reviewStatus.inputValue(), 'Reviewed');
+        await admin.locator('.timeline-item').filter({ hasText: 'Reviewed' }).first().waitFor();
+
+        for (const [type, name] of [['Opportunity', opportunity], ['Aintrix Vendor Review', review.name]]) {
+            const csv = base + '/api/method/frappe.desk.reportview.export_query?' + new URLSearchParams({
+                doctype: type, fields: '["name"]', filters: JSON.stringify({ name }), file_format_type: 'CSV',
+            });
+            const search = base + '/api/method/frappe.desk.search.search_link?' + new URLSearchParams({ doctype: type, txt: name });
+            const queued = csv + '&export_in_background=1';
+            assert.match(await (await admin.request.get(csv)).text(), new RegExp(name));
+            for (const actor of [restricted, guest]) {
+                for (const route of [resource(type, name), resource(type), csv, queued, base + pipeline + query]) {
+                    assert.equal((await actor.request.get(route)).status(), 403, route);
+                }
+                const lookup = await actor.request.get(search);
+                assert.ok(lookup.status() === 403 || (lookup.ok() && !(await lookup.text()).includes(name)));
+            }
+        }
+        console.log('PASS native Lead conversion, weighted pipeline, vendor review, purchase draft guard and access denial');
+    } finally {
+        await browser.close();
+    }
+}
+
+run().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

@@ -10,18 +10,33 @@ PRIVATE_LAB_DOCTYPES = {
     "Aintrix Agreement",
     "Aintrix Agreement Revision",
     "Aintrix Budget Scenario",
+    "Aintrix Capacity Allocation",
+    "Aintrix Compliance Obligation",
+    "Aintrix Continuity Record",
+    "Aintrix Funding Request",
     "Aintrix Goal Measurement",
+    "Aintrix Meeting Record",
+    "Aintrix Mock Signature",
     "Aintrix Operations Issue",
     "Aintrix Proposal Expiry",
     "Aintrix Renewal Reminder",
     "Aintrix Strategic Goal",
+    "Aintrix Summary Audit",
+    "Aintrix Vendor Review",
 }
+
+
+def private_lab_record(doctype):
+    return doctype in PRIVATE_LAB_DOCTYPES or (
+        frappe.local.site == "aintrix-phase2-workflow.localhost"
+        and doctype in {"Lead", "Opportunity", "Supplier", "Material Request"}
+    )
 
 
 class AgreementFilePrivacy:
     def before_insert(self):
         # File.before_insert writes bytes to disk before before_validate hooks run.
-        if self.attached_to_doctype in PRIVATE_LAB_DOCTYPES:
+        if private_lab_record(self.attached_to_doctype):
             require_private_registry_file(self)
         return super().before_insert()
 
@@ -52,7 +67,7 @@ def guard_v2_agreement_upload():
 
 def require_private_agreement_upload():
     doctype = frappe.form_dict.doctype
-    if doctype not in PRIVATE_LAB_DOCTYPES:
+    if not private_lab_record(doctype):
         return
     if frappe.session.user != "Administrator" or frappe.local.site != "aintrix-phase2-workflow.localhost":
         raise frappe.PermissionError
@@ -69,10 +84,10 @@ def deny_public_lab_file(doctype):
 def require_private_registry_file(doc, method=None):
     if doc.attached_to_doctype == "Aintrix Entity Profile" and not cint(doc.is_private):
         frappe.throw(_("Attachments linked to an entity profile must be private."))
-    if doc.attached_to_doctype in PRIVATE_LAB_DOCTYPES and not cint(doc.is_private):
+    if private_lab_record(doc.attached_to_doctype) and not cint(doc.is_private):
         deny_public_lab_file(doc.attached_to_doctype)
     previous = doc.get_doc_before_save()
-    if previous and previous.attached_to_doctype in PRIVATE_LAB_DOCTYPES:
+    if previous and private_lab_record(previous.attached_to_doctype):
         deny_finalized_agreement_file_change(previous)
         if (doc.attached_to_doctype, doc.attached_to_name) != (
             previous.attached_to_doctype, previous.attached_to_name
