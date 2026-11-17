@@ -126,3 +126,52 @@ node infra/scripts/check_wave_authorization.cjs
 ```
 
 Next independent slice. Add the scoped access-review and cross-goal KPI reports using native report pages and compare their outputs against existing proposal and measurement events. Preserve the disposable volume and backup on rollback. Keep commercial, approval, real signing, transfer and posting integrations disabled. ADR-0002 through ADR-0004 remain pending. Independent review remains deferred and production promotion remains NO-GO.
+
+## Expanded recovery and integrated workflows
+
+Starting checkpoint `703cbba`. Restored backup `20261117_114921` into the distinct database of `aintrix-expanded-recovery.localhost`. Bench restored both file archives and migrated the target with its independent database credential. App lists matched. Comparison after restart covered 29 table snapshots, 19 public/private file hashes, and the disabled scheduler and MCP configuration. Two native records had their unused top-level `idx` normalized from 1 to 0. Child row ordering matched. The short worker read the restored Agreement Revision table. Playwright on the temporary port 18089 verified native Desk, six module records, SHA-256 of a private revision, Guest/restricted denial, and logout. The temporary frontend was stopped and the restored database retained. The restored image was the prior expanded checkpoint, before this integration wave's schema changes. [Recovery procedure](../operations/backup-restore.md#expanded-synthetic-lab-recovery-drill).
+
+| Phase | Tested integration and Desk route | Remaining |
+| --- | --- | --- |
+| 3 | `/desk/aintrix-access-review` shows proposal state, age, review stamp, and last evaluator run. Expiry rows link to the scheduled audit event. Two queue runs preserved roles and User Permission state. | Remaining review outcome policy and all real provisioning. |
+| 4 | `/desk/aintrix-search` filters by Company and eight modules, retrieves authorized records server-side, and supports keyboard drill-down at 390px. `/desk/aintrix-home` exposes 22 links with the verified AURORA theme. | Broader accessibility audit and additional search coverage. |
+| 5 | Existing `/desk/aintrix-accounting` remains read-only. The budget comparison uses authorized, active native GL rows on same-Company Expense accounts. | Detailed reconciliation and any posting or consolidation policy. |
+| 6 | `/desk/aintrix-budget-inspection` selects the latest scenario per Cost Center/period, shows forecast variance and opens the underlying version. A period without expense entries shows NO ACTUAL DATA and returns null actual and actual variance. | Nonzero actuals were unavailable in the synthetic lab. No fixture GL entries were posted. Company-level and cross-scenario finance reporting remain open. |
+| 7 | The scheduler runner linked a private, hashed Agreement Revision to its Agreement, verified one renewal event after replay, and checked the due-renewal Command Centre filter. | Legal publishing and signing approval remain pending. |
+| 8 | Existing mock sequence, hash-backed receipt replay and cancellation passed regression. | No provider callback or legal signature activation. |
+| 9 | Existing funding intake passed regression. Command Centre reports review-ready requests by source Company. | No approval, GL posting, or transfer integration. |
+| 10 | `/desk/aintrix-command` has a synthetic Group view, a Company view, 17 live indicators, and an optional recorded-date window. Counts apply current status predicates to records created in the selected window. Browser verified Group count and historical empty window, filtered navigation and denial. | No approved business Group visibility or historical status reconstruction. |
+| 11 | `/desk/aintrix-kpi-portfolio` compares the corrected current value and a previous same-unit period, shows missing measurements and links goal hierarchy and original events. New unit validation and snapshotted At Least/At Most comparisons preserve existing history. | Trend charts and governed metric definitions. |
+| 12 | `/desk/aintrix-operations` joins native Task and ToDo assignments to Company-filtered risks and blockers. Browser verified overdue calculation, owner filtering, valid completion, invalid status and record drill-down. | Broader project/capacity dashboards and periodic mitigation workflows. |
+| 13 | `/desk/aintrix-crm` shows an Opportunity's next native ToDo date. Desk scheduling reused the same ToDo on replay. `/desk/aintrix-procurement` compares native draft Supplier Quotation lines tied to a draft Material Request, flags unmatched quantities and guards submission. | Lead activity analytics, estimate period UI and governed purchasing. |
+| 14 | New `Aintrix Compliance Reminder` records a due obligation once per date. The real long worker ran twice, and the fixture linked into a Meeting and native follow-up Task. The compliance form navigates to its reminders and meetings. | HR views, capacity rollups and separate continuity exercise revisions. |
+| 15 | Read checks include restore, authentication, record and file access, scheduled-job replay, quote and purchase draft boundaries, command performance and the existing audited mock summary. | Broader workload and security review, callback testing if a provider is chosen, and independent reviewer disposition. |
+
+Bench source sync and `migrate` ran only on the active disposable database for six new Pages, the compliance reminder DocType, and additions to Goal, Measurement, and Meeting metadata. Goal and Budget Bench tests ran. Protected baseline Bench passed 12/12, with Desk, logout, PDFKit, Chromium, MCP and loopback regressions passing. The cross-module authorization runner passed 14 record types. Development persistence checks confirmed native quotes and requests were never submitted, no GL Entries, Purchase Orders or email were created, and rollback-only load fixtures did not persist. The baseline kept DMA, DMB and DMG without the new Page and DocType.
+
+Command Centre measurement used a fresh Bench process, MariaDB session statement counts and Python memory tracing. Each warm scenario had 100 stable responses. Replacing per-panel existence checks with a single metadata query reduced warm SQL from 52 to 36 statements across all three scenarios. The first-call SQL count dropped from 54 to 38. Timings were local samples, including instrumentation.
+
+| Scenario | Before p50 / p95 / p99 ms | After p50 / p95 / p99 ms | After process RSS high-water |
+| --- | --- | --- | --- |
+| Warm Company | 62.0 / 116.9 / 127.6 | 54.1 / 104.0 / 111.5 | 97.22 MiB |
+| Warm Group with recorded-date window | 96.8 / 155.3 / 158.6 | 104.0 / 151.9 / 169.4 | 97.22 MiB |
+| Warm Company plus 120 rollback-only risks | 96.3 / 137.7 / 161.0 | 66.2 / 111.4 / 125.6 | 119.47 MiB |
+
+First-call instrumented time was 1092.5 ms before and 1213.4 ms after. Python traced peaks after the change were 20.57 MiB first call, 20.50 MiB warm Company, 20.51 MiB warm Group and 31.77 MiB with the larger fixture. The Group latency change was mixed.
+
+Commits `8242686` (restore), `a113125` (integrated reports) and `2c3685c` (commercial and compliance integration). Initial testing identified native Task datetime/date comparison and a Home test racing concurrent fixture changes. Normalize Task dates before due-date comparison. Match Home counts to the response that rendered the page and use exact accessible names. Retests passed.
+
+To reproduce, rebuild the app image from these commits, reuse the fixed disposable site/frontend and migrate only `aintrix-phase2-workflow.localhost`. Use the private Playwright environment defined earlier. From the repository root:
+
+```powershell
+node infra/scripts/check_integrated_reports.cjs
+node infra/scripts/check_commercial_lab.cjs
+node infra/scripts/check_governance_lab.cjs
+node infra/scripts/check_mock_funding.cjs
+node infra/scripts/check_aintrix_home.cjs
+node infra/scripts/check_wave_authorization.cjs
+Get-Content -Raw infra/scripts/check_proposal_expiry.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+Get-Content -Raw infra/scripts/measure_integrated_command.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+```
+
+Next independent slice. Add synthetic organization and Department inspection, then build an assignment and mitigation drill-down over the verified native Task/ToDo and Company boundaries. Keep ADR-0002/0003/0004 actions disabled. Phase 2 engineering remains PASS with formal acceptance pending. Independent review remains deferred and production promotion remains NO-GO.

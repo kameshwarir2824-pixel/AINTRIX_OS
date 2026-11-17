@@ -22,7 +22,10 @@ async function check() {
         for (const actor of [restricted, guest]) {
             assert.equal((await actor.request.get(base + endpoint)).status(), 403);
         }
-        const response = await admin.request.get(base + endpoint);
+        await admin.goto(base + '/desk/aintrix-entity-profile');
+        const modulesLoaded = admin.waitForResponse(response => new URL(response.url()).pathname === endpoint);
+        await admin.getByRole('link', { name: 'AINTRIX Home', exact: true }).first().click();
+        const response = await modulesLoaded;
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
         assert.equal(modules.length, 22);
@@ -31,12 +34,12 @@ async function check() {
             assert.ok(Number(module.total) > 0);
             assert.ok(module.recent[0]?.modified);
         }
-        await admin.goto(base + '/desk/aintrix-entity-profile');
-        await admin.getByRole('link', { name: 'AINTRIX Home', exact: true }).first().click();
         await admin.waitForURL(/aintrix-home/);
         const region = admin.getByRole('region', { name: 'Available modules' });
         for (const module of modules) {
-            await region.getByRole('link', { name: module.route ? module.label : module.label + ' (' + module.total + ')' }).waitFor();
+            await region.getByRole('link', {
+                name: module.route ? module.label : module.label + ' (' + module.total + ')', exact: true,
+            }).waitFor();
         }
         const agreement = region.getByRole('link', { name: /^Agreement Register/ });
         for (const width of [1280, 390]) {
