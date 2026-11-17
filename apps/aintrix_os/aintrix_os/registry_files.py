@@ -12,6 +12,7 @@ PRIVATE_LAB_DOCTYPES = {
     "Aintrix Budget Scenario",
     "Aintrix Capacity Allocation",
     "Aintrix Compliance Obligation",
+    "Aintrix Compliance Reminder",
     "Aintrix Continuity Record",
     "Aintrix Funding Request",
     "Aintrix Goal Measurement",
@@ -29,7 +30,7 @@ PRIVATE_LAB_DOCTYPES = {
 def private_lab_record(doctype):
     return doctype in PRIVATE_LAB_DOCTYPES or (
         frappe.local.site == "aintrix-phase2-workflow.localhost"
-        and doctype in {"Lead", "Opportunity", "Supplier", "Material Request"}
+        and doctype in {"Lead", "Opportunity", "Supplier", "Material Request", "Supplier Quotation"}
     )
 
 

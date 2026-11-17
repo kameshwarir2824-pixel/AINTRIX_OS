@@ -15,6 +15,7 @@
     "agenda",
     "minutes",
     "decisions",
+    "compliance_obligation",
     "follow_up_task",
     "status"
   ],
@@ -71,6 +72,12 @@
       "fieldname": "decisions",
       "label": "Decisions",
       "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "compliance_obligation",
+      "label": "Compliance Obligation",
+      "fieldtype": "Link",
+      "options": "Aintrix Compliance Obligation"
     },
     {
       "fieldname": "follow_up_task",

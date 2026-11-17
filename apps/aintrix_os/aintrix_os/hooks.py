@@ -8,7 +8,7 @@ required_apps = ["erpnext"]
 after_install = "aintrix_os.site_security.disable_builtin_mcp"
 after_migrate = "aintrix_os.site_security.disable_builtin_mcp"
 
-doctype_js = {"Company": "public/js/company_registry.js"}
+doctype_js = {"Company": "public/js/company_registry.js", "Opportunity": "public/js/opportunity_follow_up.js"}
 before_request = [
     "aintrix_os.lab_pdf.set_lab_pdf_origin",
     "aintrix_os.registry_files.guard_v2_agreement_upload",
@@ -27,6 +27,7 @@ permission_query_conditions = {
     "Lead": "aintrix_os.lab_commercial.query_condition",
     "Opportunity": "aintrix_os.lab_commercial.query_condition",
     "Supplier": "aintrix_os.lab_commercial.query_condition",
+    "Supplier Quotation": "aintrix_os.lab_commercial.query_condition",
     "Material Request": "aintrix_os.lab_commercial.query_condition",
 }
 
@@ -34,11 +35,13 @@ has_permission = {
     "Lead": "aintrix_os.lab_commercial.has_document_permission",
     "Opportunity": "aintrix_os.lab_commercial.has_document_permission",
     "Supplier": "aintrix_os.lab_commercial.has_document_permission",
+    "Supplier Quotation": "aintrix_os.lab_commercial.has_document_permission",
     "Material Request": "aintrix_os.lab_commercial.has_document_permission",
 }
 
 scheduler_events = {
     "daily_long": [
+        "aintrix_os.aintrix_os.doctype.aintrix_compliance_reminder.aintrix_compliance_reminder.record_due_obligations",
         "aintrix_os.aintrix_os.doctype.aintrix_proposal_expiry.aintrix_proposal_expiry.record_expired_proposals",
         "aintrix_os.aintrix_os.doctype.aintrix_renewal_reminder.aintrix_renewal_reminder.record_due_renewals",
     ],
@@ -49,6 +52,10 @@ doc_events = {
     "Lead": {"validate": "aintrix_os.lab_commercial.validate_crm"},
     "Opportunity": {"validate": "aintrix_os.lab_commercial.validate_crm"},
     "Material Request": {
+        "validate": "aintrix_os.lab_commercial.validate_purchase_draft",
+        "before_submit": "aintrix_os.lab_commercial.validate_purchase_draft",
+    },
+    "Supplier Quotation": {
         "validate": "aintrix_os.lab_commercial.validate_purchase_draft",
         "before_submit": "aintrix_os.lab_commercial.validate_purchase_draft",
     },

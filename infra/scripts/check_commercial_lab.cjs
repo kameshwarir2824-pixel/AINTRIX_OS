@@ -73,6 +73,21 @@ async function run() {
         await link.waitFor();
         await link.press('Enter');
         await admin.waitForFunction(name => window.cur_frm?.doc.name === name, opportunity);
+        await admin.getByRole('button', { name: 'Schedule Synthetic Follow-up', exact: true }).click();
+        const followUpInput = admin.locator('.modal:visible input[data-fieldname="due_date"]');
+        const displayDate = await admin.evaluate(() => frappe.datetime.str_to_user('2090-01-01'));
+        await followUpInput.fill(displayDate);
+        await followUpInput.press('Tab');
+        await admin.getByRole('button', { name: 'Save Follow-up', exact: true }).click();
+        await admin.waitForFunction(name => window.cur_frm?.doctype === 'ToDo' &&
+            cur_frm.doc.reference_name === name, opportunity);
+        const todoName = await admin.evaluate(() => cur_frm.doc.name);
+        const followUp = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_crm.aintrix_crm.record_follow_up';
+        const replay = await admin.request.post(followUp, { headers, data: { opportunity, due_date: '2090-01-01' } });
+        assert.equal(replay.status(), 200);
+        assert.equal((await replay.json()).message, todoName);
+        const updatedPipeline = await admin.request.get(base + pipeline + query);
+        assert.equal((await updatedPipeline.json()).message.rows.find(row => row.name === opportunity).next_follow_up, '2090-01-01');
 
         const vendor = await create('Supplier', {
             supplier_name: 'Synthetic vendor ' + token, supplier_group: 'Services', supplier_type: 'Company',
@@ -96,6 +111,39 @@ async function run() {
             headers, data: { ...vendorData, company: 'Workflow Setup Company' },
         })).status(), 417);
         assert.equal((await admin.request.post(resource('Aintrix Vendor Review'), { headers, data: vendorData })).status(), 417);
+        const quoteLine = {
+            item_code: item.name, uom: request.items[0].uom, conversion_factor: 1, qty: 2, rate: 42,
+            material_request: request.name, material_request_item: request.items[0].name,
+        };
+        const quoteData = {
+            company, supplier: vendor.name, currency: 'INR', conversion_rate: 1,
+            items: [quoteLine],
+        };
+        const quote = await create('Supplier Quotation', quoteData);
+        const differentQty = await create('Supplier Quotation', { ...quoteData, items: [{ ...quoteLine, qty: 1 }] });
+        const quoteSubmit = await admin.request.put(resource('Supplier Quotation', quote.name), {
+            headers, data: { docstatus: 1 },
+        });
+        assert.equal(quoteSubmit.status(), 417);
+        const compare = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.compare_request?' +
+            new URLSearchParams({ company, request_name: request.name });
+        const comparison = await admin.request.get(compare);
+        assert.equal(comparison.status(), 200);
+        const quoteRows = (await comparison.json()).message.rows;
+        assert.equal(quoteRows.find(row => row.parent === quote.name).comparable, true);
+        assert.equal(quoteRows.find(row => row.parent === quote.name).net_amount, 84);
+        assert.equal(quoteRows.find(row => row.parent === differentQty.name).comparable, false);
+        await admin.goto(base + '/desk/aintrix-procurement');
+        await admin.locator('input[data-fieldname="company"]:visible').fill(company);
+        await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();
+        await admin.locator('input[data-fieldname="request_name"]:visible').fill(request.name);
+        await admin.getByText(request.name, { exact: true }).filter({ visible: true }).last().click();
+        await admin.getByRole('button', { name: 'Compare Quotes', exact: true }).click();
+        await admin.getByRole('button', { name: /Comparable scope/ }).click();
+        await admin.waitForFunction(name => window.cur_frm?.doc.name === name, quote.name);
+        for (const actor of [restricted, guest]) {
+            assert.equal((await actor.request.get(compare)).status(), 403);
+        }
         await admin.evaluate(name => frappe.set_route('Form', 'Aintrix Vendor Review', name), review.name);
         const reviewStatus = admin.locator('select[data-fieldname="review_status"]:visible');
         await reviewStatus.selectOption('Reviewed');

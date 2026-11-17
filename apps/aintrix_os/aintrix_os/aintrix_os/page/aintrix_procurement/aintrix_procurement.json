@@ -1,0 +1,9 @@
+{
+  "doctype": "Page",
+  "name": "aintrix-procurement",
+  "page_name": "aintrix-procurement",
+  "title": "AINTRIX Procurement Comparison",
+  "module": "Aintrix OS",
+  "standard": "Yes",
+  "roles": [{"role": "System Manager"}]
+}

@@ -61,6 +61,7 @@ async function check() {
         const draft = {
             company, title: 'Synthetic meeting ' + token, organizer: owner, participants: owner,
             meeting_date: '2026-11-17', agenda: 'Discuss the synthetic fixture', follow_up_task: task,
+            compliance_obligation: obligationName,
         };
         assert.equal((await create(meeting, { ...draft, company: 'Workflow Setup Company' })).status(), 417);
         assert.equal((await create(meeting, { ...draft, status: 'Recorded' })).status(), 417);
@@ -105,6 +106,12 @@ async function check() {
                 }
             }
         }
+        await open(compliance, obligationName);
+        await admin.getByRole('button', { name: 'Related Meetings', exact: true }).click();
+        await admin.getByText(draft.title, { exact: true }).filter({ visible: true }).first().waitFor();
+        await open(compliance, obligationName);
+        await admin.getByRole('button', { name: 'Reminder History', exact: true }).click();
+        await admin.waitForURL(/aintrix-compliance-reminder/);
         console.log('PASS overdue compliance review, meeting minutes, Task scope, history, private evidence and denial');
     } finally {
         await browser.close();

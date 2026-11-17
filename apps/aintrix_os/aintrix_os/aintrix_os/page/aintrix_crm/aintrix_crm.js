@@ -39,7 +39,7 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
                     });
                     link.textContent = __('{0} · {1} · weighted estimate {2} {3}', [
                         row.name, row.sales_stage || __('No stage'), row.currency || '', row.weighted_estimate,
-                    ]);
+                    ]) + (row.next_follow_up ? __(' · Follow-up {0}', [row.next_follow_up]) : '');
                     results.append(link);
                 }
             } catch {

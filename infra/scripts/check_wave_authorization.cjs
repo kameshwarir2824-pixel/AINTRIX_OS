@@ -5,8 +5,8 @@ const { request } = require('playwright');
 
 const baseURL = 'http://127.0.0.1:18088';
 const types = [
-    'Lead', 'Opportunity', 'Supplier', 'Material Request', 'Aintrix Vendor Review',
-    'Aintrix Compliance Obligation', 'Aintrix Meeting Record', 'Aintrix Capacity Allocation',
+    'Lead', 'Opportunity', 'Supplier', 'Supplier Quotation', 'Material Request', 'Aintrix Vendor Review',
+    'Aintrix Compliance Obligation', 'Aintrix Compliance Reminder', 'Aintrix Meeting Record', 'Aintrix Capacity Allocation',
     'Aintrix Continuity Record', 'Aintrix Mock Signature', 'Aintrix Funding Request', 'Aintrix Summary Audit',
 ];
 
@@ -40,7 +40,7 @@ async function check() {
                 assert.ok(result.status() === 403 || (result.ok() && !(await result.text()).includes(name)), doctype);
             }
         }
-        console.log('PASS Guest and restricted denial for list, detail, search and sync/queued exports across 12 types');
+        console.log('PASS Guest and restricted denial for list, detail, search and sync/queued exports across %s types', types.length);
     } finally {
         await Promise.all([admin.dispose(), restricted.dispose(), guest.dispose()]);
     }

@@ -19,6 +19,11 @@ class AintrixMeetingRecord(Document):
                 frappe.throw(_("Enter one existing synthetic participant login per line."))
         if self.status == "Recorded" and not (self.minutes or "").strip():
             frappe.throw(_("Enter minutes before recording the meeting."))
+        if self.compliance_obligation:
+            obligation = frappe.get_doc("Aintrix Compliance Obligation", self.compliance_obligation)
+            obligation.check_permission("read")
+            if obligation.company != self.company:
+                frappe.throw(_("Compliance Obligation must belong to the meeting Company."))
         if self.follow_up_task:
             task = frappe.get_doc("Task", self.follow_up_task)
             task.check_permission("read")

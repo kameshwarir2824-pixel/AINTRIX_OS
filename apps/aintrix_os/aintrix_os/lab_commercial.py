@@ -42,8 +42,8 @@ def validate_crm(doc, method=None):
 
 
 def validate_purchase_draft(doc, method=None):
-    if frappe.local.site == SITE and doc.material_request_type == "Purchase":
+    if frappe.local.site == SITE and (doc.doctype == "Supplier Quotation" or doc.material_request_type == "Purchase"):
         if frappe.session.user != "Administrator":
             raise frappe.PermissionError
         if method == "before_submit":
-            frappe.throw(_("Purchase requests remain in draft in the synthetic lab."))
+            frappe.throw(_("Purchase requests and supplier quotations remain in draft in the synthetic lab."))

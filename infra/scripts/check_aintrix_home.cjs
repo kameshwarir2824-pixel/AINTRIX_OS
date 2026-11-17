@@ -25,7 +25,7 @@ async function check() {
         const response = await admin.request.get(base + endpoint);
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
-        assert.equal(modules.length, 16);
+        assert.equal(modules.length, 22);
         for (const module of modules) {
             if (module.route) continue;
             assert.ok(Number(module.total) > 0);

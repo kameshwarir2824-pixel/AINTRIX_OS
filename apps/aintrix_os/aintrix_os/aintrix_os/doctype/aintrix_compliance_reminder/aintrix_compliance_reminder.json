@@ -1,0 +1,37 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Compliance Reminder",
+  "module": "Aintrix OS",
+  "permissions": [],
+  "field_order": [
+    "obligation",
+    "due_date",
+    "recorded_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "obligation",
+      "label": "Compliance Obligation",
+      "fieldtype": "Link",
+      "options": "Aintrix Compliance Obligation",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "due_date",
+      "label": "Due Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "recorded_on",
+      "label": "Recorded On",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "read_only": 1
+    }
+  ]
+}

@@ -32,4 +32,16 @@ def get_modules():
         modules.append({"label": "Command Centre", "route": "/desk/aintrix-command"})
     if frappe.db.exists("Page", "aintrix-accounting"):
         modules.append({"label": "Accounting Inspection", "route": "/desk/aintrix-accounting"})
+    if frappe.db.exists("Page", "aintrix-budget-inspection"):
+        modules.append({"label": "Budget Inspection", "route": "/desk/aintrix-budget-inspection"})
+    if frappe.db.exists("Page", "aintrix-kpi-portfolio"):
+        modules.append({"label": "KPI Portfolio", "route": "/desk/aintrix-kpi-portfolio"})
+    if frappe.db.exists("Page", "aintrix-operations"):
+        modules.append({"label": "Operations", "route": "/desk/aintrix-operations"})
+    if frappe.db.exists("Page", "aintrix-access-review"):
+        modules.append({"label": "Access Review", "route": "/desk/aintrix-access-review"})
+    if frappe.db.exists("Page", "aintrix-search"):
+        modules.append({"label": "Unified Search", "route": "/desk/aintrix-search"})
+    if frappe.db.exists("Page", "aintrix-procurement"):
+        modules.append({"label": "Procurement Comparison", "route": "/desk/aintrix-procurement"})
     return modules
