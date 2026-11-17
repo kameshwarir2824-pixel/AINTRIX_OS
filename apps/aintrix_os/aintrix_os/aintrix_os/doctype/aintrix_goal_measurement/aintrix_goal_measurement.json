@@ -1,0 +1,123 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Goal Measurement",
+  "module": "Aintrix OS",
+  "autoname": "MEAS-.#####",
+  "permissions": [],
+  "field_order": [
+    "goal",
+    "company",
+    "period_start",
+    "period_end",
+    "measured_on",
+    "actual",
+    "unit",
+    "evidence_reference",
+    "notes",
+    "supersedes",
+    "target_snapshot",
+    "method_snapshot",
+    "progress_percent",
+    "event_key"
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "fields": [
+    {
+      "fieldname": "goal",
+      "label": "Strategic Goal",
+      "fieldtype": "Link",
+      "options": "Aintrix Strategic Goal",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "period_start",
+      "label": "Period Start",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_end",
+      "label": "Period End",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "measured_on",
+      "label": "Measured On",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "actual",
+      "label": "Measured Value",
+      "fieldtype": "Float",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "unit",
+      "label": "Measurement Unit",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "evidence_reference",
+      "label": "Evidence Reference",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "supersedes",
+      "label": "Corrects Measurement",
+      "fieldtype": "Link",
+      "options": "Aintrix Goal Measurement"
+    },
+    {
+      "fieldname": "target_snapshot",
+      "label": "Target at Recording",
+      "fieldtype": "Float",
+      "read_only": 1
+    },
+    {
+      "fieldname": "method_snapshot",
+      "label": "Progress Method at Recording",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "progress_percent",
+      "label": "Progress (%)",
+      "fieldtype": "Float",
+      "read_only": 1,
+      "depends_on": "eval:doc.method_snapshot"
+    },
+    {
+      "fieldname": "event_key",
+      "label": "Event Key",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "unique": 1,
+      "hidden": 1
+    }
+  ]
+}

@@ -67,11 +67,58 @@ async function check() {
         assert.equal(updated.progress_percent, 70);
         await admin.locator('.timeline-item').filter({ hasText: 'Latest Measurement' }).first().waitFor();
 
+        const measurements = base + '/api/resource/Aintrix%20Goal%20Measurement';
+        const observation = {
+            goal: name, company: goal.company, period_start: '2026-11-20', period_end: '2026-11-23',
+            measured_on: '2026-11-23', actual: 4, unit: 'activities', evidence_reference: 'Synthetic fixture A',
+        };
+        for (const changes of [
+            { period_start: '2026-11-24' }, { period_end: '2026-12-02' }, { company: 'Workflow Setup Company' },
+        ]) {
+            assert.equal((await admin.request.post(measurements, options({ ...observation, ...changes }))).status(), 417);
+        }
+        const first = await admin.request.post(measurements, options(observation));
+        assert.equal(first.status(), 200);
+        const original = (await first.json()).data;
+        assert.equal(original.progress_percent, 40);
+        assert.equal(original.owner, 'Administrator');
+        assert.ok(original.creation);
+        assert.equal((await admin.request.post(measurements, options(observation))).status(), 417);
+        assert.equal((await admin.request.put(measurements + '/' + original.name, options({ actual: 1 }))).status(), 417);
+        const correction = { ...observation, actual: 6, supersedes: original.name, notes: 'Fixture count corrected' };
+        const corrected = await admin.request.post(measurements, options(correction));
+        assert.equal(corrected.status(), 200);
+        const revised = (await corrected.json()).data;
+        assert.equal(revised.progress_percent, 60);
+        assert.equal((await admin.request.post(measurements, options(correction))).status(), 417);
+        assert.equal((await (await admin.request.get(measurements + '/' + original.name)).json()).data.actual, 4);
+        const earlier = await admin.request.post(measurements, options({
+            ...observation, period_start: '2026-11-17', period_end: '2026-11-19', measured_on: '2026-11-19', actual: 2,
+        }));
+        assert.equal(earlier.status(), 200);
+        await admin.reload();
+        await admin.getByText(/Latest period .*6 activities.*Previous period ending 2026-11-19: 2 activities/).first().waitFor();
+        const goalUrl = admin.url();
+        await admin.getByRole('button', { name: 'Record Measurement', exact: true }).click();
+        await admin.waitForFunction(([goal, company]) => window.cur_frm?.doctype === 'Aintrix Goal Measurement' &&
+            cur_frm.doc.goal === goal && cur_frm.doc.company === company, [name, observation.company]);
+        await admin.goto(goalUrl);
+        await admin.getByRole('button', { name: 'Measurement History', exact: true }).click();
+        await admin.getByText(revised.name, { exact: true }).first().waitFor();
+        await admin.getByText(original.name, { exact: true }).first().waitFor();
+
+        const exportRoute = base + '/api/method/frappe.desk.reportview.export_query?' + new URLSearchParams({
+            doctype: 'Aintrix Goal Measurement', fields: '["name"]', filters: JSON.stringify({ goal: name }), file_format_type: 'CSV',
+        });
+        assert.match(await (await admin.request.get(exportRoute)).text(), new RegExp(revised.name));
         for (const actor of [restricted, guest]) {
             assert.equal((await actor.request.get(resource)).status(), 403);
             assert.equal((await actor.request.get(resource + '/' + name)).status(), 403);
+            assert.equal((await actor.request.get(measurements)).status(), 403);
+            assert.equal((await actor.request.get(measurements + '/' + revised.name)).status(), 403);
+            assert.equal((await actor.request.get(exportRoute)).status(), 403);
         }
-        console.log('PASS goal validation, Desk measurement, history and owner/Guest denial');
+        console.log('PASS goal and periodic measurement validation, correction, immutable history, Desk summary and denial');
     } finally {
         await browser.close();
     }
