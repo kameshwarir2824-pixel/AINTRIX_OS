@@ -1,0 +1,108 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Operations Issue",
+  "module": "Aintrix OS",
+  "autoname": "OPS-.#####",
+  "title_field": "title",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "title",
+    "kind",
+    "company",
+    "task",
+    "responsible_owner",
+    "review_date",
+    "description",
+    "likelihood",
+    "impact",
+    "mitigation",
+    "status",
+    "resolution_notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "kind",
+      "label": "Record Type",
+      "fieldtype": "Select",
+      "options": "Risk\nBlocker",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "task",
+      "label": "ERPNext Task",
+      "fieldtype": "Link",
+      "options": "Task"
+    },
+    {
+      "fieldname": "responsible_owner",
+      "label": "Responsible Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "review_date",
+      "label": "Review Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "likelihood",
+      "label": "Likelihood",
+      "fieldtype": "Select",
+      "options": "\nLow\nMedium\nHigh"
+    },
+    {
+      "fieldname": "impact",
+      "label": "Impact",
+      "fieldtype": "Select",
+      "options": "\nLow\nMedium\nHigh"
+    },
+    {
+      "fieldname": "mitigation",
+      "label": "Mitigation",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Open\nMonitoring\nResolved",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "default": "Open"
+    },
+    {
+      "fieldname": "resolution_notes",
+      "label": "Resolution Notes",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

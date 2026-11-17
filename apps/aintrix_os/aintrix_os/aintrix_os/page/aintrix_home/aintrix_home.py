@@ -12,6 +12,8 @@ def get_modules():
         ("Access Proposals", "Aintrix Access Proposal"),
         ("Agreement Register", "Aintrix Agreement"),
         ("Strategic Goals", "Aintrix Strategic Goal"),
+        ("Operations Issues", "Aintrix Operations Issue"),
+        ("Budget Scenarios", "Aintrix Budget Scenario"),
     ):
         if not frappe.db.exists("DocType", doctype) or not frappe.has_permission(doctype, "read"):
             continue

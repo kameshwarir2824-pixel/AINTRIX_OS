@@ -25,12 +25,14 @@ async function check() {
         const response = await admin.request.get(base + endpoint);
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
-        assert.equal(modules.length, 4);
+        assert.equal(modules.length, 6);
         for (const module of modules) {
             assert.ok(Number(module.total) > 0);
             assert.ok(module.recent[0]?.modified);
         }
-        await admin.goto(base + '/desk/aintrix-home');
+        await admin.goto(base + '/desk/aintrix-entity-profile');
+        await admin.getByRole('link', { name: 'AINTRIX Home', exact: true }).first().click();
+        await admin.waitForURL(/aintrix-home/);
         const region = admin.getByRole('region', { name: 'Available modules' });
         for (const module of modules) {
             await region.getByRole('link', { name: module.label + ' (' + module.total + ')' }).waitFor();
@@ -50,7 +52,7 @@ async function check() {
         }
         await agreement.press('Enter');
         await admin.waitForURL(/aintrix-agreement/);
-        console.log('PASS authorized module counts, recent activity, responsive layout and keyboard navigation');
+        console.log('PASS native sidebar link, authorized module counts, activity, themes and keyboard navigation');
     } finally {
         await browser.close();
     }

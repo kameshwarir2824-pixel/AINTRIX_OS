@@ -1,0 +1,119 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Budget Scenario",
+  "module": "Aintrix OS",
+  "autoname": "SCN-.#####",
+  "title_field": "title",
+  "permissions": [],
+  "field_order": [
+    "title",
+    "company",
+    "cost_center",
+    "period_start",
+    "period_end",
+    "currency",
+    "budget_amount",
+    "forecast_amount",
+    "forecast_variance",
+    "previous_scenario",
+    "version_number",
+    "notes",
+    "chain_slot"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Scenario Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "cost_center",
+      "label": "Cost Center",
+      "fieldtype": "Link",
+      "options": "Cost Center",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "period_start",
+      "label": "Period Start",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_end",
+      "label": "Period End",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Company Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "budget_amount",
+      "label": "Synthetic Budget Estimate",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "forecast_amount",
+      "label": "Synthetic Forecast Estimate",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "forecast_variance",
+      "label": "Forecast minus Budget",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "previous_scenario",
+      "label": "Previous Scenario Version",
+      "fieldtype": "Link",
+      "options": "Aintrix Budget Scenario"
+    },
+    {
+      "fieldname": "version_number",
+      "label": "Version",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Assumptions and Revision Notes",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "chain_slot",
+      "label": "Chain Slot",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "unique": 1,
+      "hidden": 1
+    }
+  ]
+}
