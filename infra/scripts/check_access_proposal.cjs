@@ -1,0 +1,68 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const base = 'http://127.0.0.1:18088';
+const principal = 'phase2-workflow-restricted@example.invalid';
+const resource = base + '/api/resource/Aintrix%20Access%20Proposal';
+const profile = base + '/api/resource/Aintrix%20Entity%20Profile/WTV';
+
+async function login(page, user, file) {
+    const pwd = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, file), 'utf8').trim();
+    assert.equal((await page.request.post(base + '/api/method/login', { form: { usr: user, pwd } })).status(), 200);
+}
+
+async function check() {
+    const browser = await chromium.launch({ channel: 'chrome' });
+    try {
+        const admin = await browser.newPage();
+        const restricted = await browser.newPage();
+        const guest = await browser.newPage();
+        await login(admin, 'Administrator', 'workflow-admin');
+        await admin.goto(base + '/desk');
+        await admin.waitForFunction(() => window.frappe?.boot);
+        assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        await login(restricted, principal, 'restricted');
+        assert.equal((await restricted.request.get(profile)).status(), 403);
+
+        const csrf = await admin.evaluate(() => frappe.csrf_token);
+        const options = data => ({ data, headers: { 'X-Frappe-CSRF-Token': csrf } });
+        const draft = {
+            company: 'Workflow Test Venture', principal, purpose: 'Synthetic access review',
+            valid_from: '2026-11-17', valid_until: '2026-12-01',
+        };
+        const invalid = await admin.request.post(resource, options({ ...draft, valid_until: '2026-11-16' }));
+        assert.equal(invalid.status(), 417);
+        assert.match(JSON.stringify(await invalid.json()), /Valid Until must be on or after Valid From/);
+        const created = await admin.request.post(resource, options(draft));
+        assert.equal(created.status(), 200);
+        const name = (await created.json()).data.name;
+        await admin.evaluate(name => frappe.set_route('Form', 'Aintrix Access Proposal', name), name);
+        const purpose = admin.locator('textarea[data-fieldname="purpose"]:visible');
+        await purpose.waitFor();
+        assert.equal(await purpose.inputValue(), draft.purpose);
+        const withdrawn = admin.locator('input[data-fieldname="withdrawn"]:visible');
+        await withdrawn.check();
+        await admin.evaluate(() => cur_frm.save());
+        await admin.reload();
+        await withdrawn.waitFor();
+        assert.ok(await withdrawn.isChecked());
+        await admin.locator('.timeline-item').filter({ hasText: 'Withdrawn' }).first().waitFor();
+        const reopen = await admin.request.put(resource + '/' + name, options({ withdrawn: 0 }));
+        assert.equal(reopen.status(), 417);
+        for (const actor of [restricted, guest]) {
+            assert.equal((await actor.request.get(resource)).status(), 403);
+            assert.equal((await actor.request.get(resource + '/' + name)).status(), 403);
+            assert.equal((await actor.request.get(profile)).status(), 403);
+        }
+        console.log('PASS proposal validation, Desk withdrawal, history, irreversible withdrawal and access denial');
+    } finally {
+        await browser.close();
+    }
+}
+
+check().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

@@ -1,0 +1,77 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Strategic Goal",
+  "module": "Aintrix OS",
+  "autoname": "GOAL-.#####",
+  "title_field": "title",
+  "field_order": [
+    "company",
+    "title",
+    "goal_owner",
+    "metric",
+    "target",
+    "actual",
+    "start_date",
+    "end_date"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "title",
+      "label": "Goal",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "goal_owner",
+      "label": "Goal Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "metric",
+      "label": "Metric and Unit",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "target",
+      "label": "Target",
+      "fieldtype": "Float",
+      "reqd": 1
+    },
+    {
+      "fieldname": "actual",
+      "label": "Latest Measurement",
+      "fieldtype": "Float",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_date",
+      "label": "Start Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_date",
+      "label": "End Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    }
+  ],
+  "permissions": [],
+  "track_changes": 1
+}

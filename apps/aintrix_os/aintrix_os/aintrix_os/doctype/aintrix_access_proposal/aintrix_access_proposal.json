@@ -1,0 +1,63 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Access Proposal",
+  "module": "Aintrix OS",
+  "autoname": "ACC-PROP-.#####",
+  "field_order": [
+    "company",
+    "principal",
+    "purpose",
+    "valid_from",
+    "valid_until",
+    "withdrawn"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "principal",
+      "label": "Proposed User",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "purpose",
+      "label": "Purpose",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "label": "Valid From",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_until",
+      "label": "Valid Until",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "withdrawn",
+      "label": "Withdrawn",
+      "fieldtype": "Check",
+      "default": "0",
+      "description": "Withdraw the proposal. This record never grants access.",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ],
+  "permissions": [],
+  "track_changes": 1
+}
