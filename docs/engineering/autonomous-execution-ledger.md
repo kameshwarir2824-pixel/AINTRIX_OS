@@ -90,3 +90,39 @@ Get-Content -Raw infra/scripts/check_proposal_expiry.py | docker exec -i -w /hom
 Disposable Bench `run-tests --doctype` passed for Aintrix Goal Measurement, Aintrix Agreement, Aintrix Access Proposal, Aintrix Operations Issue, and Aintrix Budget Scenario. The Operations test initially reused a document with a stale in-memory timestamp after a rejected save. Reloading it before retry corrected the test. The protected baseline's 12-case Bench suite and Desk Playwright runner passed. PDFKit, Chromium containment, disabled MCP, Compose port policy and public Agreement file absence passed. The expanded privacy guard covers the new lab registers without changing the existing Entity Profile publication check.
 
 Phases 5, 8–10 and 13–15 received no new module implementation in this wave. Next independent slice is a synthetic ERPNext-native lead and opportunity pipeline with permission-aware reporting. Keep outbound communications and commercial transactions disabled. ADR-0002, ADR-0003 and ADR-0004 remain pending. Independent review stays deferred to Phase 15. Production promotion remains NO-GO.
+
+## Commercial, governance and command-centre continuation
+
+Starting checkpoint `1096ab4`. Verified a clean tree, separate database identities and fixed loopback routing. All new workflows use the authenticated Administrator of `aintrix-phase2-workflow.localhost`. No additions were installed on the protected Phase 2 database.
+
+| Phase and source | Working capability and UI | Remaining |
+| --- | --- | --- |
+| 3 | Existing proposals, expiry events and review queues remain available. Company-filtered pending review count and list drill-down added in Command Centre. | Dedicated review reports and lifecycle analytics. Provisioning remains approval-dependent. |
+| 4 | `/desk/aintrix-home` has 16 links, including native register counts and three pages. The Home runner passed sidebar access, two themes, desktop/mobile and keyboard checks. | Unified search and broader accessibility verification. |
+| 5 · SRS §7, V2 p. 19 | `/desk/aintrix-accounting` checks five native Company links, shows Account, Cost Center and active GL counts, and opens native General Ledger and Trial Balance. Bench and Playwright proved read-only behavior, Company scope and denial. | Reconciliation tooling, detailed GL analysis and governed accounting policies. |
+| 6–7 | Existing Budget Scenario and Agreement workflows are linked from Command Centre, with Company-filtered counts for scenario versions and due renewals. | Actual-versus-budget ledger mapping, forecast dashboards, and legal workflow approval. |
+| 8 · SRS §10, V2 pp. 19, 33 | `Aintrix Mock Signature` Desk actions verify Agreement Revision bytes, enforce request order and expiry, and record mock completion or cancellation. Same-action replay returns the same receipt. Browser denied restricted actions with a valid CSRF token. | Provider onboarding, legal authority and real signing remain disabled. |
+| 9 · SRS §§7.4–7.5, V2 p. 19 | `Aintrix Funding Request` validates different Companies, positive currency amount and evidence. Desk intake stops at Ready for Review and preserves its history. Bench verified the GL count did not change. | Approval, fund movement and posting require ADR-0003 and ADR-0004. |
+| 10 · SRS §4, V2 p. 19 | `/desk/aintrix-command` shows 12 Company-filtered indicators, recent activity and filtered Desk drill-downs. Browser verified count consistency, Company boundaries and 390px keyboard navigation. | Group-level access model and aggregation, financial totals, and richer panels. |
+| 11–12 | Existing measurement, risk and blocker registers are linked to Company-filtered Command Centre indicators. | Cross-goal KPI portfolio, project and assignment dashboards, and mitigation matrix. |
+| 13 · SRS §§13–14, V2 pp. 19–20 | `/desk/aintrix-crm` covers native Lead qualification and mapping to native Opportunity, validates Company and probability, and displays per-record weighted estimates. Native Supplier, Item and Material Request were exercised through `Aintrix Vendor Review`. Cross-Company links and duplicate reviews were rejected. Native purchase request submission was refused. | CRM assignment/follow-up reporting, quotation comparison and governed purchase approval. |
+| 14 · SRS §§17–18, 20, 23, V2 p. 20 | `Aintrix Compliance Obligation`, `Aintrix Meeting Record`, `Aintrix Capacity Allocation` and `Aintrix Continuity Record` support overdue review, minutes with native Task follow-up, native Project capacity and overlap checks, and exercise history. Bench and Playwright verified history, calculations, private evidence, and denial to named participants. | Compliance reminders, detailed meeting actions, cross-project capacity reconciliation and HR workflows. |
+| 15 · SRS §§22, 24–25, V2 pp. 20, 22 | Command Centre offers a deterministic local mock summary over authorized aggregate counts. `Aintrix Summary Audit` preserves the exact source counts and output. Playwright and Bench verified source consistency, immutable history, and authorization. The local 20-call Command Centre sample measured p50 146.9 ms and p95 250.8 ms. | Broader benchmarks, workload optimization, a restore rehearsal and independent review. |
+
+Implementation commits `edd53af` (CRM and procurement), `e6ba33a` (governance and resources), `a4237fb` (mock signatures, funding and accounting) and `f4558db` (Command Centre, Home and local mock analytics). The first CRM drill-down run timed out after duplicate Company selection events replaced the focused link. Deduplicating Company selection and using the native form route fixed it. Source was copied into existing lab containers and `bench --site aintrix-phase2-workflow.localhost migrate` applied eight new DocTypes and three native Pages. Restart checks confirmed all eight DocTypes held records and the baseline still held exactly DMA, DMB and DMG without the new DocTypes. The lab had zero Email Queue, Purchase Order and GL Entry records.
+
+Eight disposable Bench tests passed across `Aintrix Vendor Review`, `Aintrix Meeting Record`, `Aintrix Capacity Allocation`, `Aintrix Funding Request` and `Aintrix Summary Audit`. The protected baseline's 12 Bench tests, Desk runner and session invalidation runner passed. Chromium containment, PDFKit protections, disabled MCP and loopback-only publication passed. The authorization runner verified restricted and Guest denial across 12 native and custom types, including direct resources, search, synchronous export and queued-export initiation. Agreement, compliance and meeting fixtures left no public bytes. Disposable backup `20261117_114921` was created with files. Its archives contained all eight new tables and private Agreement, compliance and meeting evidence. No restore was run for this checkpoint.
+
+To reproduce, build the app image from the commits above, reuse the pinned disposable site/frontend and run `bench --site aintrix-phase2-workflow.localhost migrate` there only. Use the private Playwright environment documented earlier, then run from the repository root:
+
+```powershell
+node infra/scripts/check_commercial_lab.cjs
+node infra/scripts/check_governance_lab.cjs
+node infra/scripts/check_capacity_command.cjs
+node infra/scripts/check_mock_funding.cjs
+node infra/scripts/check_accounting_lab.cjs
+node infra/scripts/check_aintrix_home.cjs
+node infra/scripts/check_wave_authorization.cjs
+```
+
+Next independent slice. Add the scoped access-review and cross-goal KPI reports using native report pages and compare their outputs against existing proposal and measurement events. Preserve the disposable volume and backup on rollback. Keep commercial, approval, real signing, transfer and posting integrations disabled. ADR-0002 through ADR-0004 remain pending. Independent review remains deferred and production promotion remains NO-GO.
