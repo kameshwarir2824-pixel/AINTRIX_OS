@@ -44,4 +44,6 @@ def get_modules():
         modules.append({"label": "Unified Search", "route": "/desk/aintrix-search"})
     if frappe.db.exists("Page", "aintrix-procurement"):
         modules.append({"label": "Procurement Comparison", "route": "/desk/aintrix-procurement"})
+    if frappe.db.exists("Page", "aintrix-organization"):
+        modules.append({"label": "Organization", "route": "/desk/aintrix-organization"})
     return modules

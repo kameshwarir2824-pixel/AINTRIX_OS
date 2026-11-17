@@ -30,7 +30,7 @@ PRIVATE_LAB_DOCTYPES = {
 def private_lab_record(doctype):
     return doctype in PRIVATE_LAB_DOCTYPES or (
         frappe.local.site == "aintrix-phase2-workflow.localhost"
-        and doctype in {"Lead", "Opportunity", "Supplier", "Material Request", "Supplier Quotation"}
+        and doctype in {"Employee", "Lead", "Opportunity", "Supplier", "Material Request", "Supplier Quotation"}
     )
 
 

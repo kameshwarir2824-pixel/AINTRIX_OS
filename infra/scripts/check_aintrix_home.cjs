@@ -28,7 +28,7 @@ async function check() {
         const response = await modulesLoaded;
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
-        assert.equal(modules.length, 22);
+        assert.equal(modules.length, 23);
         for (const module of modules) {
             if (module.route) continue;
             assert.ok(Number(module.total) > 0);

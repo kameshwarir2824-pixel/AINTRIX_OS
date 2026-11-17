@@ -24,6 +24,7 @@ override_whitelisted_methods = {
 extend_doctype_class = {"File": ["aintrix_os.registry_files.AgreementFilePrivacy"]}
 
 permission_query_conditions = {
+    "Employee": "aintrix_os.lab_commercial.query_condition",
     "Lead": "aintrix_os.lab_commercial.query_condition",
     "Opportunity": "aintrix_os.lab_commercial.query_condition",
     "Supplier": "aintrix_os.lab_commercial.query_condition",
@@ -32,6 +33,7 @@ permission_query_conditions = {
 }
 
 has_permission = {
+    "Employee": "aintrix_os.lab_commercial.has_document_permission",
     "Lead": "aintrix_os.lab_commercial.has_document_permission",
     "Opportunity": "aintrix_os.lab_commercial.has_document_permission",
     "Supplier": "aintrix_os.lab_commercial.has_document_permission",
@@ -48,6 +50,7 @@ scheduler_events = {
 }
 
 doc_events = {
+    "Employee": {"validate": "aintrix_os.lab_commercial.validate_employee"},
     "File": {"before_validate": "aintrix_os.registry_files.require_private_registry_file"},
     "Lead": {"validate": "aintrix_os.lab_commercial.validate_crm"},
     "Opportunity": {"validate": "aintrix_os.lab_commercial.validate_crm"},

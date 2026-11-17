@@ -47,3 +47,29 @@ def validate_purchase_draft(doc, method=None):
             raise frappe.PermissionError
         if method == "before_submit":
             frappe.throw(_("Purchase requests and supplier quotations remain in draft in the synthetic lab."))
+
+
+def validate_employee(doc, method=None):
+    if frappe.local.site != SITE:
+        return
+    if frappe.session.user != "Administrator":
+        raise frappe.PermissionError
+    if not (doc.first_name or "").startswith("Synthetic "):
+        frappe.throw(_("Use a Synthetic employee fixture name."))
+    if doc.department and frappe.db.get_value("Department", doc.department, "company") != doc.company:
+        frappe.throw(_("Department must belong to the Employee Company."))
+    previous = doc.get_doc_before_save()
+    if previous and previous.company != doc.company:
+        frappe.throw(_("Employee Company is fixed after creation."))
+    # Locking the Company serializes reporting-link edits across its synthetic directory.
+    frappe.get_doc("Company", doc.company, for_update=True)
+    visited = {doc.name}
+    manager = doc.reports_to
+    while manager:
+        if manager in visited:
+            frappe.throw(_("Employee reporting relationships cannot contain a cycle."))
+        visited.add(manager)
+        row = frappe.db.get_value("Employee", manager, ["company", "reports_to"], as_dict=True)
+        if not row or row.company != doc.company:
+            frappe.throw(_("Manager must belong to the Employee Company."))
+        manager = row.reports_to
