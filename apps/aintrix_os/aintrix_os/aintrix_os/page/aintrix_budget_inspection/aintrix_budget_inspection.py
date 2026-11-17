@@ -1,11 +1,10 @@
 """Compare synthetic estimates with scoped native expense entries, when available."""
 
-from decimal import Decimal
-
 import frappe
 from frappe.query_builder.functions import Count, Sum
 
 from aintrix_os.lab_reporting import company_scope, reporting_dates
+from aintrix_os.finance_diagnostics import expense_variance
 
 
 @frappe.whitelist(methods=["GET"])
@@ -37,10 +36,9 @@ def compare(company, from_date, to_date):
                    & entry.posting_date.between(row.period_start, row.period_end))
         ).run(as_dict=True)[0]
         row.expense_entries = totals.entries
-        row.expense_actual = totals.amount if totals.entries else None
-        row.diagnostic_actual_variance = (
-            Decimal(str(row.expense_actual)) - Decimal(str(row.budget_amount))
-            if totals.entries else None
-        )
+        calculation = expense_variance(row.budget_amount, totals.amount, totals.entries)
+        row.expense_actual = calculation["actual"]
+        row.diagnostic_actual_variance = calculation["variance"]
+        row.diagnostic_variance_percent = calculation["variance_percent"]
         result.append(row)
     return result

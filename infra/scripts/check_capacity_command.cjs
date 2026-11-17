@@ -78,7 +78,7 @@ async function check() {
         const summary = await admin.request.get(base + command + companyQuery);
         assert.equal(summary.status(), 200);
         const { panels, recent } = (await summary.json()).message;
-        assert.equal(panels.length, 17);
+        assert.equal(panels.length, 19);
         assert.ok(recent.length > 0 && recent.length <= 5);
         const entity = panels.find(row => row.doctype === 'Aintrix Entity Profile');
         assert.equal(entity.count, 1);
@@ -103,9 +103,25 @@ async function check() {
         const audit = (await (await admin.request.get(auditRoute)).json()).data;
         assert.equal(audit.summary_text, output.summary);
         assert.equal(JSON.parse(audit.source_snapshot).find(row => row.label === 'Entity profiles').count, 1);
+        const verifyRoute = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_command.aintrix_command.verify_summary?name=' +
+            encodeURIComponent(output.audit);
+        const verification = await admin.request.get(verifyRoute);
+        assert.equal(verification.status(), 200);
+        const verified = (await verification.json()).message;
+        assert.equal(verified.matches_snapshot, true);
+        assert.match(verified.snapshot_sha256, /^[a-f0-9]{64}$/);
+        await admin.evaluate(name => frappe.set_route('Form', 'Aintrix Summary Audit', name), output.audit);
+        await admin.getByRole('button', { name: 'Verify Source Snapshot', exact: true }).click();
+        await admin.getByText(new RegExp('Summary matches its recorded source snapshot')).first().waitFor();
+        await admin.keyboard.press('Escape');
+        await admin.goto(base + '/desk/aintrix-command');
+        await field.fill(company);
+        await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();
+        await indicator.waitFor();
         assert.equal((await admin.request.put(auditRoute, { headers, data: { summary_text: 'Altered' } })).status(), 403);
         for (const actor of [restricted, guest]) {
             assert.equal((await actor.request.get(auditRoute)).status(), 403);
+            assert.equal((await actor.request.get(verifyRoute)).status(), 403);
         }
         await restricted.goto(base + '/desk');
         await restricted.waitForFunction(() => window.frappe?.csrf_token);

@@ -1,6 +1,8 @@
 """Company-filtered counts over installed synthetic-lab modules."""
 
 import frappe
+import json
+from hashlib import sha256
 from frappe.utils import today
 
 from aintrix_os.lab_reporting import company_scope, reporting_dates
@@ -36,6 +38,8 @@ def get_summary(company=None, scope="Company", from_date=None, to_date=None):
         ("Capacity allocation windows", "Aintrix Capacity Allocation", {}),
         ("Funding intake awaiting review", "Aintrix Funding Request", {"status": "Ready for Review"}),
         ("Open native Tasks", "Task", {"status": ["not in", ["Completed", "Cancelled"]]}),
+        ("Active synthetic Employees", "Employee", {"status": "Active"}),
+        ("Continuity reviews due", "Aintrix Continuity Record", {"review_date": ["<=", as_of]}),
     ]
     installed = set(frappe.get_list(
         "DocType", filters={"name": ["in", sorted({doctype for _, doctype, _ in panels})]}, pluck="name", limit=0,
@@ -75,3 +79,34 @@ def summarize_company(company, from_date=None, to_date=None):
     finally:
         frappe.flags.pop("aintrix_local_summary", None)
     return {"audit": record.name, "summary": record.summary_text}
+
+
+@frappe.whitelist(methods=["GET"])
+def verify_summary(name):
+    from aintrix_os.lab_reporting import require_lab_reporting
+
+    require_lab_reporting()
+    record = frappe.get_doc("Aintrix Summary Audit", name)
+    record.check_permission("read")
+    snapshot = json.loads(record.source_snapshot)
+    valid = isinstance(snapshot, list) and all(
+        isinstance(row, dict) and set(row) == {"label", "count"}
+        and isinstance(row["label"], str) and isinstance(row["count"], int) and row["count"] >= 0
+        for row in snapshot
+    )
+    prefix = "Synthetic counts as of "
+    output = record.summary_text or ""
+    valid = valid and record.engine == "Deterministic local mock" and output.startswith(prefix)
+    if valid:
+        date_text, separator, body = output[len(prefix):].partition(". ")
+        try:
+            from datetime import date
+
+            valid = bool(separator) and date.fromisoformat(date_text).isoformat() == date_text
+        except ValueError:
+            valid = False
+        expected = ". ".join(f'{row["label"]}: {row["count"]}' for row in snapshot) + "."
+        valid = valid and body == expected
+    canonical = json.dumps(snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return {"audit": record.name, "matches_snapshot": bool(valid),
+            "snapshot_sha256": sha256(canonical.encode()).hexdigest(), "recorded_at": record.creation}

@@ -106,17 +106,23 @@ async function check() {
         assert.equal(item.current.name, correction.name);
         assert.equal(item.previous.name, previous.name);
         assert.equal(item.outcome, 'Met');
+        assert.deepEqual(item.trend.map(row => row.actual), [15, 7]);
         await admin.goto(base + '/desk/aintrix-kpi-portfolio');
         await selectCompany(admin);
         await setDates(admin, periods.from_date, periods.to_date);
         await admin.getByRole('button', { name: 'Compare', exact: true }).click();
         const goalCard = admin.locator('article').filter({ hasText: goal.title });
         await goalCard.getByText(/Actual 7 ms.*Target 10.*Met/).waitFor();
+        const trend = goalCard.getByRole('img');
+        assert.match(await trend.getAttribute('aria-label'), /2026-11-19: 15 ms; 2026-11-23: 7 ms/);
+        assert.equal(await trend.locator('polyline').getAttribute('points'), '10,10 290,90');
         await goalCard.getByRole('button', { name: 'Corrected Original' }).click();
         await admin.waitForFunction(name => window.cur_frm?.doc.name === name, original.name);
 
+        const project = await create('Project', { project_name: 'Synthetic task overview ' + Date.now(), company });
         const task = await create('Task', {
-            subject: 'Synthetic overdue Task ' + Date.now(), company, exp_end_date: '2000-01-01', status: 'Open',
+            subject: 'Synthetic overdue Task ' + Date.now(), company, project: project.name,
+            exp_end_date: '2000-01-01', status: 'Open',
         });
         await create('ToDo', {
             description: 'Synthetic assignment', allocated_to: 'Administrator',
@@ -129,6 +135,7 @@ async function check() {
         const overview = await query(operations, { company });
         assert.ok(overview.tasks.find(row => row.name === task.name).overdue);
         assert.ok(overview.issues.some(row => row.task === task.name));
+        assert.equal(overview.projects.find(row => row.name === project.name).overdue, 1);
         const assigned = await query(operations, { company, assignee: 'Administrator' });
         assert.deepEqual(assigned.tasks.find(row => row.name === task.name).assignees, ['Administrator']);
         await admin.goto(base + '/desk/aintrix-operations');
@@ -142,6 +149,8 @@ async function check() {
         const completed = (await query(operations, { company })).tasks.find(row => row.name === task.name);
         assert.equal(completed.status, 'Completed');
         assert.equal(completed.overdue, false);
+        const finishedProject = (await query(operations, { company })).projects.find(row => row.name === project.name);
+        assert.equal(finishedProject.completed, 1);
 
         const expired = await query(access, { company, state: 'Expired' });
         assert.ok(expired.counts.Expired > 0);

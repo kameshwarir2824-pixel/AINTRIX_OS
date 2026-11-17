@@ -35,6 +35,8 @@ def get_portfolio(company, from_date, to_date):
         by_goal.setdefault(row.goal, []).append(row)
     for goal in goals:
         history = by_goal.get(goal.name, [])
+        corrected = {row.supersedes for row in history if row.supersedes}
+        goal.trend = [row for row in reversed(history) if row.name not in corrected and row.period_start >= start]
         current = next((row for row in history if row.period_start >= start), None)
         goal.current = current
         goal.previous = next((

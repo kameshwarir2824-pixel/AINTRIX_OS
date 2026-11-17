@@ -30,13 +30,18 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
                 type: 'GET', args: { company, assignee },
             });
             if (request !== sequence) return;
-            const { tasks, issues, risk_matrix } = message;
+            const { tasks, issues, risk_matrix, projects } = message;
             status.textContent = __('{0} Tasks · {1} overdue · {2} risks and blockers', [
                 tasks.length, tasks.filter(task => task.overdue).length, issues.length,
             ]);
             for (const task of tasks) {
                 const label = __('{0} · {1} · {2}', [task.subject, task.status, task.assignees.join(', ') || __('Unassigned')]);
                 link(label, 'Form', 'Task', task.name);
+            }
+            for (const project of projects) {
+                link(__('{0} · {1}/{2} Tasks completed · {3} overdue', [
+                    project.name, project.completed, project.tasks, project.overdue,
+                ]), 'Form', 'Project', project.name);
             }
             for (const issue of issues) link(__(' {0} · {1} · {2}', [issue.kind, issue.title, issue.status]),
                 'Form', 'Aintrix Operations Issue', issue.name);

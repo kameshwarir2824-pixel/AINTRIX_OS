@@ -52,6 +52,29 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
                     if (goal.previous) card.append(link(__('Previous: {0} {1}', [goal.previous.actual, goal.previous.unit]),
                         'Aintrix Goal Measurement', goal.previous.name));
                     if (current.supersedes) card.append(link(__('Corrected Original'), 'Aintrix Goal Measurement', current.supersedes));
+                    const trend = (goal.trend || []).filter(row => row.unit === current.unit);
+                    if (trend.length > 1) {
+                        const figure = document.createElement('figure');
+                        const caption = document.createElement('figcaption');
+                        caption.textContent = __('Measured trend ({0})', [current.unit]);
+                        const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        chart.setAttribute('viewBox', '0 0 300 100');
+                        chart.setAttribute('role', 'img');
+                        chart.setAttribute('aria-label', trend.map(row => row.period_end + ': ' + row.actual + ' ' + row.unit).join('; '));
+                        chart.style.cssText = 'width:100%;max-width:300px;height:100px;color:var(--color-text)';
+                        const values = trend.map(row => Number(row.actual));
+                        const low = Math.min(...values);
+                        const span = Math.max(...values) - low || 1;
+                        const line = document.createElementNS(chart.namespaceURI, 'polyline');
+                        line.setAttribute('points', values.map((value, index) =>
+                            (10 + index / (values.length - 1) * 280) + ',' + (90 - (value - low) / span * 80)).join(' '));
+                        line.setAttribute('fill', 'none');
+                        line.setAttribute('stroke', 'currentColor');
+                        line.setAttribute('stroke-width', '2');
+                        chart.append(line);
+                        figure.append(caption, chart);
+                        card.append(figure);
+                    }
                 }
                 card.append(detail);
                 results.append(card);

@@ -48,7 +48,17 @@ def get_operations(company, assignee=None):
     matrix = Counter(
         (row.likelihood, row.impact) for row in issues if row.kind == "Risk" and row.status != "Resolved"
     )
+    projects = {}
+    for task in result:
+        key = task.project
+        if not key:
+            continue
+        project = projects.setdefault(key, {"name": key, "tasks": 0, "completed": 0, "overdue": 0})
+        project["tasks"] += 1
+        project["completed"] += task.status == "Completed"
+        project["overdue"] += bool(task.overdue)
     return {
         "tasks": result, "issues": issues,
+        "projects": list(projects.values()),
         "risk_matrix": [{"likelihood": key[0], "impact": key[1], "count": count} for key, count in sorted(matrix.items())],
     }
