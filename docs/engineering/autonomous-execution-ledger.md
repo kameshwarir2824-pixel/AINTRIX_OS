@@ -175,3 +175,39 @@ Get-Content -Raw infra/scripts/measure_integrated_command.py | docker exec -i -w
 ```
 
 Next independent slice. Add synthetic organization and Department inspection, then build an assignment and mitigation drill-down over the verified native Task/ToDo and Company boundaries. Keep ADR-0002/0003/0004 actions disabled. Phase 2 engineering remains PASS with formal acceptance pending. Independent review remains deferred and production promotion remains NO-GO.
+
+## Native organization, portfolio trends and project progress
+
+Starting checkpoint `1e3c08d`. Docker Desktop was stopped and was started for the existing services. Verified distinct active and protected database identities. Added the standard `aintrix-organization` Page and migrated the disposable site only. Existing native Employee and Department masters provide lifecycle, reporting and hierarchy records. No new business DocTypes or fields were installed.
+
+| Phase | Evidence in this wave | Remaining |
+| --- | --- | --- |
+| 3 | Existing access boundary retained. The authorization matrix passed Employee plus the previous 14 types across list, detail, search and synchronous/queued exports. | Governance reports and approved Company grants remain pending. |
+| 4 | Home exposes 23 verified links. Organization provides Company and Department filters, mobile keyboard links and loading/error states. Home light/dark and target-size tests passed after refreshing the frontend's old registry CSS from source. | Wider accessibility and navigation audit. |
+| 5–6 | Added `finance_diagnostics.expense_variance` and connected it to Budget Inspection. Three pure synthetic arithmetic tests covered nonzero expense variance, missing actuals, zero budget, credits and invalid numeric inputs. Integrated browser tests continued to show NO ACTUAL DATA for the real empty GL. | Nonzero native ledger integration is untested. Reconciliation and governed accounting remain open. |
+| 7–9 | Existing Agreement, mock signing and funding implementations were preserved. | Callback authenticity, legal/business policy and richer reports remain open. No new claims for these phases. |
+| 10 | Command Centre now exposes 19 indicators, adding active synthetic Employees and due continuity reviews. Dashboard browser regression passed. | Capacity conflicts, richer financial and portfolio indicators, and performance measurements of the expanded 19-panel version. |
+| 11 | KPI Portfolio now renders a same-unit trend from current correction-chain leaves in period order. Browser checked the exact two observed values, accessible chart description and polyline coordinates and navigated to corrected history. | Broader portfolio/export coverage and parent aggregation. |
+| 12 | Operations reports per-Project Task totals, completed totals and overdue counts from actual native records after owner filtering. Browser verified counts before and after completion. | Mitigation workflows, project health and capacity rollups. |
+| 13 | Existing native CRM and procurement retained. | Stage analytics, customer readiness, price ranking and request dashboards. No new implementation in this wave. |
+| 14 · SRS §15 and §23, V2 p. 20 | `/desk/aintrix-organization` shows native Departments, Employee lifecycle, reporting links and recorded project capacity windows. Employee validation rejects cross-Company Department/manager links, Company edits and reporting cycles. Manager-link validation locks the native Company to serialize changes. Native Employee access remains Administrator-only on the disposable site, with private attachment enforcement. Bench-process test and Playwright passed creation, filtering, manager-cycle denial, mobile detail navigation and restricted/Guest denial. | Person-level allocations, Department availability, cross-project capacity and separate continuity plan revisions. Recorded capacity windows do not establish staff availability. |
+| 15 | Summary audit now has a Desk Verify Source Snapshot action and an authorized checksum endpoint. Bench and browser checked output/snapshot consistency, stored-corruption detection within a rollback-only transaction and denial. The checksum is computed at verification time; external tamper evidence remains open. | Independent review, callback tests, broader recovery/performance work. |
+
+Commits `6659f1b` (organization) and `5b08ca7` (reports). Relevant implementation paths are `lab_commercial.py`, `finance_diagnostics.py`, `hooks.py`, `registry_files.py`, the Organization/KPI/Operations/Command/Budget Page directories, and Summary Audit JS/tests. No original financial, legal or approval policy was altered. The existing 29-table/19-file recovery evidence remains a prior checkpoint result. This wave added a Page and used existing native tables, with no change to storage layout or attachment contents, so the restore was not repeated.
+
+Executed one native organization integration test through the Bench Python environment with transaction rollback, three pure arithmetic tests and the Summary Audit Bench integration test. Playwright passed Organization, Integrated Reports, Command Centre/summary verification, Home and the 15-type authorization matrix. Protected Phase 2 Bench passed 12/12. PDFKit option controls, Chromium containment, disabled MCP, Compose exposure and restart persistence passed. The protected site retained DMA/DMB/DMG and did not acquire the Organization Page. The active lab retained synthetic Employees after restart and had no GL Entries or Email Queue rows.
+
+Source was synchronized into the existing backend. The recreated loopback frontend initially had older CSS and was refreshed with `public/css/registry.css` before retesting. To reproduce after container recreation, build the app image from these commits, migrate only `aintrix-phase2-workflow.localhost`, and use the image's current frontend assets. With the existing private Playwright environment, run:
+
+```powershell
+node infra/scripts/check_organization.cjs
+node infra/scripts/check_integrated_reports.cjs
+node infra/scripts/check_capacity_command.cjs
+node infra/scripts/check_aintrix_home.cjs
+node infra/scripts/check_wave_authorization.cjs
+Get-Content -Raw infra/scripts/check_organization_bench.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+Get-Content -Raw infra/scripts/check_finance_calculations.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+docker exec aintrix-phase2-backend-1 bench --site aintrix-phase2-workflow.localhost run-tests --doctype "Aintrix Summary Audit"
+```
+
+Next independent slice. Define explicit synthetic person-capacity records and compare partial overlapping periods across projects, then extend the Organization view with Department rollups. Use a separate recovery target if that data-model change requires a new restore rehearsal. All Phases 3–15 remain partially implemented. ADR-0002, ADR-0003 and ADR-0004 remain pending, Phase 2 formal acceptance awaits owner review, final independent security acceptance remains pending, and production promotion remains NO-GO.
