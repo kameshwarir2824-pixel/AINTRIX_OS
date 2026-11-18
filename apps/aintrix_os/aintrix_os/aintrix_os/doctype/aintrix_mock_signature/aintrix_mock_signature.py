@@ -1,6 +1,9 @@
 """Local mock completion receipts. No signature or consent is generated."""
 
 from hashlib import sha256
+import hmac
+import json
+import time
 
 import frappe
 from frappe import _
@@ -36,7 +39,7 @@ class AintrixMockSignature(Document):
             if previous.status != "Pending" or frappe.flags.aintrix_mock_signature_action != self.status:
                 frappe.throw(_("Use the mock request actions to record or cancel it."))
             return
-        if self.status != "Pending" or self.receipt or self.completed_at:
+        if self.status != "Pending" or self.receipt or self.completed_at or self.callback_event or self.callback_payload_hash:
             frappe.throw(_("New mock requests must start Pending."))
         if not (self.signer_role or "").strip() or not self.sequence or self.sequence < 1 or getdate(self.expires_on) < getdate():
             frappe.throw(_("Enter a synthetic role, a positive sequence and a current expiry date."))
@@ -77,6 +80,10 @@ def transition(name, action):
             frappe.throw(_("The private document no longer matches the revision hash."))
         request.receipt = local_mock_receipt(request, digest)
         request.completed_at = now_datetime()
+        callback = frappe.flags.aintrix_verified_callback
+        if callback:
+            request.callback_event = request.name
+            request.callback_payload_hash = callback
     request.status = target
     frappe.flags.aintrix_mock_signature_action = target
     try:
@@ -84,3 +91,43 @@ def transition(name, action):
     finally:
         frappe.flags.pop("aintrix_mock_signature_action", None)
     return {"status": request.status, "receipt": request.receipt}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def mock_callback():
+    """Authenticate a local mock adapter over exact request bytes before retrieval."""
+    key = frappe.conf.get("aintrix_mock_callback_key")
+    if frappe.local.site != SITE or not key:
+        raise frappe.PermissionError
+    raw = frappe.request.get_data()
+    signature = frappe.request.headers.get("X-Aintrix-Mock-Signature", "")
+    expected = hmac.new(key.encode(), raw, sha256).hexdigest()
+    if len(raw) > 4096 or not hmac.compare_digest(signature, expected):
+        raise frappe.PermissionError
+    try:
+        payload = json.loads(raw)
+        if set(payload) != {"request", "revision", "document_hash", "timestamp"}:
+            raise ValueError
+        if any(not isinstance(payload[field], str) for field in ("request", "revision", "document_hash")):
+            raise ValueError
+        if type(payload["timestamp"]) is not int or abs(time.time() - payload["timestamp"]) > 300:
+            raise ValueError
+    except (ValueError, TypeError):
+        frappe.throw(_("Invalid or expired local mock callback payload."))
+    original_user = frappe.session.user
+    try:
+        frappe.set_user("Administrator")
+        request = frappe.get_doc(TYPE, payload["request"], for_update=True)
+        revision = frappe.get_doc("Aintrix Agreement Revision", request.revision)
+        if payload["revision"] != revision.name or payload["document_hash"] != revision.integrity_sha256:
+            frappe.throw(_("Callback must match the request's revision and document hash."))
+        digest = sha256(raw).hexdigest()
+        if request.status == "Mock Completed":
+            if request.callback_payload_hash != digest:
+                frappe.throw(_("The mock request was already completed by a different event."))
+            return {"status": request.status, "receipt": request.receipt}
+        frappe.flags.aintrix_verified_callback = digest
+        return transition(request.name, "complete")
+    finally:
+        frappe.flags.pop("aintrix_verified_callback", None)
+        frappe.set_user(original_user)

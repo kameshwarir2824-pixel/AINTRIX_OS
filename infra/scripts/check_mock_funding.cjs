@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHmac } = require('node:crypto');
 const { chromium } = require('playwright');
 
 const base = 'http://127.0.0.1:18088';
@@ -75,6 +76,51 @@ async function check() {
         const cancelled = await create(mock, request(3));
         assert.equal((await transition(cancelled.name, 'cancel')).status(), 200);
         assert.equal((await transition(cancelled.name, 'complete')).status(), 417);
+        const callbackUpload = await admin.request.post(base + '/api/method/upload_file', {
+            headers, multipart: {
+                doctype: 'Aintrix Agreement', docname: agreement.name, is_private: '1',
+                file: {
+                    name: agreement.name + '-callback.txt', mimeType: 'text/plain',
+                    buffer: Buffer.from('Synthetic callback evidence ' + agreement.name),
+                },
+            },
+        });
+        assert.equal(callbackUpload.status(), 200);
+        const callbackFile = (await callbackUpload.json()).message;
+        const callbackRevision = await create('Aintrix Agreement Revision', {
+            agreement: agreement.name, document_file: callbackFile.name,
+            reason: 'Local mock callback fixture', previous_revision: revision.name,
+        });
+        const callbackRequest = await create(mock, { ...request(1), revision: callbackRevision.name });
+        const payload = {
+            request: callbackRequest.name, revision: callbackRevision.name,
+            document_hash: callbackRevision.integrity_sha256, timestamp: Math.floor(Date.now() / 1000),
+        };
+        const key = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, 'mock-callback-key'), 'utf8').trim();
+        const callbackRoute = base + '/api/method/aintrix_os.aintrix_os.doctype.aintrix_mock_signature.aintrix_mock_signature.mock_callback';
+        const sendCallback = (data, valid = true) => {
+            const raw = JSON.stringify(data);
+            const signature = valid ? createHmac('sha256', key).update(raw).digest('hex') : 'invalid';
+            return guest.request.post(callbackRoute, {
+                headers: { 'Content-Type': 'application/json', 'X-Aintrix-Mock-Signature': signature }, data: raw,
+            });
+        };
+        assert.equal((await sendCallback(payload, false)).status(), 403);
+        assert.equal((await sendCallback({ ...payload, timestamp: payload.timestamp - 3600 })).status(), 417);
+        assert.equal((await sendCallback({ ...payload, document_hash: '0'.repeat(64) })).status(), 417);
+        assert.equal((await sendCallback({
+            ...payload, request: cancelled.name, revision: revision.name, document_hash: revision.integrity_sha256,
+        })).status(), 417);
+        const callback = await sendCallback(payload);
+        assert.equal(callback.status(), 200);
+        const receipt = (await callback.json()).message.receipt;
+        const replayCallback = await sendCallback(payload);
+        assert.equal(replayCallback.status(), 200);
+        assert.equal((await replayCallback.json()).message.receipt, receipt);
+        assert.equal((await sendCallback({ ...payload, timestamp: payload.timestamp + 1 })).status(), 417);
+        const finalized = (await (await admin.request.get(resource(mock, callbackRequest.name))).json()).data;
+        assert.equal(finalized.callback_event, callbackRequest.name);
+        assert.match(finalized.callback_payload_hash, /^[a-f0-9]{64}$/);
 
         const draft = {
             source_company: company, destination_company: 'Workflow Setup Company', currency: 'INR', amount: 125,

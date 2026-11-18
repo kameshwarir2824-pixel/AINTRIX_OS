@@ -11,9 +11,13 @@
     "expires_on",
     "status",
     "receipt",
-    "completed_at"
+    "completed_at",
+    "callback_event",
+    "callback_payload_hash"
   ],
   "fields": [
+    {"fieldname": "callback_event", "label": "Local Callback Event", "fieldtype": "Data", "read_only": 1},
+    {"fieldname": "callback_payload_hash", "label": "Callback Payload SHA-256", "fieldtype": "Data", "read_only": 1},
     {
       "fieldname": "revision",
       "label": "Agreement Revision",
