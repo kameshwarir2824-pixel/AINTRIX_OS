@@ -3,7 +3,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import random_string
 
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Project"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Project", "Employee", "Department"]
 
 
 class TestAintrixCapacityAllocation(IntegrationTestCase):

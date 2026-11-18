@@ -45,10 +45,12 @@ def get_directory(company, department=None, from_date=None, to_date=None):
     people = []
     totals = {}
     if start:
-        for employee in employees:
-            rows = [row for row in allocations if row.employee == employee.name]
+        current_departments = {employee.name: employee.department for employee in employees}
+        person_names = set(current_departments) | {row.employee for row in allocations if row.employee}
+        for employee_name in sorted(person_names):
+            rows = [row for row in allocations if row.employee == employee_name]
             summary = summarize_windows(rows, start, end) if rows else None
-            people.append({"employee": employee.name, "department": employee.department, "summary": summary})
+            people.append({"employee": employee_name, "department": current_departments.get(employee_name), "summary": summary})
             if summary:
                 for recorded_department in {row.department for row in rows}:
                     recorded = summarize_windows([row for row in rows if row.department == recorded_department], start, end)

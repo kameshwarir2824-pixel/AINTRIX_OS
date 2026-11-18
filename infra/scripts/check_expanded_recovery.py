@@ -2,15 +2,16 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from time import monotonic, sleep
 
 import frappe
 
 SOURCE = "aintrix-phase2-workflow.localhost"
-TARGET = "aintrix-expanded-recovery.localhost"
+TARGET = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-expanded-recovery.localhost")
 BASELINE = "aintrix-phase2.localhost"
-NATIVE = ("Company", "Department", "Lead", "Opportunity", "Supplier", "Material Request", "Material Request Item",
+NATIVE = ("Company", "Department", "Employee", "Lead", "Opportunity", "Supplier", "Material Request", "Material Request Item",
           "Task", "Project", "File", "Version")
 
 
@@ -71,6 +72,22 @@ def main():
         frappe.set_user("Administrator")
         assert frappe.db.get_single_value("System Settings", "enable_scheduler") == 0
         expected = restored[1]["Aintrix Agreement Revision"][0]
+        from aintrix_os.person_capacity import summarize_windows
+
+        person_rows = frappe.get_all(
+            "Aintrix Capacity Allocation", filters={"employee": ["is", "set"]},
+            fields=["employee", "period_start", "period_end", "daily_capacity", "daily_allocated"],
+        )
+        assert person_rows
+        for employee in {row.employee for row in person_rows}:
+            windows = [row for row in person_rows if row.employee == employee]
+            totals = summarize_windows(
+                windows, min(row.period_start for row in windows), max(row.period_end for row in windows),
+            )
+            assert not totals["conflict"] and totals["remaining_hours"] >= 0
+        assert frappe.db.exists("Aintrix Mock Signature", {
+            "status": "Mock Completed", "callback_payload_hash": ["is", "set"],
+        })
         job = frappe.enqueue("frappe.client.get_count", queue="short", timeout=30, doctype="Aintrix Agreement Revision")
         deadline = monotonic() + 30
         while monotonic() < deadline:

@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const base = 'http://127.0.0.1:18089';
+const base = process.env.AINTRIX_RECOVERY_URL || 'http://127.0.0.1:18089';
+const site = process.env.AINTRIX_RECOVERY_SITE || 'aintrix-expanded-recovery.localhost';
 const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type)
     + (name ? '/' + encodeURIComponent(name) : '');
 
@@ -22,7 +23,7 @@ async function check() {
         await login(admin, 'Administrator', 'workflow-admin');
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
-        assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-expanded-recovery.localhost');
+        assert.equal(await admin.evaluate(() => frappe.boot.sitename), site);
         await login(restricted, 'phase2-workflow-restricted@example.invalid', 'restricted');
         for (const type of ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
             'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit']) {

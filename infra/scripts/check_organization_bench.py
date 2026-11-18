@@ -28,7 +28,7 @@ class OrganizationChecks(unittest.TestCase):
         ).insert() for index in range(3)]
         allocation = dict(
             doctype="Aintrix Capacity Allocation", company=company, employee=employee.name,
-            period_start="2026-11-18", period_end="2026-11-20", daily_capacity=8, daily_allocated=3,
+            period_start="2026-11-18", period_end="2026-11-20", daily_capacity=8, daily_allocated=3.5,
         )
         first = frappe.get_doc(project=projects[0].name, **allocation).insert()
         frappe.get_doc(project=projects[1].name, **{**allocation, "period_start": "2026-11-19",
@@ -38,9 +38,9 @@ class OrganizationChecks(unittest.TestCase):
         summary = get_directory(company, department.name, "2026-11-18", "2026-11-21")
         person = next(row for row in summary["person_capacity"] if row["employee"] == employee.name)
         self.assertEqual(person["summary"]["capacity_hours"], 32)
-        self.assertEqual(person["summary"]["allocated_hours"], 21)
-        self.assertEqual(person["summary"]["remaining_hours"], 11)
-        self.assertEqual(summary["department_capacity"][department.name]["allocated_hours"], 21)
+        self.assertEqual(person["summary"]["allocated_hours"], 22.5)
+        self.assertEqual(person["summary"]["remaining_hours"], 9.5)
+        self.assertEqual(summary["department_capacity"][department.name]["allocated_hours"], 22.5)
         unknown = next(row for row in summary["person_capacity"] if row["employee"] == manager.name)
         self.assertIsNone(unknown["summary"])
         transferred = frappe.get_doc(
@@ -51,8 +51,10 @@ class OrganizationChecks(unittest.TestCase):
         with self.assertRaises(frappe.ValidationError):
             frappe.get_doc(project=projects[2].name, **{**allocation, "daily_allocated": 1}).insert()
         historical = get_directory(company, from_date="2026-11-18", to_date="2026-11-21")
-        self.assertEqual(historical["department_capacity"][department.name]["allocated_hours"], 21)
+        self.assertEqual(historical["department_capacity"][department.name]["allocated_hours"], 22.5)
         self.assertNotIn(transferred.name, historical["department_capacity"])
+        prior_department = get_directory(company, department.name, "2026-11-18", "2026-11-21")
+        self.assertEqual(prior_department["department_capacity"][department.name]["allocated_hours"], 22.5)
         with self.assertRaises(frappe.ValidationError):
             first.daily_allocated = 1
             first.save()

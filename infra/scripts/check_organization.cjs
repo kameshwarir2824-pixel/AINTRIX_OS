@@ -54,7 +54,15 @@ async function check() {
             company, employee: employee.name, project: projects[0].name, period_start: '2026-11-18',
             period_end: '2026-11-20', daily_capacity: 8, daily_allocated: 3,
         };
-        const first = await create('Aintrix Capacity Allocation', allocation);
+        await admin.evaluate(values => frappe.new_doc('Aintrix Capacity Allocation', values), allocation);
+        const daily = admin.locator('input[data-fieldname="daily_allocated"]:visible');
+        await daily.waitFor();
+        await daily.fill('3');
+        await daily.blur();
+        await admin.waitForFunction(() => cur_frm.doc.capacity_hours === 24 && cur_frm.doc.allocated_hours === 9);
+        await admin.evaluate(() => cur_frm.save());
+        await admin.waitForFunction(() => !cur_frm.is_new());
+        const first = { name: await admin.evaluate(() => cur_frm.doc.name) };
         await create('Aintrix Capacity Allocation', {
             ...allocation, project: projects[1].name, period_start: '2026-11-19', period_end: '2026-11-21', daily_allocated: 4,
         });
