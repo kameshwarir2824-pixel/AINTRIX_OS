@@ -211,3 +211,57 @@ docker exec aintrix-phase2-backend-1 bench --site aintrix-phase2-workflow.localh
 ```
 
 Next independent slice. Define explicit synthetic person-capacity records and compare partial overlapping periods across projects, then extend the Organization view with Department rollups. Use a separate recovery target if that data-model change requires a new restore rehearsal. All Phases 3–15 remain partially implemented. ADR-0002, ADR-0003 and ADR-0004 remain pending, Phase 2 formal acceptance awaits owner review, final independent security acceptance remains pending, and production promotion remains NO-GO.
+
+## 18 November 2026 · Person capacity and authenticated mock callbacks
+
+Starting checkpoint `67f2dd6`. Docker Desktop was started and the existing Compose services reused. Database names and Desk boot identity were checked before writes. Only the disposable site received metadata changes. Commits `6ef9396`, `2453567` and `40855fb` contain this wave's code and tests.
+
+| Phase | Capability and evidence | Remaining |
+| --- | --- | --- |
+| 3 | Existing proposal/grant boundary retained. Restricted and Guest authorization matrix passed 15 native and custom types. | Provisioning, delegated authority and policy approval remain disabled or pending. |
+| 4 | Organization period filters and person/Department summaries integrate into existing Home. Browser passed mobile focus and drill-down, and Home theme and navigation checks. | Wider accessibility and export coverage. |
+| 5–6 | Three pure arithmetic tests passed nonzero variance, credits, zero budget and missing actuals. Budget Bench test passed permission-aware native empty-ledger retrieval without creating ledger data. Pure calculation PASS; native read-only empty-GL integration PASS; synthetic nonzero native-GL integration NOT TESTED; financial policy PENDING. | Reconciliation and nonzero native query coverage. |
+| 7 | Private revision behavior retained and its recovered bytes verified. | Legal publishing and governed review remain pending. |
+| 8 | Local HMAC callback authenticates exact JSON bytes, rejects extra/invalid payloads and timestamps outside five minutes, and binds request, revision and stored hash before using the existing completion command. It records callback identity and payload hash in native Version history. Replay of identical bytes returns the existing receipt; another event cannot replace it. Playwright passed forged signature, stale event, wrong hash, cancellation, order, exact replay and conflicting replay tests. | Real provider integration and signatory authorization remain pending. This is a local mock receipt only. |
+| 9 | Existing review-ready intake and no-GL-write Bench tests passed regression. | Real approval, posting and transfers remain disabled. |
+| 10 | Added a recorded person-allocation count, bringing Command Centre to 20 indicators. Capacity/Command browser runner and the measured Company/Group scenarios passed. | Portfolio totals, allocation conflict reporting and approved Group access. |
+| 11 | Existing correction-aware KPI charts passed the integrated source-to-chart and navigation regression. | Governed parent aggregation and portfolio exports. |
+| 12 | Operations now shows completion percentage as completed / (total minus cancelled), or missing when no eligible Tasks exist. Linked risk/blocker Task status and due date provide mitigation drill-down. Browser verified project counts and status after native Task completion. | Separate mitigation ownership/deadline records and richer project health. |
+| 13 | Existing native CRM and draft procurement retained. | No new analytics implementation this wave. |
+| 14 · SRS §§15, 23, V2 p. 20 | Extended `Aintrix Capacity Allocation` with optional Employee, recorded Department, and explicit available/allocated hours per calendar day. Dates are inclusive, quantities uniform across every day, and totals derived on server and Desk. Active same-Company Employees and Projects are required. Employee locking serializes cross-project overlap checks. The sweep calculation integrates capacity once across overlapping windows and rejects over-allocation or inconsistent capacity. Person records are immutable. Organization shows recorded person capacity, remaining hours and recorded Department totals with date filters; absent capacity stays unknown. Bench-process and Playwright passed fractional amounts, partial overlap, adjacency, conflict, Company rejection, Department transfer history, immutable history, Desk entry and mobile reporting. | Person-window correction/cancellation, working calendars, project/Department utilization dashboards and continuity revisions. Calendar-day hours are an explicit synthetic input, not an inferred HR availability rule. |
+| 15 | Current expanded restore, application image rebuild, security regressions and reproducible performance samples completed. | Independent review and broader hardening remain pending. |
+
+The callback key was generated in the private local lab directory as `mock-callback-key` and stored only in the disposable site's private configuration as `aintrix_mock_callback_key`. It was excluded from Git and logs. The callback endpoint is `aintrix_os.aintrix_os.doctype.aintrix_mock_signature.aintrix_mock_signature.mock_callback`. Header `X-Aintrix-Mock-Signature` is HMAC-SHA256 of the exact JSON bytes using that private key. The exact JSON fields are request, revision, document_hash and an integer Unix timestamp. This is a narrowly scoped mock-provider authentication mechanism, and does not establish business signer authority.
+
+The restored checkpoint was backup `20261118_125542`, recovered into `aintrix-person-capacity-recovery.localhost` with independent database credentials, mail muted and scheduling disabled. Comparison passed 31 table snapshots and 27 file hashes after restart. It recalculated the restored person windows, found callback audit state, and exercised a worker read. Restored Playwright verified six module record routes, private revision hash, denial and logout. The temporary port 18089 frontend was stopped, with the database and volumes retained. The callback key was not promoted to the recovery site's configuration. Later browser regression fixtures are newer than that restore checkpoint.
+
+The complete app source was then baked into the Phase 2 image and the backend, frontend, workers, scheduler and websocket recreated. Metadata was never migrated on the protected baseline. Post-image Organization Desk entry, mock callback, Home, Phase 2 Desk, PDFKit and Chromium tests passed. The protected baseline passed all 12 Bench tests and retained DMA, DMB and DMG. Active record persistence, disabled MCP, loopback publication, and absence of email, GL Entries and Purchase Orders were confirmed. The capacity Bench fixture initially imported unrelated native Employee fixtures and encountered a fiscal-year overlap. Adding Employee/Department to its existing dependency exclusions fixed that test without changing production validation.
+
+The existing ephemeral npm cache path disappeared during final testing. Browser reproduction now uses the installed private lab Playwright package:
+
+```powershell
+$env:AINTRIX_PHASE2_SECRET_DIR = "$env:LOCALAPPDATA/AINTRIX/phase2"
+$env:NODE_PATH = "$env:LOCALAPPDATA/AINTRIX/phase2/browser-tools/node_modules"
+node infra/scripts/check_organization.cjs
+node infra/scripts/check_mock_funding.cjs
+node infra/scripts/check_integrated_reports.cjs
+node infra/scripts/check_capacity_command.cjs
+node infra/scripts/check_wave_authorization.cjs
+Get-Content -Raw infra/scripts/check_organization_bench.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+```
+
+Bench `run-tests --doctype` passed for Capacity Allocation, Funding Request and Budget Scenario. The arithmetic harness passed three cases. To compare the specific recovery checkpoint before subsequent source writes, set `AINTRIX_RECOVERY_SITE=aintrix-person-capacity-recovery.localhost` on the container invocation of `check_expanded_recovery.py`, and set the same variable for `check_expanded_recovery_desk.cjs` against its temporary port 18089 frontend.
+
+The benchmark used seven existing risk rows and three person allocation rows at its starting snapshot. Each warm scenario ran 100 times with stable responses; 120 extra risks were inserted in a rollback-only transaction and did not persist. Instrumentation was an in-process Bench Python process with tracemalloc and MariaDB Questions counts. These are local development measurements.
+
+| Scenario | p50 / p95 / p99 ms | SQL statements | Response bytes | Process RSS high-water |
+| --- | --- | --- | --- | --- |
+| Warm Company | 50.3 / 98.2 / 101.3 | 42 | 4,808 | 92.70 MiB |
+| Warm Group with recorded-date window | 70.0 / 111.0 / 124.4 | 42–43 | 8,606 | 92.70 MiB |
+| Warm Company plus 120 rollback-only risks | 54.8 / 78.3 / 93.5 | 42 | 4,817 | 119.41 MiB |
+
+First-process request was 846.0 ms with 341 SQL statements and 9.26 MiB Python traced peak. Warm Python traced peaks were 9.11, 9.13 and 22.68 MiB respectively. The cold initialization query count warrants further profiling. These results use 20 indicators and cannot establish a production SLA.
+
+Next independent slice. Add compatible, explicitly selected synthetic parent-goal aggregation and authorized portfolio exports. Keep unmatched units and periods separate. Capacity corrections and explicit working-calendar policies remain open. Preserve existing volumes and the current backup on rollback, and rebuild the preceding Git revision in an isolated checkout before replacing an image. Phase 2 engineering remains PASS with formal acceptance pending. ADR-0002/0003/0004 and independent security acceptance remain pending. Production promotion remains NO-GO.
+
+Final application image after the Desk entry fix is sha256:bd5863cfabe01033fcd2e5bd82d2f8760b6216b86be9eab93e492b2347128caa. The native Organization Playwright runner passed again against that image.
