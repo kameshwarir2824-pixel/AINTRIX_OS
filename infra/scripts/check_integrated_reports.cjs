@@ -151,6 +151,9 @@ async function check() {
         assert.equal(completed.overdue, false);
         const finishedProject = (await query(operations, { company })).projects.find(row => row.name === project.name);
         assert.equal(finishedProject.completed, 1);
+        assert.equal(finishedProject.completion_percent, 100);
+        const linkedIssue = (await query(operations, { company })).issues.find(row => row.task === task.name);
+        assert.equal(linkedIssue.mitigation_status, 'Completed');
 
         const expired = await query(access, { company, state: 'Expired' });
         assert.ok(expired.counts.Expired > 0);

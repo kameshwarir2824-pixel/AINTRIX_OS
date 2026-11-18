@@ -8,6 +8,10 @@
   "field_order": [
     "company",
     "project",
+    "employee",
+    "department",
+    "daily_capacity",
+    "daily_allocated",
     "capacity_pool",
     "period_start",
     "period_end",
@@ -17,6 +21,23 @@
     "notes"
   ],
   "fields": [
+    {
+      "fieldname": "employee", "label": "Synthetic Employee", "fieldtype": "Link", "options": "Employee",
+      "in_standard_filter": 1,
+      "description": "Optional person allocation. Daily hours apply uniformly to every calendar day in the inclusive interval."
+    },
+    {
+      "fieldname": "department", "label": "Employee Department at Recording", "fieldtype": "Link",
+      "options": "Department", "read_only": 1, "in_standard_filter": 1
+    },
+    {
+      "fieldname": "daily_capacity", "label": "Available Hours per Calendar Day", "fieldtype": "Float",
+      "depends_on": "eval:doc.employee", "mandatory_depends_on": "eval:doc.employee"
+    },
+    {
+      "fieldname": "daily_allocated", "label": "Allocated Hours per Calendar Day", "fieldtype": "Float",
+      "depends_on": "eval:doc.employee", "mandatory_depends_on": "eval:doc.employee"
+    },
     {
       "fieldname": "company",
       "label": "Company",

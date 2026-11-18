@@ -41,10 +41,17 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
             for (const project of projects) {
                 link(__('{0} · {1}/{2} Tasks completed · {3} overdue', [
                     project.name, project.completed, project.tasks, project.overdue,
-                ]), 'Form', 'Project', project.name);
+                ]) + (project.completion_percent === null ? __(' · No eligible Tasks')
+                    : __(' · {0}% completed excluding cancelled Tasks', [project.completion_percent])),
+                'Form', 'Project', project.name);
             }
-            for (const issue of issues) link(__(' {0} · {1} · {2}', [issue.kind, issue.title, issue.status]),
-                'Form', 'Aintrix Operations Issue', issue.name);
+            for (const issue of issues) {
+                link(__('{0} · {1} · {2}', [issue.kind, issue.title, issue.status]),
+                    'Form', 'Aintrix Operations Issue', issue.name);
+                if (issue.task && issue.mitigation_status) link(
+                    __('Linked Task · {0} · {1}', [issue.mitigation_status, issue.mitigation_due_date || __('No due date')]),
+                    'Form', 'Task', issue.task);
+            }
             for (const row of risk_matrix) {
                 const text = document.createElement('p');
                 text.textContent = __('Open risks · likelihood {0} · impact {1} · {2}', [row.likelihood, row.impact, row.count]);

@@ -3,10 +3,12 @@
 import frappe
 
 from aintrix_os.lab_reporting import company_scope
+from aintrix_os.lab_reporting import reporting_dates
+from aintrix_os.person_capacity import summarize_windows
 
 
 @frappe.whitelist(methods=["GET"])
-def get_directory(company, department=None):
+def get_directory(company, department=None, from_date=None, to_date=None):
     company_scope(company)
     for doctype in ("Employee", "Department", "Aintrix Capacity Allocation"):
         frappe.has_permission(doctype, "read", throw=True)
@@ -25,10 +27,33 @@ def get_directory(company, department=None):
         fields=["name", "employee_name", "department", "reports_to", "status"],
         order_by="employee_name asc, name asc", limit=0,
     )
+    allocation_filters = {"company": company}
+    if from_date or to_date:
+        start, end = reporting_dates(from_date, to_date)
+        allocation_filters.update({"period_start": ["<=", end], "period_end": [">=", start]})
+    else:
+        start = end = None
+    if department:
+        allocation_filters["department"] = department
     allocations = frappe.get_list(
-        "Aintrix Capacity Allocation", filters={"company": company},
+        "Aintrix Capacity Allocation", filters=allocation_filters,
         fields=["name", "project", "capacity_pool", "period_start", "period_end",
-                "capacity_hours", "allocated_hours", "utilization_percent"],
+                "capacity_hours", "allocated_hours", "utilization_percent", "employee", "department",
+                "daily_capacity", "daily_allocated"],
         order_by="project asc, period_start asc, name asc", limit=0,
     )
-    return {"departments": departments, "employees": employees, "project_allocations": allocations}
+    people = []
+    totals = {}
+    if start:
+        for employee in employees:
+            rows = [row for row in allocations if row.employee == employee.name]
+            summary = summarize_windows(rows, start, end) if rows else None
+            people.append({"employee": employee.name, "department": employee.department, "summary": summary})
+            if summary:
+                for recorded_department in {row.department for row in rows}:
+                    recorded = summarize_windows([row for row in rows if row.department == recorded_department], start, end)
+                    department_total = totals.setdefault(recorded_department, {"capacity_hours": 0, "allocated_hours": 0})
+                    department_total["capacity_hours"] += recorded["capacity_hours"]
+                    department_total["allocated_hours"] += recorded["allocated_hours"]
+    return {"departments": departments, "employees": employees, "project_allocations": allocations,
+            "person_capacity": people, "department_capacity": totals}

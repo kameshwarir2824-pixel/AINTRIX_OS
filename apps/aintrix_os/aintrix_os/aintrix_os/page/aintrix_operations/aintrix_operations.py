@@ -45,6 +45,11 @@ def get_operations(company, assignee=None):
         fields=["name", "title", "kind", "status", "task", "likelihood", "impact", "mitigation"],
         order_by="modified desc, name desc", limit=0,
     )
+    tasks_by_name = {task.name: task for task in tasks}
+    for issue in issues:
+        mitigation = tasks_by_name.get(issue.task)
+        issue.mitigation_status = mitigation.status if mitigation else None
+        issue.mitigation_due_date = mitigation.exp_end_date if mitigation else None
     matrix = Counter(
         (row.likelihood, row.impact) for row in issues if row.kind == "Risk" and row.status != "Resolved"
     )
@@ -53,10 +58,14 @@ def get_operations(company, assignee=None):
         key = task.project
         if not key:
             continue
-        project = projects.setdefault(key, {"name": key, "tasks": 0, "completed": 0, "overdue": 0})
+        project = projects.setdefault(key, {"name": key, "tasks": 0, "completed": 0, "cancelled": 0, "overdue": 0})
         project["tasks"] += 1
         project["completed"] += task.status == "Completed"
+        project["cancelled"] += task.status == "Cancelled"
         project["overdue"] += bool(task.overdue)
+    for project in projects.values():
+        eligible = project["tasks"] - project["cancelled"]
+        project["completion_percent"] = project["completed"] / eligible * 100 if eligible else None
     return {
         "tasks": result, "issues": issues,
         "projects": list(projects.values()),

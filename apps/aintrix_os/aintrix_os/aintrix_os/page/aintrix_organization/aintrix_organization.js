@@ -10,6 +10,8 @@ frappe.pages['aintrix-organization'].on_page_load = wrapper => {
     const company = page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
     const department = page.add_field({ label: __('Department'), fieldname: 'department', fieldtype: 'Link', options: 'Department' });
     department.get_query = () => ({ filters: { company: company.get_value() } });
+    page.add_field({ label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' });
+    page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
     let sequence = 0;
     function link(label, type, name) {
         const button = document.createElement('button');
@@ -43,6 +45,21 @@ frappe.pages['aintrix-organization'].on_page_load = wrapper => {
                 __('{0} · {1} · {2} to {3} · {4}/{5} hours', [
                     row.project, row.capacity_pool, row.period_start, row.period_end, row.allocated_hours, row.capacity_hours,
                 ]), 'Aintrix Capacity Allocation', row.name);
+            for (const person of message.person_capacity) {
+                const text = document.createElement('p');
+                text.textContent = person.summary
+                    ? __('{0} · Recorded capacity {1} h · Allocated {2} h · Remaining {3} h', [
+                        person.employee, person.summary.capacity_hours, person.summary.allocated_hours, person.summary.remaining_hours,
+                    ]) : __('{0} · Capacity unknown for the selected dates', [person.employee]);
+                results.append(text);
+            }
+            for (const [name, totals] of Object.entries(message.department_capacity)) {
+                const text = document.createElement('p');
+                text.textContent = __('{0} · Recorded person capacity {1} h · Allocated {2} h', [
+                    name || __('No Department'), totals.capacity_hours, totals.allocated_hours,
+                ]);
+                results.append(text);
+            }
         } catch {
             if (request === sequence) status.textContent = __('Organization could not be loaded.');
         }

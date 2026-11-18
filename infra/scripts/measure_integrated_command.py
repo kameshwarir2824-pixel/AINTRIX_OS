@@ -49,6 +49,7 @@ def run(label, arguments, attempts=100):
         "sql_max": max(sql_counts),
         "python_traced_peak_mib": round(max(peaks) / 1048576, 2),
         "process_rss_high_water_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 2),
+        "response_bytes": len(frappe.as_json(baseline).encode()),
     }
     print(json.dumps(observation), flush=True)
 
@@ -59,6 +60,10 @@ def main():
         frappe.connect()
         frappe.set_user("Administrator")
         assert frappe.are_emails_muted()
+        print(json.dumps({"company": COMPANY,
+                          "risk_rows": frappe.db.count("Aintrix Operations Issue", {"company": COMPANY}),
+                          "person_allocation_rows": frappe.db.count("Aintrix Capacity Allocation", {"employee": ["is", "set"]}),
+                          "database": "disposable synthetic site", "instrumentation": "in-process Python tracemalloc and MariaDB Questions"}), flush=True)
         tracemalloc.start()
         cold, sql, peak, _ = sample({"company": COMPANY})
         print(json.dumps({"scenario": "first request in Bench process", "ms": round(cold, 1),

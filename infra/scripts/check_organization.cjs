@@ -46,6 +46,43 @@ async function check() {
         const directory = (await response.json()).message;
         assert.equal(directory.employees.length, 2);
         assert.equal(directory.employees.find(row => row.name === employee.name).reports_to, manager.name);
+        const projects = [];
+        for (let index = 0; index < 3; index++) projects.push(await create('Project', {
+            project_name: 'Synthetic person project ' + token + '-' + index, company,
+        }));
+        const allocation = {
+            company, employee: employee.name, project: projects[0].name, period_start: '2026-11-18',
+            period_end: '2026-11-20', daily_capacity: 8, daily_allocated: 3,
+        };
+        const first = await create('Aintrix Capacity Allocation', allocation);
+        await create('Aintrix Capacity Allocation', {
+            ...allocation, project: projects[1].name, period_start: '2026-11-19', period_end: '2026-11-21', daily_allocated: 4,
+        });
+        const conflict = await admin.request.post(resource('Aintrix Capacity Allocation'), {
+            headers, data: { ...allocation, project: projects[2].name, daily_allocated: 2 },
+        });
+        assert.equal(conflict.status(), 417);
+        assert.match(JSON.stringify(await conflict.json()), /exceed capacity/);
+        for (const changes of [
+            { company: 'Workflow Setup Company' }, { daily_capacity: 10 }, { period_end: '2026-11-17' },
+        ]) {
+            const response = await admin.request.post(resource('Aintrix Capacity Allocation'), {
+                headers, data: { ...allocation, project: projects[2].name, ...changes },
+            });
+            assert.equal(response.status(), 417);
+        }
+        await create('Aintrix Capacity Allocation', {
+            ...allocation, project: projects[2].name, period_start: '2026-11-22', period_end: '2026-11-23',
+        });
+        const capacityQuery = { ...query, from_date: '2026-11-18', to_date: '2026-11-21' };
+        const capacity = (await (await admin.request.get(base + endpoint, { params: capacityQuery })).json()).message;
+        const personSummary = capacity.person_capacity.find(row => row.employee === employee.name);
+        assert.equal(Number(personSummary.summary.capacity_hours), 32);
+        assert.equal(Number(personSummary.summary.allocated_hours), 21);
+        assert.equal(Number(personSummary.summary.remaining_hours), 11);
+        assert.equal(Number(capacity.department_capacity[department.name].allocated_hours), 21);
+        assert.equal((await admin.request.put(resource('Aintrix Capacity Allocation', first.name),
+            { headers, data: { daily_allocated: 1 } })).status(), 417);
         assert.equal((await admin.request.get(base + endpoint, { params: { company, department: other.name } })).status(), 403);
         await admin.goto(base + '/desk/aintrix-organization');
         for (const [field, value] of [['company', company], ['department', department.name]]) {
@@ -53,6 +90,13 @@ async function check() {
             await admin.getByText(value, { exact: true }).filter({ visible: true }).last().click();
         }
         await admin.getByRole('button', { name: 'Show Organization', exact: true }).click();
+        for (const [field, value] of [['from_date', capacityQuery.from_date], ['to_date', capacityQuery.to_date]]) {
+            const input = admin.locator('input[data-fieldname="' + field + '"]:visible');
+            await input.fill(await admin.evaluate(date => frappe.datetime.str_to_user(date), value));
+            await input.press('Tab');
+        }
+        await admin.getByRole('button', { name: 'Show Organization', exact: true }).click();
+        await admin.getByText(new RegExp(employee.name + '.*Recorded capacity 32 h.*Allocated 21 h.*Remaining 11 h')).waitFor();
         const staff = admin.getByRole('button', { name: new RegExp('^Synthetic Staff ' + token) });
         await staff.waitFor();
         await admin.setViewportSize({ width: 390, height: 850 });
