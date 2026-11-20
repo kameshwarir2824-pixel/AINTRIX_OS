@@ -2,6 +2,8 @@
 
 ## 21 November 2026 — procurement history and broad regression
 
+Verified feature commit: `13ffd44`. Prior milestones in this execution: `c4c723d`, `ace4d57`, `25a6ce5`. The final documentation follow-up records these identifiers without changing application code. Exact feature paths: [changed-file manifest](checkpoint-2026-11-21-files.txt).
+
 Continued after local milestone `25a6ce5`. Procurement comparison now returns actual Vendor Review owner/status and native Version changes for status/owner/request/notes, with actor/timestamp/source Version. Desk renders safe text and review links; history CSV/XLSX reuses Company authorization and export permission checks. Missing history is explicitly unknown, not fabricated qualification. Added bounded quotation/line/review/event queries with fail-closed limits. No new schema or purchase submission/outbound contact.
 
 Vendor Review Bench 3/3 PASS includes recorded transition/notes integrity, missing response and role denial. Initial history fixture reused an inserted Document's ignore-version flag; explicit native `save(ignore_version=False)` fixed the fixture, while browser-created history already passed. Broad source suites passed 22 tests across 12 DocTypes and the four-case governance module. Meeting Record initially failed before test execution because transitive Compliance Obligation fixture discovery imported ERPNext Company/Fiscal Year fixtures and overlapped the existing year. Added that manually constructed dependency to its existing fixture exclusions; rerun PASS without accounting configuration changes. Protected baseline 12/12 PASS separately.

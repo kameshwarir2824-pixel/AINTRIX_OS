@@ -84,6 +84,6 @@ ADR-0002/0003/0004 PENDING. No owner approval was invented. Company grants/revoc
 
 ## K–L. Git and verdict
 
-Local milestones: `c4c723d` (reports/mitigation/profile), `ace4d57` (capacity/calendars/recovery), `25a6ce5` (governance/accessibility), followed by the procurement/history verification commit identified in the final execution ledger. Earlier entry checkpoints `ada2877`/`fc4b8d4` are preserved. No push, publication or remote creation. Use `git diff --name-status ada2877..HEAD` for the exact changed-file manifest.
+Local milestones: `c4c723d` (reports/mitigation/profile), `ace4d57` (capacity/calendars/recovery), `25a6ce5` (governance/accessibility), `13ffd44` (procurement/history verification). Earlier entry checkpoints `ada2877`/`fc4b8d4` are preserved. No push, publication or remote creation. [Exact feature changed-file manifest](checkpoint-2026-11-21-files.txt) covers entry through `13ffd44`; subsequent checkpoint-documentation updates are separate. Use `git diff --name-status ada2877..HEAD` for the current complete diff.
 
 Overall development requirements: **PARTIAL**. Tested feature subsets are implemented/integrated; whole Phases 3–15 are incomplete. Remaining work includes technically feasible engineering as well as external decisions. Neither 100% completion, independent security acceptance nor production readiness is established.
