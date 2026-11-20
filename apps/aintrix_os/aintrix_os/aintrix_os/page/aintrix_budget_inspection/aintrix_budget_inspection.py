@@ -7,6 +7,28 @@ from aintrix_os.lab_reporting import company_scope, reporting_dates
 from aintrix_os.finance_diagnostics import expense_variance
 
 
+def expense_totals(company, cost_center, start, end):
+    """Internal native query shared by authorized reporting and isolated fixture tests."""
+    if frappe.session.user != "Administrator" or frappe.local.site not in (
+        "aintrix-phase2-workflow.localhost", "aintrix-native-gl-test.localhost",
+    ):
+        raise frappe.PermissionError
+    for doctype in ("GL Entry", "Account", "Company", "Cost Center"):
+        frappe.has_permission(doctype, "read", throw=True)
+    if frappe.db.get_value("Cost Center", cost_center, "company") != company:
+        frappe.throw("Select a Cost Center in the requested Company.")
+    start, end = reporting_dates(start, end)
+    entry = frappe.qb.DocType("GL Entry")
+    account = frappe.qb.DocType("Account")
+    return (
+        frappe.qb.from_(entry).join(account).on(entry.account == account.name)
+        .select(Count(entry.name).as_("entries"), Sum(entry.debit - entry.credit).as_("amount"))
+        .where((entry.company == company) & (account.company == company) & (account.root_type == "Expense")
+               & (entry.cost_center == cost_center) & (entry.is_cancelled == 0)
+               & entry.posting_date.between(start, end))
+    ).run(as_dict=True)[0]
+
+
 @frappe.whitelist(methods=["GET"])
 def compare(company, from_date, to_date):
     company_scope(company)
@@ -24,17 +46,9 @@ def compare(company, from_date, to_date):
     latest = {}
     for row in rows:
         latest.setdefault((row.cost_center, row.period_start, row.period_end), row)
-    entry = frappe.qb.DocType("GL Entry")
-    account = frappe.qb.DocType("Account")
     result = []
     for row in latest.values():
-        totals = (
-            frappe.qb.from_(entry).join(account).on(entry.account == account.name)
-            .select(Count(entry.name).as_("entries"), Sum(entry.debit - entry.credit).as_("amount"))
-            .where((entry.company == company) & (account.company == company) & (account.root_type == "Expense")
-                   & (entry.cost_center == row.cost_center) & (entry.is_cancelled == 0)
-                   & entry.posting_date.between(row.period_start, row.period_end))
-        ).run(as_dict=True)[0]
+        totals = expense_totals(company, row.cost_center, row.period_start, row.period_end)
         row.expense_entries = totals.entries
         calculation = expense_variance(row.budget_amount, totals.amount, totals.entries)
         row.expense_actual = calculation["actual"]

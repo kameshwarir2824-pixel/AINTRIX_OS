@@ -27,6 +27,8 @@ class AintrixStrategicGoal(Document):
                 frappe.throw(_("Calculated progress must be finite."))
             self.progress_percent = progress
         previous = self.get_doc_before_save()
+        if previous and previous.metric != self.metric and frappe.db.exists("Aintrix Goal Measurement", {"goal": self.name}):
+            frappe.throw(_("A measured KPI definition is fixed. Create a separate goal for a different metric."))
         if previous and (previous.company, previous.parent_goal or "") != (self.company, self.parent_goal or ""):
             frappe.throw(_("Company and parent goal are fixed after creation."))
         if self.parent_goal:

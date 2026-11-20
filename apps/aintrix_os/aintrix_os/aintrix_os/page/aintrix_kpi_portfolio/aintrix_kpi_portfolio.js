@@ -10,6 +10,13 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
     page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
     page.add_field({ label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' });
     page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
+    page.add_field({ label: __('Synthetic aggregation'), fieldname: 'aggregation', fieldtype: 'Select', options: 'Separate\nSynthetic Sum', default: 'Separate' });
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
+        const filters = page.get_form_values();
+        if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_kpi_portfolio.aintrix_kpi_portfolio.export_portfolio?'
+            + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
+    });
     const link = (label, type, name) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -40,6 +47,14 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
                 const detail = document.createElement('p');
                 card.append(link(goal.title, 'Aintrix Strategic Goal', goal.name));
                 if (goal.parent_goal) card.append(link(__('Parent Goal'), 'Aintrix Strategic Goal', goal.parent_goal));
+                if (goal.aggregate) {
+                    const aggregate = document.createElement('p');
+                    aggregate.textContent = goal.aggregate.available
+                        ? __('Synthetic child sum: {0} {1} · {2} to {3} · sources {4}', [goal.aggregate.actual, goal.aggregate.unit,
+                            goal.aggregate.period_start, goal.aggregate.period_end, goal.aggregate.sources.join(', ')])
+                        : __('Parent aggregate unavailable: {0}', [__(goal.aggregate.reason)]);
+                    card.append(aggregate);
+                }
                 if (!goal.current) {
                     detail.textContent = __('No measurement in period');
                 } else {

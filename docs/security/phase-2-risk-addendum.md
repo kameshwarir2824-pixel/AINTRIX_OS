@@ -1,5 +1,11 @@
 # Phase 2 security risk addendum
 
+## 20 November 2026 report extension
+
+CRM, draft quotation comparison and KPI trend download endpoints reuse the source-site Administrator gate, Company scope and native export permissions. Positive CSV/XLSX downloads and restricted-user/Guest denial were exercised. Text cells beginning with spreadsheet formula markers are escaped; numeric negative values remain numeric. Downloads return directly to the authorized session and neither create public Files nor invoke email delivery. Cross-company business-role authorization remains disabled pending ADR-0002; these tests are not an independent audit.
+
+Synthetic KPI sums are explicitly selected per request, require matching definitions, units, periods and directions, and retain measurement source references. Undefined aggregation remains unavailable. Measured goal definitions cannot be silently changed. Existing target snapshots and append-only measurement corrections remain preserved.
+
 The isolated lab continues under the temporary Administrator-only registry policy. The authenticated restricted-user tests denied registry list and document reads, Company document read, and private attachment access. The Guest private attachment request also returned 403. The test used the managed attachment URL obtained from the authorized File record.
 
 Required search, link, reports, export, print and background-job coverage remains open. Treat those paths as unverified until independently tested. There are no added registry whitelisted endpoints or registry background jobs. Keep the Phase 1 risk register and defer organizational provisioning until the ADR-0002 decision. The lab contains synthetic framework test companies outside the registry fixture. Preserve their provenance and limit acceptance evidence to the named fixture records.

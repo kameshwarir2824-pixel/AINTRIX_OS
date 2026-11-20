@@ -10,6 +10,8 @@ AINTRIX OS is an enterprise operating system for managing group entities, ventur
 
 ## Local development
 
+The active synthetic development lab is `http://127.0.0.1:18088/desk/aintrix-home`; port 18087 is the protected Phase 2 baseline. Current cross-phase implementation and test evidence is recorded in the [autonomous execution ledger](docs/engineering/autonomous-execution-ledger.md). CRM, draft quotation comparisons and KPI trends provide Administrator-only CSV/XLSX downloads. Parent KPI sums require an explicit synthetic aggregation selection and compatible definitions, units, directions and measurement periods. These capabilities do not establish whole-phase acceptance.
+
 Use [local setup](docs/operations/local-setup.md) for prerequisites, secret initialization, and service startup. Follow the [Phase 2 setup and verification steps](docs/engineering/phase-2-acceptance.md#isolated-development-environment) for the separate lab at `http://127.0.0.1:18087`. Keep generated credentials outside the repository. See [service operations](docs/operations/start-stop-restart.md) and [backup and restore](docs/operations/backup-restore.md) before recreating services or restoring data.
 
 ## Repository layout

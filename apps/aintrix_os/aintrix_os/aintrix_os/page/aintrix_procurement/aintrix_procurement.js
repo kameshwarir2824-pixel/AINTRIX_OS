@@ -15,6 +15,12 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
         filters: { company: company.get_value(), material_request_type: 'Purchase', docstatus: 0 },
     });
     let sequence = 0;
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
+        const filters = page.get_form_values();
+        if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.export_comparison?'
+            + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
+    });
     page.add_inner_button(__('Compare Quotes'), async () => {
         const filters = page.get_form_values();
         const current = ++sequence;
@@ -32,6 +38,8 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
             if (current !== sequence) return;
             status.textContent = message.rows.length ? __('Draft lines for {0}', [message.request])
                 : __('No draft quote lines linked to this request.');
+            status.textContent += __(' · Missing responses from linked vendor reviews: {0} · Items without a response: {1}',
+                [message.missing_responses.join(', ') || __('None'), message.unquoted_items.join(', ') || __('None')]);
             for (const row of message.rows) {
                 const link = document.createElement('button');
                 link.className = 'btn btn-default';

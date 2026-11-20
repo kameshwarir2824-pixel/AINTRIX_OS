@@ -88,6 +88,15 @@ async function run() {
         assert.equal((await replay.json()).message, todoName);
         const updatedPipeline = await admin.request.get(base + pipeline + query);
         assert.equal((await updatedPipeline.json()).message.rows.find(row => row.name === opportunity).next_follow_up, '2090-01-01');
+        assert.equal((await admin.request.put(resource('ToDo', todoName), { headers, data: { status: 'Closed' } })).status(), 200);
+        const closedPipeline = (await (await admin.request.get(base + pipeline + query)).json()).message;
+        assert.ok(closedPipeline.follow_up_counts.completed >= 1);
+        assert.ok(closedPipeline.linked_leads >= 1);
+        assert.equal(closedPipeline.follow_ups.find(row => row.name === todoName).status, 'Closed');
+        assert.ok(closedPipeline.stages.some(row => row.currency === 'INR' && row.stage === 'Qualification'));
+        assert.equal((await admin.request.get(base + pipeline + query + '&from_date=2090-01-01')).status(), 417);
+        const noPeriod = await admin.request.get(base + pipeline + query + '&from_date=2100-01-01&to_date=2100-01-02');
+        assert.equal((await noPeriod.json()).message.count, 0);
 
         const vendor = await create('Supplier', {
             supplier_name: 'Synthetic vendor ' + token, supplier_group: 'Services', supplier_type: 'Company',
@@ -111,6 +120,13 @@ async function run() {
             headers, data: { ...vendorData, company: 'Workflow Setup Company' },
         })).status(), 417);
         assert.equal((await admin.request.post(resource('Aintrix Vendor Review'), { headers, data: vendorData })).status(), 417);
+        const emptyComparison = await admin.request.get(base + '/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.compare_request', {
+            params: { company, request_name: request.name },
+        });
+        assert.equal(emptyComparison.status(), 200);
+        const missing = (await emptyComparison.json()).message;
+        assert.deepEqual(missing.missing_responses, [vendor.name]);
+        assert.deepEqual(missing.unquoted_items, [item.name]);
         const quoteLine = {
             item_code: item.name, uom: request.items[0].uom, conversion_factor: 1, qty: 2, rate: 42,
             material_request: request.name, material_request_item: request.items[0].name,
@@ -133,6 +149,23 @@ async function run() {
         assert.equal(quoteRows.find(row => row.parent === quote.name).comparable, true);
         assert.equal(quoteRows.find(row => row.parent === quote.name).net_amount, 84);
         assert.equal(quoteRows.find(row => row.parent === differentQty.name).comparable, false);
+        const vendorResponse = (await (await admin.request.get(compare)).json()).message;
+        assert.deepEqual(vendorResponse.missing_responses, []);
+        assert.deepEqual(vendorResponse.unquoted_items, []);
+        assert.ok(vendorResponse.vendor_reviews.some(row => row.name === review.name));
+        for (const [method, args, expected] of [
+            ['aintrix_crm.aintrix_crm.export_pipeline', { company }, opportunity],
+            ['aintrix_procurement.aintrix_procurement.export_comparison', { company, request_name: request.name }, quote.name],
+        ]) {
+            for (const file_type of ['CSV', 'XLSX']) {
+                const route = base + '/api/method/aintrix_os.aintrix_os.page.' + method + '?' + new URLSearchParams({ ...args, file_type });
+                const response = await admin.request.get(route);
+                assert.equal(response.status(), 200, await response.text());
+                if (file_type === 'CSV') assert.ok((await response.text()).includes(expected));
+                else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+                for (const actor of [restricted, guest]) assert.equal((await actor.request.get(route)).status(), 403);
+            }
+        }
         await admin.goto(base + '/desk/aintrix-procurement');
         await admin.locator('input[data-fieldname="company"]:visible').fill(company);
         await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();

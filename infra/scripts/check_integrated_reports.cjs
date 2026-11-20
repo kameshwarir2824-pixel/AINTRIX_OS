@@ -107,12 +107,35 @@ async function check() {
         assert.equal(item.previous.name, previous.name);
         assert.equal(item.outcome, 'Met');
         assert.deepEqual(item.trend.map(row => row.actual), [15, 7]);
+        const child = await create('Aintrix Strategic Goal', {
+            company, title: 'Synthetic child ' + Date.now(), goal_owner: owner, metric: 'Latency',
+            parent_goal: goal.name, measurement_unit: 'ms', target_direction: 'At Most', target: 10, actual: 0,
+            start_date: '2026-11-17', end_date: '2026-12-01',
+        });
+        await create('Aintrix Goal Measurement', { ...observation, goal: child.name, actual: 3 });
+        const aggregate = await query(kpi, { ...periods, aggregation: 'Synthetic Sum' });
+        assert.equal(Number(aggregate.find(row => row.name === goal.name).aggregate.actual), 3);
+        assert.equal((await query(kpi, periods)).find(row => row.name === goal.name).aggregate.available, false);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const route = api('aintrix_kpi_portfolio.aintrix_kpi_portfolio.export_portfolio') + '?' + new URLSearchParams({ ...periods, file_type });
+            const response = await admin.request.get(route);
+            assert.equal(response.status(), 200);
+            if (file_type === 'CSV') {
+                const text = await response.text();
+                assert.ok(text.includes(correction.name));
+                assert.ok(!text.includes(original.name));
+            } else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) assert.equal((await actor.request.get(route)).status(), 403);
+        }
         await admin.goto(base + '/desk/aintrix-kpi-portfolio');
         await selectCompany(admin);
         await setDates(admin, periods.from_date, periods.to_date);
         await admin.getByRole('button', { name: 'Compare', exact: true }).click();
         const goalCard = admin.locator('article').filter({ hasText: goal.title });
         await goalCard.getByText(/Actual 7 ms.*Target 10.*Met/).waitFor();
+        await admin.locator('select[data-fieldname="aggregation"]:visible').selectOption('Synthetic Sum');
+        await admin.getByRole('button', { name: 'Compare', exact: true }).click();
+        await goalCard.getByText(/Synthetic child sum: 3 ms/).waitFor();
         const trend = goalCard.getByRole('img');
         assert.match(await trend.getAttribute('aria-label'), /2026-11-19: 15 ms; 2026-11-23: 7 ms/);
         assert.equal(await trend.locator('polyline').getAttribute('points'), '10,10 290,90');

@@ -9,6 +9,18 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
     page.add_inner_button(__('Leads'), () => frappe.set_route('List', 'Lead'));
     let requestNumber = 0;
     let selectedCompany;
+    for (const field of [
+        { label: __('Owner'), fieldname: 'owner', fieldtype: 'Link', options: 'User' },
+        { label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' },
+        { label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' },
+    ]) page.add_field({ ...field, change() { selectedCompany = undefined; } });
+    page.add_inner_button(__('Refresh'), () => { selectedCompany = undefined; page.fields_dict.company.df.change.call(page.fields_dict.company); });
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
+        const filters = page.get_form_values();
+        if (!filters.company) return frappe.msgprint(__('Select a Company.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_crm.aintrix_crm.export_pipeline?'
+            + new URLSearchParams({ ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value)), file_type }), '_blank', 'noopener');
+    });
     page.add_field({
         label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company',
         async change() {
@@ -22,12 +34,29 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
             try {
                 const response = await frappe.call({
                     method: 'aintrix_os.aintrix_os.page.aintrix_crm.aintrix_crm.get_pipeline',
-                    type: 'GET', args: { company },
+                    type: 'GET', args: { ...page.get_form_values(), company },
                 });
                 if (request !== requestNumber) return;
                 const { count, rows } = response.message;
                 status.textContent = count ? __('Showing {0} of {1} active opportunities', [rows.length, count])
                     : __('No active opportunities for this Company.');
+                const data = response.message;
+                const summary = document.createElement('p');
+                summary.textContent = __('Lead statuses (creation-period filter): {0} · Distinct Leads linked to opportunities in transaction period: {1} · Administrator follow-ups due today: {2}, overdue: {3}, completed: {4}',
+                    [JSON.stringify(data.lead_statuses), data.linked_leads, data.follow_up_counts.due_today,
+                        data.follow_up_counts.overdue, data.follow_up_counts.completed]);
+                results.append(summary);
+                for (const stage of data.stages) {
+                    const text = document.createElement('p');
+                    text.textContent = __('{0}: {1} active · weighted estimate {2} {3}', [stage.stage, stage.count, stage.currency, stage.weighted_estimate]);
+                    results.append(text);
+                }
+                for (const task of data.follow_ups) {
+                    const link = document.createElement('a');
+                    link.href = '/desk/todo/' + encodeURIComponent(task.name);
+                    link.textContent = __('Follow-up {0} · {1} · due {2} · last changed {3}', [task.name, task.status, task.date || __('Not recorded'), task.modified]);
+                    results.append(link);
+                }
                 for (const row of rows) {
                     const link = document.createElement('a');
                     link.className = 'btn btn-default';

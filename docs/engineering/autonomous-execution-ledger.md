@@ -1,5 +1,47 @@
 # Autonomous execution ledger
 
+## 20 November 2026 — CRM, procurement, KPI reporting and native GL integration
+
+Verified clean entry at `5accb0a`, including checkpoint commits `40855fb`, `2453567` and `6ef9396`. Docker Desktop was stopped and restarted. The fixed source frontend was recreated at loopback 18088; protected baseline remains 18087. Source and baseline database names were checked to be distinct. No baseline metadata migration was performed.
+
+Requirements mapping: SRS v1.2 sections 13–14 and release checklist section 28, as mapped in the traceability matrix to V2 Phase 13; Phase 11 goal reporting; Phases 5–6 native accounting integration. ADR-0002/0003/0004 remain pending. This is synthetic Administrator-only engineering, not business acceptance.
+
+Implemented:
+
+- CRM Company, owner and transaction-period filters; creation-period Lead status counts; distinct Leads linked to selected Opportunities; stage estimates partitioned by currency; Administrator-assigned ToDo due/overdue/completed counts and persisted follow-up links. No inferred conversion rates or booked/collected revenue claims. Selected Opportunity transaction dates are not a forecast closing-date model.
+- Draft procurement missing-response reporting relative to vendor reviews explicitly linked to the request, missing item responses, current review status, and existing quantity/unit/currency/validity comparability. No ranking, award, vendor communication or purchase submission.
+- Authorized CSV/XLSX CRM pipeline, quotation-line comparison and correction-aware KPI trend downloads; formula-like text escaped. These are synchronous response downloads, not a change to background export.
+- Explicit per-request `Synthetic Sum` for direct child KPI observations with matching metric definition, unit, exact observation period and direction, source identifiers, missing/incompatible labels, and separate child metrics by default. Parents with children outside the selected goal window cannot silently sum only a subset. Previous-period retrieval now excludes superseded measurements. Measured goal metric definitions are fixed; target snapshots remain unchanged. No business aggregation policy or targets were invented.
+- Extracted the existing native expense query into a non-whitelisted Administrator-only helper shared by budget reporting and the isolated integration harness. Existing Company Cost Center validation remains required.
+
+Routes: `/desk/aintrix-crm`, `/desk/aintrix-procurement`, `/desk/aintrix-kpi-portfolio`, `/desk/aintrix-budget-inspection`. No DocTypes or fields added; no schema migration required. Strategic Goal validation and Goal Measurement tests changed. App code is rebuilt into the Phase 2 image and services recreated for persistence verification. No new restore drill is warranted by report code and browser test changes; the prior 31-table/27-file restore evidence remains historical, not rerun.
+
+Native GL evidence: `prepare_native_gl_lab.py` restored existing backup `20261118_125542` into new unpublished site `aintrix-native-gl-test.localhost`, with an independent DB credential/schema, mail muted and scheduler paused. Before financial writes the harness checked target site/database identity against both running sites. The installed ERPNext `make_journal_entry` helper was inspected; importing it invoked global test bootstrap and failed on overlapping fiscal years. That attempt rolled back. The successful retry used supported native Journal Entry insert/submit with the restored synthetic Company's existing expense/cash/Cost Center defaults. No GL rows were inserted directly. Expense 100.10 and credit 20.05 on inclusive endpoints produced two expense GL rows and an independent expected 80.05. A 5.00 entry before the interval was excluded. Credit-only, missing-period actual, zero-budget percentage and Guest denial passed. Finally rollback verified zero GL Entries, zero submitted Journal Entries and zero email. The unpublished schema is retained as explicit test evidence, without copying attachment archives or claiming a new recovery drill.
+
+Executed verification:
+
+```powershell
+$env:AINTRIX_PHASE2_SECRET_DIR = "$env:LOCALAPPDATA/AINTRIX/phase2"
+$env:NODE_PATH = "$env:LOCALAPPDATA/AINTRIX/phase2/browser-tools/node_modules"
+node infra/scripts/check_commercial_lab.cjs
+node infra/scripts/check_integrated_reports.cjs
+node infra/scripts/check_wave_authorization.cjs
+node infra/scripts/check_phase2_desk.cjs
+Get-Content -Raw infra/scripts/check_report_aggregation.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+Get-Content -Raw infra/scripts/check_native_gl.py | docker exec -i -w /home/frappe/frappe-bench/sites aintrix-phase2-backend-1 /home/frappe/frappe-bench/env/bin/python -
+docker exec aintrix-phase2-backend-1 bench --site aintrix-phase2.localhost run-tests --doctype "Aintrix Entity Profile"
+docker exec aintrix-phase2-backend-1 bench --site aintrix-phase2-workflow.localhost run-tests --doctype "Aintrix Goal Measurement"
+docker exec aintrix-phase2-backend-1 bench --site aintrix-phase2-workflow.localhost run-tests --doctype "Aintrix Vendor Review"
+```
+
+Observed: commercial and integrated Playwright PASS; 15-type direct/list/search/synchronous and queued-export denial PASS; protected Desk workflow PASS; 3 aggregation/export-security harness tests PASS; native GL integration PASS after the documented fixture-import failure; baseline Bench 12/12 PASS; Goal Measurement 1/1 and Vendor Review 2/2 PASS. PDFKit option restrictions and Chromium containment PASS. CSV/XLSX download authorization was exercised for all three new endpoints. The broader browser suites still retain the existing mobile search, charts, native workflow and history checks.
+
+Remaining: Phase 13 historical conversion trends, full forecasts, broader supplier qualification history and new Command Centre drill-downs; Phase 11 aggregation policy persistence and recursive portfolio policy; dedicated mitigation lifecycle/reopening; append-only allocation correction UI and working calendars; accounting-readiness/reconciliation exports; broader access-review and accessibility coverage; cold-query attribution and expanded benchmark. No new performance measurements were made; prior p50/p95/p99 are historical. Other phase gaps remain as recorded below. Continue with dedicated mitigation lifecycle only after inspecting its existing Task and issue state model; preserve immutable resolved evidence, same-Company validation and task retry idempotence. Follow with capacity corrections/calendars and a new restore drill only if significant schema/recovery changes occur.
+
+Phase 2 engineering PASS; formal acceptance PENDING OWNER REVIEW. Phases 3–15 remain partial engineering. Independent security review PENDING (Phase 1 review deferred to Phase 15). Production promotion NO-GO. Local milestone commit identifiers follow in the final checkpoint entry.
+
+Final-image commercial and integrated browser suites passed again, including the explicit parent-sum Desk selection. The native GL harness also checked the expense-only endpoint, both lower-privilege identities and balanced debit/credit totals of 125.15. The source retained its synthetic records after app-container recreation, with zero GL Entries, Purchase Orders, submitted Material Requests, submitted Supplier Quotations and Email Queue rows. A broad assertion incorrectly applied the disposable site's zero-submitted-request expectation to the protected baseline and failed: read-only inspection identified one baseline Purchase Material Request created and modified on 17 November, predating this execution. It was preserved. Baseline DMA/DMB/DMG remained exact. Compose publication and Git integrity checks passed; no remote exists.
+
 ## 17 November 2026
 
 Starting checkpoint `ecc3941`. Verified 160 tracked files at entry, a clean tree, and no remotes. Docker Desktop was stopped. Starting it brought up the existing Phase 2 Compose services. Only the frontend publishes a host port, on loopback port 18087.

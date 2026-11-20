@@ -47,6 +47,9 @@ class TestAintrixGoalMeasurement(IntegrationTestCase):
         self.assertEqual(row.current.name, correction.name)
         self.assertEqual(row.current.target_snapshot, 10)
         self.assertEqual(row.outcome, "Met")
+        goal.metric = "Different KPI"
+        with self.assertRaises(frappe.ValidationError):
+            goal.save()
         with self.assertRaises(frappe.ValidationError):
             frappe.get_doc(values).insert()
         with self.assertRaises(frappe.ValidationError):
