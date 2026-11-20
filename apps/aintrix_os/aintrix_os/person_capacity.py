@@ -7,11 +7,17 @@ from decimal import Decimal
 from frappe.utils import getdate
 
 
+def effective_windows(rows):
+    """Correction intervals retain the original bounds; remove superseded records."""
+    superseded = {row.get("supersedes") for row in rows if row.get("supersedes")}
+    return [row for row in rows if row.get("name") not in superseded]
+
+
 def summarize_windows(rows, start, end):
     """Integrate daily windows once per person, with an inclusive date interval."""
     start, end = getdate(start), getdate(end)
     events = defaultdict(list)
-    for row in rows:
+    for row in effective_windows(rows):
         left, right = max(start, getdate(row.period_start)), min(end, getdate(row.period_end))
         if left > right:
             continue

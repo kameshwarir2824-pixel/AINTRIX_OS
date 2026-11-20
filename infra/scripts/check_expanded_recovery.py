@@ -76,7 +76,7 @@ def main():
 
         person_rows = frappe.get_all(
             "Aintrix Capacity Allocation", filters={"employee": ["is", "set"]},
-            fields=["employee", "period_start", "period_end", "daily_capacity", "daily_allocated"],
+            fields=["name", "supersedes", "employee", "period_start", "period_end", "daily_capacity", "daily_allocated"],
         )
         assert person_rows
         for employee in {row.employee for row in person_rows}:
@@ -85,6 +85,15 @@ def main():
                 windows, min(row.period_start for row in windows), max(row.period_end for row in windows),
             )
             assert not totals["conflict"] and totals["remaining_hours"] >= 0
+        if TARGET == "aintrix-capacity-calendar-recovery.localhost":
+            from aintrix_os.calendar_capacity import calculate_days
+            calendars = frappe.get_all("Aintrix Working Calendar", pluck="name")
+            assert calendars
+            for name in calendars:
+                calendar = frappe.get_doc("Aintrix Working Calendar", name)
+                days = calculate_days(calendar, [], calendar.effective_from, calendar.effective_to)
+                assert sum(row["capacity_hours"] is not None for row in days) == len(calendar.days)
+                assert all(row["remaining_hours"] is None for row in days if row["capacity_hours"] is None)
         assert frappe.db.exists("Aintrix Mock Signature", {
             "status": "Mock Completed", "callback_payload_hash": ["is", "set"],
         })

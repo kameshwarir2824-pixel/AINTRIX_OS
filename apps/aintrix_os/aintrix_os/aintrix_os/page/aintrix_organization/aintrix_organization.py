@@ -4,7 +4,7 @@ import frappe
 
 from aintrix_os.lab_reporting import company_scope
 from aintrix_os.lab_reporting import reporting_dates
-from aintrix_os.person_capacity import summarize_windows
+from aintrix_os.person_capacity import summarize_windows, effective_windows
 
 
 @frappe.whitelist(methods=["GET"])
@@ -39,9 +39,15 @@ def get_directory(company, department=None, from_date=None, to_date=None):
         "Aintrix Capacity Allocation", filters=allocation_filters,
         fields=["name", "project", "capacity_pool", "period_start", "period_end",
                 "capacity_hours", "allocated_hours", "utilization_percent", "employee", "department",
-                "daily_capacity", "daily_allocated"],
+                "daily_capacity", "daily_allocated", "supersedes"],
         order_by="project asc, period_start asc, name asc", limit=0,
     )
+    allocation_history = allocations
+    replacements = {row.supersedes: row.name for row in allocations if row.supersedes}
+    for row in allocation_history:
+        row.replaced_by = replacements.get(row.name)
+        row.effective = row.name not in replacements
+    allocations = effective_windows(allocations)
     people = []
     totals = {}
     if start:
@@ -57,5 +63,5 @@ def get_directory(company, department=None, from_date=None, to_date=None):
                     department_total = totals.setdefault(recorded_department, {"capacity_hours": 0, "allocated_hours": 0})
                     department_total["capacity_hours"] += recorded["capacity_hours"]
                     department_total["allocated_hours"] += recorded["allocated_hours"]
-    return {"departments": departments, "employees": employees, "project_allocations": allocations,
+    return {"departments": departments, "employees": employees, "project_allocations": allocations, "allocation_history": allocation_history,
             "person_capacity": people, "department_capacity": totals}

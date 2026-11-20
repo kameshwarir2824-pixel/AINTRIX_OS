@@ -1,0 +1,95 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Working Calendar",
+  "module": "Aintrix OS",
+  "autoname": "CAL-.#####",
+  "title_field": "calendar_identifier",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "calendar_identifier",
+    "company",
+    "employee",
+    "department",
+    "effective_from",
+    "effective_to",
+    "supersedes",
+    "version_number",
+    "recorded_at",
+    "days",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "calendar_identifier",
+      "label": "Synthetic Calendar Identifier",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "employee",
+      "label": "Employee Scope",
+      "fieldtype": "Link",
+      "options": "Employee"
+    },
+    {
+      "fieldname": "department",
+      "label": "Department Scope",
+      "fieldtype": "Link",
+      "options": "Department"
+    },
+    {
+      "fieldname": "effective_from",
+      "label": "Effective From",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "effective_to",
+      "label": "Effective To",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "supersedes",
+      "label": "Previous Calendar Version",
+      "fieldtype": "Link",
+      "options": "Aintrix Working Calendar",
+      "unique": 1
+    },
+    {
+      "fieldname": "version_number",
+      "label": "Version",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "recorded_at",
+      "label": "Server Recorded At",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "days",
+      "label": "Recorded Day Capacities",
+      "fieldtype": "Table",
+      "options": "Aintrix Calendar Day",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Synthetic Calendar Notes",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ const { request } = require('playwright');
 
 const baseURL = 'http://127.0.0.1:18088';
 const types = [
+    'Aintrix Working Calendar',
     'Employee',
     'Lead', 'Opportunity', 'Supplier', 'Supplier Quotation', 'Material Request', 'Aintrix Vendor Review',
     'Aintrix Compliance Obligation', 'Aintrix Compliance Reminder', 'Aintrix Meeting Record', 'Aintrix Capacity Allocation',

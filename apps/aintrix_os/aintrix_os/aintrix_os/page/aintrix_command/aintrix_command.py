@@ -35,11 +35,11 @@ def get_summary(company=None, scope="Company", from_date=None, to_date=None):
         ("Meetings with follow-up Tasks", "Aintrix Meeting Record", {"follow_up_task": ["is", "set"]}),
         ("Native active GL entries", "GL Entry", {"is_cancelled": 0}),
         ("Vendor reviews", "Aintrix Vendor Review", {}),
-        ("Capacity allocation windows", "Aintrix Capacity Allocation", {}),
+        ("Capacity allocation history events", "Aintrix Capacity Allocation", {}),
         ("Funding intake awaiting review", "Aintrix Funding Request", {"status": "Ready for Review"}),
         ("Open native Tasks", "Task", {"status": ["not in", ["Completed", "Cancelled"]]}),
         ("Active synthetic Employees", "Employee", {"status": "Active"}),
-        ("Recorded person allocation windows", "Aintrix Capacity Allocation", {"employee": ["is", "set"]}),
+        ("Recorded person allocation history events", "Aintrix Capacity Allocation", {"employee": ["is", "set"]}),
         ("Continuity reviews due", "Aintrix Continuity Record", {"review_date": ["<=", as_of]}),
     ]
     installed = set(frappe.get_list(

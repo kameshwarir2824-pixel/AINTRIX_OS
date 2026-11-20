@@ -1,5 +1,13 @@
 # Backup and isolated restore
 
+## Retained development snapshots
+
+Use `infra/scripts/create_retained_lab_backup.py` from the Bench sites directory for ongoing lab snapshots. It verifies the disposable database, preserves preexisting temporary archives, and writes a unique snapshot directory under `.aintrix-retained-backups`, outside Frappe's temporary rotation path. Copy that directory to the private local lab directory outside Git/Docker as well. Do not commit configuration backups or SQL/file archives. `restore_capacity_calendar_lab.py` accepts only this retained root, refuses an existing destination, and restores/migrates a distinct unpublished database with muted mail and disabled scheduling.
+
+**20 November preservation incident:** invoking native `bench backup --with-files` applied Frappe's default temporary-backup cleanup and removed older source archives before they were copied. Those original archive bytes are unavailable. The earlier restored `aintrix-person-capacity-recovery.localhost` database/files remained intact and were backed up anew into retained storage; this is a fresh archive of the restored checkpoint, not a byte-identical recovery of the original archives. The pre-capacity and post-capacity snapshots are now retained in both the persistent volume and the private Windows lab directory. The wrapper now copies temporary files before invoking the native backup function.
+
+The capacity/calendar restore matched 33 table snapshots and 30 file hashes, with restored worker, auth, private download, browser and restart checks. Its temporary 18089 frontend was stopped. See [capacity migration/recovery contract](../engineering/capacity-corrections-calendars.md). Do not run old calculation code against correction-bearing data; use a separate pre-migration rollback site.
+
 Use a Linux-container engine at the pinned baseline. Run a synthetic restore drill against the development site only. The separate name uses a different DB and is outside the fixed frontend route. Record elapsed time between starting the recovery and successful verification, alongside artifact sizes and any errors.
 
 ```sh

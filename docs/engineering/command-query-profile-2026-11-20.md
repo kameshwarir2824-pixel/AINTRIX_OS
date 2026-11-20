@@ -1,5 +1,11 @@
 # Command Centre query attribution — 20 November 2026
 
+## Capacity/calendar milestone rerun
+
+After schema migration and service recreation, a fresh process with partially populated shared metadata cache made 255 calls: 211 metadata, 43 report/compilation, 1 permission. Explicit cache clearing produced 410 calls: 364 metadata, 45 report/compilation, 1 permission. Warm repeat remained 42. Instrumented times were 467.7, 545.7 and 48.5 ms respectively. These are profile observations, not HTTP latency measurements.
+
+The separate 100-sample-per-scenario tracemalloc benchmark started with 25 issue rows and 43 person allocation **history** rows, including corrections. First-process request: 210.7 ms and 44 SQL. Warm Company p50/p95/p99: **50.7/71.7/90.9 ms**, 42 SQL, 4,822 bytes, 86.15 MiB RSS high-water. Group: **69.7/111.0/127.0 ms**, 42–43 SQL, 8,620 bytes. Expanded plus 120 rollback-only risks: **57.3/104.2/127.2 ms**, 42 SQL, 4,824 bytes, 115.42 MiB RSS. Warm Python traced peaks: 6.59, 6.61 and 20.47 MiB. Fixtures rolled back. Different fixture/cache conditions prevent treating differences from the earlier run as an optimization result. Current counter labels explicitly describe allocation history events.
+
 Frappe 16.56.0, ERPNext 16.55.0, local Docker Desktop/MariaDB, disposable source site. Existing Command Centre has 20 panels. No production SLA or optimization claim is made. Profile timings include Python frame inspection; they are not latency benchmarks. No SQL parameters, credentials or record bodies were logged.
 
 `profile_command_queries.py`, run in a new connected Bench Python process:

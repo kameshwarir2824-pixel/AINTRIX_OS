@@ -1,0 +1,40 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Calendar Day",
+  "module": "Aintrix OS",
+  "istable": 1,
+  "permissions": [],
+  "field_order": [
+    "day",
+    "capacity_hours",
+    "is_exception",
+    "note"
+  ],
+  "fields": [
+    {
+      "fieldname": "day",
+      "label": "Calendar Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "capacity_hours",
+      "label": "Recorded Capacity Hours",
+      "fieldtype": "Float",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_exception",
+      "label": "Exception",
+      "fieldtype": "Check",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "note",
+      "label": "Exception or Capacity Note",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

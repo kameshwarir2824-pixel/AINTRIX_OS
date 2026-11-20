@@ -18,6 +18,7 @@ def get_modules():
         ("Compliance Obligations", "Aintrix Compliance Obligation"),
         ("Meeting Records", "Aintrix Meeting Record"),
         ("Capacity Allocations", "Aintrix Capacity Allocation"),
+        ("Working Calendars", "Aintrix Working Calendar"),
         ("Continuity Records", "Aintrix Continuity Record"),
         ("Mock Signature Requests", "Aintrix Mock Signature"),
         ("Funding Intake", "Aintrix Funding Request"),

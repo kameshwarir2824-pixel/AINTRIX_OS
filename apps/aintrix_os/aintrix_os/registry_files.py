@@ -6,6 +6,8 @@ from frappe.handler import upload_file
 from frappe.utils import cint
 
 PRIVATE_LAB_DOCTYPES = {
+    "Aintrix Working Calendar",
+    "Aintrix Calendar Day",
     "Aintrix Access Proposal",
     "Aintrix Agreement",
     "Aintrix Agreement Revision",

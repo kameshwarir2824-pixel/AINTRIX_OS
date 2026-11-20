@@ -18,25 +18,42 @@
     "capacity_hours",
     "allocated_hours",
     "utilization_percent",
-    "notes"
+    "notes",
+    "supersedes",
+    "correction_reason",
+    "recorded_at",
+    "calculation_snapshot"
   ],
   "fields": [
     {
-      "fieldname": "employee", "label": "Synthetic Employee", "fieldtype": "Link", "options": "Employee",
+      "fieldname": "employee",
+      "label": "Synthetic Employee",
+      "fieldtype": "Link",
+      "options": "Employee",
       "in_standard_filter": 1,
       "description": "Optional person allocation. Daily hours apply uniformly to every calendar day in the inclusive interval."
     },
     {
-      "fieldname": "department", "label": "Employee Department at Recording", "fieldtype": "Link",
-      "options": "Department", "read_only": 1, "in_standard_filter": 1
+      "fieldname": "department",
+      "label": "Employee Department at Recording",
+      "fieldtype": "Link",
+      "options": "Department",
+      "read_only": 1,
+      "in_standard_filter": 1
     },
     {
-      "fieldname": "daily_capacity", "label": "Available Hours per Calendar Day", "fieldtype": "Float",
-      "depends_on": "eval:doc.employee", "mandatory_depends_on": "eval:doc.employee"
+      "fieldname": "daily_capacity",
+      "label": "Available Hours per Calendar Day",
+      "fieldtype": "Float",
+      "depends_on": "eval:doc.employee",
+      "mandatory_depends_on": "eval:doc.employee"
     },
     {
-      "fieldname": "daily_allocated", "label": "Allocated Hours per Calendar Day", "fieldtype": "Float",
-      "depends_on": "eval:doc.employee", "mandatory_depends_on": "eval:doc.employee"
+      "fieldname": "daily_allocated",
+      "label": "Allocated Hours per Calendar Day",
+      "fieldtype": "Float",
+      "depends_on": "eval:doc.employee",
+      "mandatory_depends_on": "eval:doc.employee"
     },
     {
       "fieldname": "company",
@@ -98,6 +115,32 @@
       "fieldname": "notes",
       "label": "Allocation Notes",
       "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "supersedes",
+      "label": "Corrects Allocation",
+      "fieldtype": "Link",
+      "options": "Aintrix Capacity Allocation",
+      "unique": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "correction_reason",
+      "label": "Correction Reason",
+      "fieldtype": "Small Text",
+      "mandatory_depends_on": "eval:doc.supersedes"
+    },
+    {
+      "fieldname": "recorded_at",
+      "label": "Server Recorded At",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "calculation_snapshot",
+      "label": "Historical Calculation Snapshot",
+      "fieldtype": "Long Text",
+      "read_only": 1
     }
   ]
 }

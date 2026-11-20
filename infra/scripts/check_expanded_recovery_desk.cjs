@@ -25,8 +25,10 @@ async function check() {
         await admin.waitForFunction(() => window.frappe?.boot);
         assert.equal(await admin.evaluate(() => frappe.boot.sitename), site);
         await login(restricted, 'phase2-workflow-restricted@example.invalid', 'restricted');
-        for (const type of ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
-            'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit']) {
+        const types = ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
+            'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit'];
+        if (site === 'aintrix-capacity-calendar-recovery.localhost') types.push('Aintrix Working Calendar', 'Aintrix Capacity Allocation');
+        for (const type of types) {
             const collection = await admin.request.get(resource(type), { params: { limit_page_length: '1' } });
             assert.equal(collection.status(), 200, type);
             const [{ name }] = (await collection.json()).data;
@@ -47,6 +49,11 @@ async function check() {
                 const hash = admin.getByText(revision.integrity_sha256, { exact: true }).filter({ visible: true }).first();
                 await hash.waitFor();
             }
+            if (type === 'Aintrix Working Calendar') {
+                await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Working Calendar', name); }, name);
+                await admin.waitForFunction(name => window.cur_frm?.doctype === 'Aintrix Working Calendar' && cur_frm.doc.name === name, name);
+                assert.ok(await admin.evaluate(() => cur_frm.doc.days.length > 0));
+            }
             for (const actor of [restricted, guest]) {
                 assert.equal((await actor.request.get(resource(type, name))).status(), 403, type);
             }
@@ -56,7 +63,7 @@ async function check() {
             headers: { 'X-Frappe-CSRF-Token': csrf },
         })).status(), 200);
         assert.equal((await admin.request.get(resource('Aintrix Agreement Revision'))).status(), 403);
-        console.log('PASS restored Desk, six module records, private revision integrity, authorization and logout');
+        console.log('PASS restored Desk, %s module records, private revision integrity, authorization and logout', types.length);
     } finally {
         await browser.close();
     }

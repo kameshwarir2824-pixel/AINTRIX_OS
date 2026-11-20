@@ -10,6 +10,7 @@ async function check() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
         const admin = await browser.newPage();
+        admin.setDefaultTimeout(45000);
         const restricted = await browser.newPage();
         const guest = await browser.newPage();
         for (const [page, usr, file] of [[admin, 'Administrator', 'workflow-admin'],
@@ -20,6 +21,9 @@ async function check() {
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
         assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        const identity = await admin.request.get(base + '/api/method/aintrix_os.lab_reporting.environment_identity');
+        assert.equal(identity.status(), 200);
+        assert.equal((await identity.json()).message.baseline_distinct, true);
         const headers = { 'X-Frappe-CSRF-Token': await admin.evaluate(() => frappe.csrf_token) };
         const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type) + (name ? '/' + encodeURIComponent(name) : '');
         const create = async (type, data) => {
@@ -29,6 +33,7 @@ async function check() {
             return payload.data;
         };
         const token = String(Date.now());
+        console.log('Organization preflight PASS; creating synthetic fixtures');
         const department = await create('Department', { department_name: 'Synthetic team ' + token, company });
         const other = await create('Department', { department_name: 'Synthetic other ' + token, company: 'Workflow Setup Company' });
         const person = {
@@ -55,13 +60,16 @@ async function check() {
             period_end: '2026-11-20', daily_capacity: 8, daily_allocated: 3,
         };
         await admin.evaluate(values => frappe.new_doc('Aintrix Capacity Allocation', values), allocation);
+        console.log('Capacity form opened');
         const daily = admin.locator('input[data-fieldname="daily_allocated"]:visible');
         await daily.waitFor();
         await daily.fill('3');
         await daily.blur();
         await admin.waitForFunction(() => cur_frm.doc.capacity_hours === 24 && cur_frm.doc.allocated_hours === 9);
+        console.log('Capacity derived values PASS');
         await admin.evaluate(() => cur_frm.save());
         await admin.waitForFunction(() => !cur_frm.is_new());
+        console.log('Capacity initial save PASS');
         const first = { name: await admin.evaluate(() => cur_frm.doc.name) };
         await create('Aintrix Capacity Allocation', {
             ...allocation, project: projects[1].name, period_start: '2026-11-19', period_end: '2026-11-21', daily_allocated: 4,
@@ -92,6 +100,7 @@ async function check() {
         assert.equal((await admin.request.put(resource('Aintrix Capacity Allocation', first.name),
             { headers, data: { daily_allocated: 1 } })).status(), 417);
         assert.equal((await admin.request.get(base + endpoint, { params: { company, department: other.name } })).status(), 403);
+        console.log('Capacity API totals and negative checks PASS');
         await admin.goto(base + '/desk/aintrix-organization');
         for (const [field, value] of [['company', company], ['department', department.name]]) {
             await admin.locator('input[data-fieldname="' + field + '"]:visible').fill(value);
@@ -105,6 +114,7 @@ async function check() {
         }
         await admin.getByRole('button', { name: 'Show Organization', exact: true }).click();
         await admin.getByText(new RegExp(employee.name + '.*Recorded capacity 32 h.*Allocated 21 h.*Remaining 11 h')).waitFor();
+        console.log('Organization period UI PASS');
         const staff = admin.getByRole('button', { name: new RegExp('^Synthetic Staff ' + token) });
         await staff.waitFor();
         await admin.setViewportSize({ width: 390, height: 850 });
@@ -112,13 +122,87 @@ async function check() {
         assert.ok(await staff.evaluate(element => element === document.activeElement));
         await staff.press('Enter');
         await admin.waitForFunction(name => window.cur_frm?.doc.name === name, employee.name);
+        console.log('Employee keyboard drill-down PASS');
         for (const actor of [restricted, guest]) {
             for (const route of [resource('Employee'), resource('Employee', employee.name),
                 base + endpoint + '?company=' + encodeURIComponent(company)]) {
                 assert.equal((await actor.request.get(route)).status(), 403, route);
             }
         }
-        console.log('PASS native Employee/Department scope, manager cycle denial, directory, mobile drill-down and authorization');
+        await admin.setViewportSize({ width: 1280, height: 900 });
+        await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Capacity Allocation', name); }, first.name);
+        console.log('Opening correction action');
+        await admin.getByRole('button', { name: 'Record Correction', exact: true }).click();
+        await admin.waitForFunction(name => cur_frm.is_new() && cur_frm.doc.supersedes === name, first.name);
+        await admin.locator('input[data-fieldname="daily_allocated"]:visible').fill('2');
+        await admin.locator('textarea[data-fieldname="correction_reason"]:visible').fill('Synthetic browser correction');
+        await admin.locator('textarea[data-fieldname="correction_reason"]:visible').blur();
+        await admin.waitForFunction(() => cur_frm.doc.correction_reason === 'Synthetic browser correction' && cur_frm.doc.daily_allocated === 2);
+        await admin.getByRole('button', { name: 'Save', exact: true }).first().click();
+        await admin.waitForFunction(() => !cur_frm.is_new() && Boolean(cur_frm.doc.supersedes));
+        const correction = await admin.evaluate(() => ({ name: cur_frm.doc.name, supersedes: cur_frm.doc.supersedes }));
+        console.log('Correction form save PASS');
+        assert.equal(correction.supersedes, first.name);
+        const corrected = (await (await admin.request.get(base + endpoint, { params: capacityQuery })).json()).message;
+        assert.equal(Number(corrected.department_capacity[department.name].allocated_hours), 18);
+        assert.ok(!corrected.project_allocations.some(row => row.name === first.name));
+        assert.ok(corrected.allocation_history.some(row => row.name === first.name));
+        const calendarValues = { calendar_identifier: 'LAB-CALENDAR-' + token, company, employee: employee.name,
+            effective_from: '2026-11-18', effective_to: '2026-11-21', days: [
+                { day: '2026-11-18', capacity_hours: 3.5 },
+                { day: '2026-11-19', capacity_hours: 0, is_exception: 1, note: 'Synthetic closure' },
+                { day: '2026-11-21', capacity_hours: 8 },
+            ] };
+        const calendar = await create('Aintrix Working Calendar', calendarValues);
+        assert.equal((await admin.request.post(resource('Aintrix Working Calendar'), { headers,
+            data: { ...calendarValues, employee: null, department: other.name } })).status(), 417);
+        const fileName = 'synthetic-calendar-public-' + token + '.txt';
+        assert.equal((await admin.request.post(resource('File'), { headers, data: { file_name: fileName,
+            is_private: 0, content: 'Synthetic calendar evidence', attached_to_doctype: 'Aintrix Working Calendar', attached_to_name: calendar.name } })).status(), 417);
+        const availabilityRoute = base + '/api/method/aintrix_os.calendar_capacity.get_availability';
+        const calendarQuery = { company, calendar: calendar.name, from_date: '2026-11-18', to_date: '2026-11-21' };
+        const report = (await (await admin.request.get(availabilityRoute, { params: calendarQuery })).json()).message;
+        assert.equal((await admin.request.get(availabilityRoute, { params: { ...calendarQuery, company: 'Workflow Setup Company' } })).status(), 403);
+        assert.equal(report.known_days, 3);
+        assert.equal(report.unknown_days, 1);
+        assert.equal(report.conflict_days, 1);
+        assert.equal(Number(report.known_capacity_hours), 11.5);
+        assert.equal(report.days[2].capacity_hours, null);
+        assert.equal(report.days[2].conflict, null);
+        assert.equal(Number(report.days[1].capacity_hours), 0);
+        assert.equal((await admin.request.put(resource('Aintrix Working Calendar', calendar.name), { headers, data: { notes: 'Forbidden edit' } })).status(), 417);
+        assert.ok([403, 417].includes((await admin.request.put(resource('Aintrix Calendar Day', calendar.days[0].name), { headers, data: { capacity_hours: 24 } })).status()));
+        const nextCalendar = await create('Aintrix Working Calendar', { ...calendarValues, supersedes: calendar.name,
+            days: calendarValues.days.map(row => ({ ...row, capacity_hours: row.day === '2026-11-18' ? 4.5 : row.capacity_hours })) });
+        assert.equal(nextCalendar.version_number, 2);
+        await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Working Calendar', name); }, calendar.name);
+        await admin.getByRole('button', { name: 'Inspect Availability', exact: true }).click();
+        await admin.getByRole('button', { name: 'Show Capacity', exact: true }).click();
+        await admin.getByText(/3 known days, 1 unknown days, 1 conflict days/).waitFor();
+        assert.equal(await admin.locator('.modal:visible table tbody tr').count(), 4);
+        await admin.locator('.modal:visible .btn-modal-close').click();
+        await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Working Calendar', name); }, nextCalendar.name);
+        await admin.getByRole('button', { name: 'Create Calendar Version', exact: true }).click();
+        await admin.waitForFunction(name => cur_frm.is_new() && cur_frm.doc.supersedes === name && cur_frm.doc.days.length === 3, nextCalendar.name);
+        await admin.locator('textarea[data-fieldname="notes"]:visible').fill('Synthetic browser calendar version');
+        await admin.locator('textarea[data-fieldname="notes"]:visible').blur();
+        await admin.getByRole('button', { name: 'Save', exact: true }).first().click();
+        await admin.waitForFunction(() => !cur_frm.is_new() && cur_frm.doc.version_number === 3);
+        await admin.reload();
+        await admin.waitForFunction(() => window.cur_frm?.doc.version_number === 3 && cur_frm.doc.days.length === 3);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const url = base + '/api/method/aintrix_os.calendar_capacity.export_availability?' + new URLSearchParams({ ...calendarQuery, file_type });
+            const exported = await admin.request.get(url);
+            assert.equal(exported.status(), 200);
+            if (file_type === 'CSV') assert.ok((await exported.text()).includes('2026-11-19'));
+            else assert.equal((await exported.body()).subarray(0,2).toString(), 'PK');
+            for (const actor of [restricted, guest]) assert.equal((await actor.request.get(url)).status(), 403);
+        }
+        for (const actor of [restricted, guest]) for (const url of [resource('Aintrix Working Calendar', calendar.name),
+            resource('Aintrix Working Calendar'), availabilityRoute + '?' + new URLSearchParams(calendarQuery)]) {
+            assert.equal((await actor.request.get(url)).status(), 403);
+        }
+        console.log('PASS person capacity, append-only correction, versioned calendar, unknown/zero availability, conflicts, browser and authorization');
     } finally {
         await browser.close();
     }

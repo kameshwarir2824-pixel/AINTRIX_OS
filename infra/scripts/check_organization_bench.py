@@ -55,6 +55,29 @@ class OrganizationChecks(unittest.TestCase):
         self.assertNotIn(transferred.name, historical["department_capacity"])
         prior_department = get_directory(company, department.name, "2026-11-18", "2026-11-21")
         self.assertEqual(prior_department["department_capacity"][department.name]["allocated_hours"], 22.5)
+        correction = frappe.copy_doc(first)
+        correction.supersedes = first.name
+        correction.daily_allocated = 2
+        correction.correction_reason = "Synthetic corrected daily hours"
+        correction.insert()
+        self.assertEqual(first.reload().daily_allocated, 3.5)
+        self.assertEqual(correction.department, department.name)
+        self.assertTrue(correction.recorded_at)
+        self.assertIn(first.name, correction.calculation_snapshot)
+        corrected = get_directory(company, department.name, "2026-11-18", "2026-11-21")
+        self.assertEqual(corrected["department_capacity"][department.name]["allocated_hours"], 18)
+        self.assertNotIn(first.name, {row.name for row in corrected["project_allocations"]})
+        self.assertIn(first.name, {row.name for row in corrected["allocation_history"]})
+        with self.assertRaises(frappe.ValidationError):
+            frappe.copy_doc(correction).insert()
+        zero = frappe.copy_doc(correction)
+        zero.supersedes = correction.name
+        zero.daily_allocated = 0
+        zero.correction_reason = "Synthetic cancelled allocation"
+        zero.insert()
+        current = get_directory(company, department.name, "2026-11-18", "2026-11-21")
+        self.assertEqual(current["department_capacity"][department.name]["allocated_hours"], 12)
+        self.assertEqual(current["department_capacity"][department.name]["capacity_hours"], 32)
         with self.assertRaises(frappe.ValidationError):
             first.daily_allocated = 1
             first.save()

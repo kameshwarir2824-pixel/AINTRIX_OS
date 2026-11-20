@@ -36,7 +36,7 @@
       "id": "CAPACITY-CORRECTIONS-CALENDARS",
       "module": "V2-M23",
       "class": "B",
-      "status": "NOT IMPLEMENTED"
+      "status": "IMPLEMENTED FOUNDATION; Bench/browser/33-table recovery PASS; scheduling and rollups remain partial"
     },
     {
       "id": "GOVERNED-ACTIVATION",
@@ -597,13 +597,15 @@
       "expected_behavior": "Compare requested, allocated and used resources and measured return; prohibit automatic bank transfer",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Employee daily capacity windows, overlap detection and historical Department totals",
-      "missing_functionality": "Append-only corrections, explicit working calendars, unknown capacity and availability",
+      "existing_implementation": "Employee daily capacity windows, overlap detection and historical Department totals; append-only daily allocation correction chains and explicit immutable calendar versions; unknown/zero availability and conflict exports",
+      "missing_functionality": "Recurring calendar rules, approved scheduling/inheritance, expanded person/Department/Company rollups and Command Centre integration.",
       "existing_tests": [
         "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_capacity_allocation/test_aintrix_capacity_allocation.py",
         "infra/scripts/check_capacity_command.cjs",
         "infra/scripts/check_organization.cjs",
-        "infra/scripts/check_organization_bench.py"
+        "infra/scripts/check_organization_bench.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_working_calendar/test_aintrix_working_calendar.py",
+        "infra/scripts/check_expanded_recovery.py"
       ],
       "missing_tests": "Complete SRS acceptance scenario and applicable integration/negative paths.",
       "security_requirements": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
