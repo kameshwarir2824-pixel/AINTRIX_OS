@@ -15,6 +15,12 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
         filters: { company: company.get_value(), material_request_type: 'Purchase', docstatus: 0 },
     });
     let sequence = 0;
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Review History {0}', [file_type]), () => {
+        const filters = page.get_form_values();
+        if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.export_review_history?'
+            + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
+    });
     for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
         const filters = page.get_form_values();
         if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
@@ -50,6 +56,28 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
                 ]);
                 link.addEventListener('click', () => frappe.set_route('Form', 'Supplier Quotation', row.parent));
                 section.append(link);
+            }
+            for (const review of message.vendor_reviews) {
+                const article = document.createElement('article');
+                const link = document.createElement('a');
+                link.href = '/desk/aintrix-vendor-review/' + encodeURIComponent(review.name);
+                link.textContent = __('{0} · {1} · {2} · Owner: {3}',
+                    [review.name, review.supplier, review.review_status, review.review_owner]);
+                article.append(link);
+                const history = document.createElement('p');
+                history.textContent = review.audit_events.length
+                    ? __('Recorded review events: {0}', [review.audit_events.length])
+                    : __('No recorded review transitions; initial state is not reconstructed.');
+                article.append(history);
+                for (const event of review.audit_events) {
+                    const detail = document.createElement('p');
+                    const labels = { review_status: __('Review status'), review_owner: __('Review owner'),
+                        purchase_request: __('Draft purchase request'), notes: __('Review notes') };
+                    detail.textContent = [event.recorded_at, event.actor,
+                        ...event.changes.map(([field, previous, current]) => `${labels[field]}: ${previous ?? ''} → ${current ?? ''}`)].join(' · ');
+                    article.append(detail);
+                }
+                section.append(article);
             }
         } catch {
             if (current === sequence) status.textContent = __('Quote comparison could not be loaded.');

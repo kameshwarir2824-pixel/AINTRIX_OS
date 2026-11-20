@@ -16,6 +16,10 @@ The Home now links 24 modules, including explicit working calendars. [Capacity c
 
 Use [local setup](docs/operations/local-setup.md) for prerequisites, secret initialization, and service startup. Follow the [Phase 2 setup and verification steps](docs/engineering/phase-2-acceptance.md#isolated-development-environment) for the separate lab at `http://127.0.0.1:18087`. Keep generated credentials outside the repository. See [service operations](docs/operations/start-stop-restart.md) and [backup and restore](docs/operations/backup-restore.md) before recreating services or restoring data.
 
+Administrator-only [governance previews](docs/engineering/disabled-governance-boundaries.md) explicitly deny grants, approvals, posting and transfers. Procurement comparisons expose recorded vendor-review transitions and authorized history exports. [Scoped accessibility evidence](docs/engineering/aurora-accessibility-2026-11-21.md) covers four populated screens; it does not certify all ERPNext pages. See the execution ledger for tested milestones and remaining requirements.
+
+The [21 November development checkpoint](docs/engineering/checkpoint-2026-11-21.md) provides the phase 0–15 matrix, executed tests, schema/security/performance/recovery evidence, preservation exception and remaining approvals.
+
 ## Repository layout
 
 | Path | Contents |

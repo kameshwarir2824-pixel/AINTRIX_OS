@@ -2,7 +2,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Task", "User"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Task", "User", "Aintrix Compliance Obligation"]
 
 
 class TestAintrixMeetingRecord(IntegrationTestCase):

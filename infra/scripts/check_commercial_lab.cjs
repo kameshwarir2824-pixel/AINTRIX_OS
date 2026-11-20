@@ -191,6 +191,27 @@ async function run() {
         await admin.reload();
         assert.equal(await reviewStatus.inputValue(), 'Reviewed');
         await admin.locator('.timeline-item').filter({ hasText: 'Reviewed' }).first().waitFor();
+        const history = (await (await admin.request.get(compare)).json()).message.vendor_reviews.find(row => row.name === review.name);
+        assert.ok(history.audit_events.some(event => event.changes.some(change => change[0] === 'review_status'
+            && change[1] === 'Pending' && change[2] === 'Reviewed')));
+        for (const file_type of ['CSV', 'XLSX']) {
+            const url = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.export_review_history?'
+                + new URLSearchParams({ company, request_name: request.name, file_type });
+            const response = await admin.request.get(url);
+            assert.equal(response.status(), 200);
+            if (file_type === 'CSV') assert.ok((await response.text()).includes(review.name));
+            else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) assert.equal((await actor.request.get(url)).status(), 403);
+        }
+        await admin.goto(base + '/desk/aintrix-procurement');
+        for (const [field, value] of [['company', company], ['request_name', request.name]]) {
+            await admin.locator('input[data-fieldname="' + field + '"]:visible').fill(value);
+            await admin.getByText(value, { exact: true }).filter({ visible: true }).last().click();
+        }
+        await admin.getByRole('button', { name: 'Compare Quotes', exact: true }).click();
+        await admin.getByText(/Recorded review events:/).waitFor();
+        await admin.getByRole('link', { name: new RegExp(review.name) }).click();
+        await admin.waitForFunction(name => window.cur_frm?.doc.name === name, review.name);
 
         for (const [type, name] of [['Opportunity', opportunity], ['Aintrix Vendor Review', review.name]]) {
             const csv = base + '/api/method/frappe.desk.reportview.export_query?' + new URLSearchParams({

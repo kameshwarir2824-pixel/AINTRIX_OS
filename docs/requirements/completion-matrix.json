@@ -385,7 +385,7 @@
       "expected_behavior": "Compare quotations and require relevant approval before commitment; uploaded invoice carries no approval",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Native Supplier, draft Material Request/Quotation comparison, vendor review and missing-response reporting",
+      "existing_implementation": "Native Supplier, draft Material Request/Quotation comparison, vendor review and missing-response reporting; recorded native Version review history, current owner/status links and authorized CSV/XLSX history exports",
       "missing_functionality": "Qualification history, performance and all draft procurement lifecycle reports",
       "existing_tests": [
         "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_vendor_review/test_aintrix_vendor_review.py",
