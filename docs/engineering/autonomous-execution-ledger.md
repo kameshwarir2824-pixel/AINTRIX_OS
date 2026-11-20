@@ -1,5 +1,25 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — governance bulk-path closure and scoped accessibility
+
+Inspected installed Frappe bulk User Permission functions and found direct database deletes bypassing the new Document hooks. Added supported HTTP method overrides to deny Company grants/revocations before native bulk add/clear, preserving native non-Company behavior and baseline scope. Four governance Bench cases PASS again, now including direct guarded bulk calls. Playwright PASS for both original bulk HTTP routes, existing dialogs, forged approval flag, unchanged business state and restricted/Guest denial. Trusted arbitrary SQL/private helper execution is outside this application boundary; no independent certification is claimed.
+
+Final-image regression PASS: protected baseline 12/12 Bench tests; commercial browser; 16-type list/detail/search/synchronous/queued-export denial; background-export initiation, worker execution, filtered records, private-file/status/download authorization and zero Email Queue. Isolated native GL harness PASS again with actual nonzero native postings and rollback leaving zero GL/posted Journal Entries. Baseline schema was not migrated.
+
+[AURORA evidence](aurora-accessibility-2026-11-21.md): 32 scoped automated scans PASS across four populated screens, four widths and both themes. No confirmed application CSS defects. Manual assistive-technology and broader keyboard/native-page coverage remain open. No new schema/attachments in this milestone; the capacity checkpoint's 33-table/30-file restore was not repeated solely for these scripts/UI guards. The earlier backup-retention incident remains an unresolved original-archive preservation limitation, documented below and in the retention runbook.
+
+## 20 November 2026 — disabled governance and native action enforcement
+
+Continued after capacity milestone `ace4d57`. Implemented [governance readiness and disabled adapters](disabled-governance-boundaries.md) on existing Access Proposal and Funding Request records. Previews are actual scoped reads, with explicit absence of business authority, no FX conversion and no access evaluation inferred from permission-row counts. Execution always denies Grant/Revoke/Approve/Post/Transfer. Client-supplied `approved` cannot activate a path. Funding's server state enum now explicitly excludes governed states.
+
+Added source/current-recovery native lifecycle guards for transaction finalization, ledger mutation and Company User Permission insertion/update/deletion. No new DocTypes, fields or schema migration. Cache clear loaded supported hooks. The designated isolated native GL site remains exempt for the authorized test workflow, and its genuine nonzero posting/query/rollback regression PASS confirms the environment boundary.
+
+Bench `run-tests --module aintrix_os.test_lab_governance`: 4/4 PASS, including actual native Journal Entry draft/denied submit with zero GL, unchanged resource/permission state, direct Company permission denial, worker preview success and policy-denied worker execution. Funding Request Bench 3/3 PASS. `check_governance_boundaries.cjs` PASS for form dialogs, previews, forged approval flag, API role denial, unchanged business fields/permissions and denied direct Company grant. Commercial browser regression PASS after explicit submission denials changed from HTTP 417 to 403 under the stronger environment guard.
+
+A first browser run could not display the preview because the disposable workflow-routing container still served the old image's static assets. Its image was recreated and verified equal to the backend. `recreate_workflow_frontend.ps1` now makes that operation reproducible and protects the baseline route. The failed asset-load check and changed denial-code assertion were fixed and retested; server authorization was not relaxed.
+
+No business approvals, Company grants, financial posting policy or real funds were activated. New source transaction tests roll back; no nonzero financial posting was performed in the persistent shared site. Continue independent AURORA/accessibility and CRM audit-history gaps from the requirements matrix. Whole phases and atomic SRS completion remain partial; production NO-GO.
+
 ## 20 November 2026 — capacity correction and calendar milestone
 
 Continued after `c4c723d`; did not stop at the reporting milestone. Added four Capacity Allocation fields and source-only `Aintrix Working Calendar` / child `Aintrix Calendar Day` through supported Bench migrate. Preserved native masters and the old hours-per-inclusive-calendar-day contract. [Detailed data, UI, migration and rollback contract](capacity-corrections-calendars.md).

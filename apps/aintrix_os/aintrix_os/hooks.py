@@ -17,6 +17,8 @@ before_request = [
 app_include_css = ["/assets/aintrix_os/css/registry.css"]
 
 override_whitelisted_methods = {
+    "frappe.core.doctype.user_permission.user_permission.clear_user_permissions": "aintrix_os.lab_governance.clear_user_permissions",
+    "frappe.core.doctype.user_permission.user_permission.add_user_permissions": "aintrix_os.lab_governance.add_user_permissions",
     "frappe.desk.reportview.export_query": "aintrix_os.registry_export.export_query",
     "upload_file": "aintrix_os.registry_files.upload_private_agreement_file",
     "frappe.handler.upload_file": "aintrix_os.registry_files.upload_private_agreement_file",
@@ -51,6 +53,10 @@ scheduler_events = {
 }
 
 doc_events = {
+    "User Permission": {method: "aintrix_os.lab_governance.deny_company_permission_change" for method in
+                        ("before_insert", "before_validate", "on_trash")},
+    "*": {method: "aintrix_os.lab_governance.deny_unapproved_posting" for method in
+          ("before_insert", "before_validate", "before_submit", "on_submit", "on_change", "on_trash")},
     "Employee": {"validate": "aintrix_os.lab_commercial.validate_employee"},
     "File": {"before_validate": "aintrix_os.registry_files.require_private_registry_file"},
     "Lead": {"validate": "aintrix_os.lab_commercial.validate_crm"},

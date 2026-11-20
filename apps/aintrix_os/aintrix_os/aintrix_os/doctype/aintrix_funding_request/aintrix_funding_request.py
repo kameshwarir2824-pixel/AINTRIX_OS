@@ -13,6 +13,8 @@ class AintrixFundingRequest(Document):
     def validate(self):
         if frappe.local.site != SITE or frappe.session.user != "Administrator":
             raise frappe.PermissionError
+        if self.status not in ("Draft", "Ready for Review"):
+            frappe.throw(_("Funding intake cannot approve, post or transfer funds."))
         if self.source_company == self.destination_company:
             frappe.throw(_("Source and destination Companies must differ."))
         if self.amount is None or not isfinite(self.amount) or self.amount <= 0:

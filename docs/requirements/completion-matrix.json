@@ -54,7 +54,7 @@
       "id": "DISABLED-APPROVAL-ADAPTER",
       "module": "V2-M07/M19",
       "class": "C",
-      "status": "NOT IMPLEMENTED",
+      "status": "IMPLEMENTED DISABLED; Bench/API/browser/worker subset PASS; no approval activation",
       "behavior": "Dry-run only; explicit denial of governed actions until approved policies exist."
     }
   ],
@@ -91,12 +91,14 @@
       "expected_behavior": "Exactly CEO and MD hold Group business authority with visibility across all ventures; deny venture cross-access, restrict HR and log developer maintenance",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Synthetic Access Proposals, expiry records, session regression and review reporting",
+      "existing_implementation": "Synthetic Access Proposals, expiry records, session regression and review reporting; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
       "missing_functionality": "Provisioning dry-run, delegation and approved Company grants/revocations",
       "existing_tests": [
         "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_access_proposal/test_aintrix_access_proposal.py",
         "infra/scripts/check_access_proposal.cjs",
-        "infra/scripts/check_phase3_session.cjs"
+        "infra/scripts/check_phase3_session.cjs",
+        "apps/aintrix_os/aintrix_os/test_lab_governance.py",
+        "infra/scripts/check_governance_boundaries.cjs"
       ],
       "missing_tests": "Complete SRS acceptance scenario and applicable integration/negative paths.",
       "security_requirements": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
@@ -212,11 +214,13 @@
       "expected_behavior": "Validate classification, joint approval above threshold, no self-vote, signed instrument, bank proof, posting, repayment and reconciliation",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Draft/Ready for Review funding intake and private evidence; governed actions disabled",
+      "existing_implementation": "Draft/Ready for Review funding intake and private evidence; governed actions disabled; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
       "missing_functionality": "Full disabled approval adapter, repayment and reconciliation workflows",
       "existing_tests": [
         "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_funding_request/test_aintrix_funding_request.py",
-        "infra/scripts/check_mock_funding.cjs"
+        "infra/scripts/check_mock_funding.cjs",
+        "apps/aintrix_os/aintrix_os/test_lab_governance.py",
+        "infra/scripts/check_governance_boundaries.cjs"
       ],
       "missing_tests": "Complete SRS acceptance scenario and applicable integration/negative paths.",
       "security_requirements": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
@@ -501,11 +505,13 @@
       "expected_behavior": "Separate request, review, recommendation, approval, joint approval, signing and fund release; test scoped delegation",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "No real authority/delegation activation; policy decisions pending",
+      "existing_implementation": "No real authority/delegation activation; policy decisions pending; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
       "missing_functionality": "Delegation model/dry-run, joint approval policy and business identities",
       "existing_tests": [
         "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_access_proposal/test_aintrix_access_proposal.py",
-        "infra/scripts/check_access_proposal.cjs"
+        "infra/scripts/check_access_proposal.cjs",
+        "apps/aintrix_os/aintrix_os/test_lab_governance.py",
+        "infra/scripts/check_governance_boundaries.cjs"
       ],
       "missing_tests": "Complete SRS acceptance scenario and applicable integration/negative paths.",
       "security_requirements": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",

@@ -1,0 +1,17 @@
+# Disabled governance boundary
+
+Administrator-only readiness previews are available on saved Access Proposal and Funding Request forms. They read actual records and preserve state. Exact Company permission-row counts are labeled separately from effective-access evaluation. Funding previews report requested/source/destination currencies without conversion and distinguish an evidence reference from verified authority.
+
+`aintrix_os.lab_governance.execute` accepts only the declared action names and always denies governed execution. No client approval flag, runtime policy toggle, fabricated authority or inferred approval threshold activates it. ADR-0002 governs grants/revocations; ADR-0003/0004 govern funding approval, posting and transfers. Review/Ready for Review states confer no authority.
+
+Native source and current recovery-site Document hooks deny submitted/cancelled states and ledger mutations on normal ORM/API/worker paths. Direct Company User Permission creation, updates or deletion are denied, including changing an existing Company permission to another allow-type. Funding status validation explicitly permits only Draft and Ready for Review. Protected baseline behavior is preserved; the designated third GL fixture database remains available for authorized native posting tests with rollback. Technical-administrator trust and independent certification remain pending decisions.
+
+Four Bench integration cases verify previews/unchanged state and permissions, native Journal Entry submission denial with zero GL, direct Company permission creation/revocation denial, and successful worker preview plus denied worker execution. The worker negative test checks the actual policy denial rather than accepting any job failure. Playwright verifies both native form dialogs, positive previews, restricted/Guest denial, forged approval-flag rejection and blocked direct Company permission creation. The nonzero native GL harness still passes in its isolated schema.
+
+The broad native submission guard now returns HTTP 403 for draft-purchase submission attempts; commerce regressions expect this explicit denial. No ledger fixtures were inserted directly. No business-policy decision or production approval was recorded.
+
+Installed Frappe bulk `clear_user_permissions` and `add_user_permissions` can delete permission rows directly, bypassing Document events. Supported whitelisted-method overrides now deny Company changes before entering either native function in the disposable source/current recovery sites. Bench calls and both original native HTTP method routes return the explicit policy denial; unchanged permission snapshots were checked. Other permission types delegate to the native implementation. This boundary does not restrict a trusted administrator running arbitrary SQL or importing private native helpers directly; it is not independent security certification.
+
+## Frontend image consistency
+
+New shared preview assets exposed a stale workflow-routing image: backend form code was current but its fixed-site frontend served the previous app filesystem. Recreating that frontend resolved asset loading. Use `infra/scripts/recreate_workflow_frontend.ps1` after app-image recreation; it validates the source-only fixed-site configuration, loopback 18088, nginx configuration and current image ID. It never stops the protected 18087 frontend or deletes volumes. Restarting an old frontend container alone does not update its image.

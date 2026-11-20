@@ -117,7 +117,7 @@ async function run() {
         });
         assert.equal(request.docstatus, 0);
         const submit = await admin.request.put(resource('Material Request', request.name), { headers, data: { docstatus: 1 } });
-        assert.equal(submit.status(), 417);
+        assert.equal(submit.status(), 403);
         const vendorData = {
             company, supplier: vendor.name, purchase_request: request.name, review_owner: owner, notes: 'Synthetic review',
         };
@@ -146,7 +146,7 @@ async function run() {
         const quoteSubmit = await admin.request.put(resource('Supplier Quotation', quote.name), {
             headers, data: { docstatus: 1 },
         });
-        assert.equal(quoteSubmit.status(), 417);
+        assert.equal(quoteSubmit.status(), 403);
         const compare = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.compare_request?' +
             new URLSearchParams({ company, request_name: request.name });
         const comparison = await admin.request.get(compare);
