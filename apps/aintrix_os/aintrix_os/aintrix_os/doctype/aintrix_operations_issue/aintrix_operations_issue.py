@@ -26,7 +26,7 @@ class AintrixOperationsIssue(Document):
         previous = self.get_doc_before_save()
         if previous and (previous.company, previous.kind) != (self.company, self.kind):
             frappe.throw(_("Company and record type are fixed after creation."))
-        if previous and previous.status == "Resolved":
+        if previous and previous.status == "Resolved" and frappe.flags.aintrix_reopening_issue != self.name:
             frappe.throw(_("Resolved issues are retained as history."))
         if not previous and self.status != "Open":
             frappe.throw(_("New issues must start Open."))

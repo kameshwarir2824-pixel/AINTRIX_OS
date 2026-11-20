@@ -43,6 +43,11 @@ async function check() {
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
         assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        const identityResponse = await admin.request.get(base + '/api/method/aintrix_os.lab_reporting.environment_identity');
+        assert.equal(identityResponse.status(), 200);
+        const identity = (await identityResponse.json()).message;
+        assert.equal(identity.role, 'disposable-synthetic');
+        assert.equal(identity.baseline_distinct, true);
         await login(restricted, owner, 'restricted');
         const headers = { 'X-Frappe-CSRF-Token': await admin.evaluate(() => frappe.csrf_token) };
         const create = async (type, data, expected = 200) => {
@@ -81,6 +86,25 @@ async function check() {
         await setDates(admin, estimates.from_date, estimates.to_date);
         await admin.getByRole('button', { name: 'Compare', exact: true }).click();
         await admin.getByText('NO ACTUAL DATA', { exact: true }).first().waitFor();
+        const glParams = { company, from_date: '2026-01-01', to_date: '2026-12-31' };
+        const glMethod = 'aintrix_accounting.aintrix_accounting.get_ledger';
+        const gl = await query(glMethod, glParams);
+        assert.deepEqual(gl.rows, []);
+        assert.equal(gl.net, null);
+        await admin.goto(base + '/desk/aintrix-accounting');
+        await selectCompany(admin);
+        await setDates(admin, glParams.from_date, glParams.to_date);
+        await admin.getByRole('button', { name: 'Inspect GL', exact: true }).click();
+        await admin.getByText('NO NATIVE GL DATA in the selected period.', { exact: true }).waitFor();
+        for (const actor of [restricted, guest]) assert.equal((await actor.request.get(api(glMethod), { params: glParams })).status(), 403);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const route = api('aintrix_accounting.aintrix_accounting.export_ledger') + '?' + new URLSearchParams({ ...glParams, file_type });
+            const response = await admin.request.get(route);
+            assert.equal(response.status(), 200);
+            if (file_type === 'CSV') assert.ok((await response.text()).includes('Company currency'));
+            else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) assert.equal((await actor.request.get(route)).status(), 403);
+        }
 
         const goal = await create('Aintrix Strategic Goal', {
             company, title: 'Synthetic latency KPI ' + Date.now(), goal_owner: owner, metric: 'Latency',
@@ -177,11 +201,63 @@ async function check() {
         assert.equal(finishedProject.completion_percent, 100);
         const linkedIssue = (await query(operations, { company })).issues.find(row => row.task === task.name);
         assert.equal(linkedIssue.mitigation_status, 'Completed');
+        const mitigationTask = await create('Task', { subject: 'Synthetic mitigation ' + Date.now(), company,
+            project: project.name, exp_start_date: '2026-11-20', exp_end_date: '2026-12-01' });
+        const risk = await create('Aintrix Operations Issue', { company, title: 'Synthetic mitigation lifecycle ' + Date.now(),
+            kind: 'Risk', task: mitigationTask.name, responsible_owner: owner, review_date: '2026-12-01',
+            description: 'Synthetic browser risk', likelihood: 'Low', impact: 'Medium', mitigation: 'Run synthetic Task' });
+        await admin.evaluate(name => frappe.set_route('Form', 'Aintrix Operations Issue', name), risk.name);
+        await admin.waitForFunction(name => cur_frm.doc.name === name, risk.name);
+        for (const [action, reason, expected] of [['Complete', 'Synthetic browser completion evidence', 'Resolved'],
+            ['Reopen', 'Synthetic browser recurrence', 'Monitoring']]) {
+            await admin.getByRole('button', { name: action + ' Mitigation', exact: true }).click();
+            await admin.locator('.modal:visible textarea[data-fieldname="reason"]').fill(reason);
+            await admin.getByRole('button', { name: 'Save Transition', exact: true }).click();
+            await admin.waitForFunction(status => cur_frm.doc.status === status, expected);
+        }
+        await admin.reload();
+        await admin.waitForFunction(() => window.cur_frm?.doc.status === 'Monitoring');
+        assert.ok((await admin.evaluate(() => cur_frm.doc.resolution_notes)).includes('Synthetic browser completion evidence'));
+        await admin.locator('.timeline-item').filter({ hasText: 'Resolved' }).first().waitFor();
+        const transitionRoute = base + '/api/method/aintrix_os.mitigation.transition';
+        const modified = await admin.evaluate(() => String(cur_frm.doc.modified));
+        for (const actor of [restricted, guest]) {
+            assert.equal((await actor.request.get(base + '/api/method/aintrix_os.lab_reporting.environment_identity')).status(), 403);
+            assert.equal((await actor.request.post(transitionRoute, { data: { issue: risk.name, action: 'Start', expected_modified: modified } })).status(), 403);
+        }
+        assert.equal((await admin.request.post(transitionRoute, { headers, data: { issue: risk.name, action: 'Unsupported', expected_modified: modified } })).status(), 417);
 
         const expired = await query(access, { company, state: 'Expired' });
         assert.ok(expired.counts.Expired > 0);
         assert.ok(expired.rows.every(row => row.state === 'Expired' && row.age_days >= 0));
         assert.ok(expired.evaluator.last_execution);
+        const proposal = await create('Aintrix Access Proposal', { company, principal: owner,
+            purpose: 'Synthetic report history ' + Date.now(), valid_from: '2026-01-01', valid_until: '2090-01-01' });
+        const proposalRoute = base + '/api/resource/Aintrix%20Access%20Proposal/' + encodeURIComponent(proposal.name);
+        const permissionsRoute = base + '/api/resource/User%20Permission?' + new URLSearchParams({
+            fields: '["name","user","allow","for_value","modified"]', limit_page_length: '0', order_by: 'name asc',
+        });
+        const permissionSnapshot = await admin.request.get(permissionsRoute);
+        assert.equal(permissionSnapshot.status(), 200);
+        const beforePermissions = (await permissionSnapshot.json()).data;
+        assert.equal((await admin.request.put(proposalRoute, { headers, data: { review_status: 'Reviewed' } })).status(), 200);
+        assert.deepEqual((await (await admin.request.get(permissionsRoute)).json()).data, beforePermissions);
+        const searched = await query(access, { company, text: proposal.name, principal: owner });
+        assert.equal(searched.rows.length, 1);
+        assert.ok(searched.rows[0].audit_events.some(event => event.actor === 'Administrator' && event.changes.some(change => change[0] === 'review_status')));
+        assert.deepEqual((await query(access, { company: 'Workflow Setup Company', text: proposal.name })).rows, []);
+        for (const [method, params, expected] of [
+            ['aintrix_access_review.aintrix_access_review.export_review', { company, text: proposal.name }, proposal.name],
+            ['aintrix_operations.aintrix_operations.export_operations', { company }, risk.name],
+            ['aintrix_budget_inspection.aintrix_budget_inspection.export_comparison', estimates, comparisons[0].name],
+        ]) for (const file_type of ['CSV', 'XLSX']) {
+            const route = api(method) + '?' + new URLSearchParams({ ...params, file_type });
+            const response = await admin.request.get(route);
+            assert.equal(response.status(), 200, method);
+            if (file_type === 'CSV') assert.ok((await response.text()).includes(expected));
+            else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) assert.equal((await actor.request.get(route)).status(), 403);
+        }
         await admin.goto(base + '/desk/aintrix-access-review');
         await selectCompany(admin);
         await admin.locator('select[data-fieldname="state"]:visible').selectOption('Expired');

@@ -25,7 +25,7 @@ def get_pipeline(company, from_date=None, to_date=None, owner=None):
     opportunities = frappe.get_list(
         "Opportunity", filters=filters,
         fields=["name", "contact_display", "sales_stage", "currency", "opportunity_amount", "probability",
-                "status", "opportunity_owner", "opportunity_from", "party_name", "transaction_date"],
+                "status", "opportunity_owner", "opportunity_from", "party_name", "transaction_date", "expected_closing"],
         order_by="modified desc, name desc", limit=5001,
     )
     leads = frappe.get_list("Lead", filters=lead_filters, fields=["name", "status"], limit=5001)
@@ -45,12 +45,16 @@ def get_pipeline(company, from_date=None, to_date=None, owner=None):
             if task.status == "Open":
                 due_dates.setdefault(task.reference_name, task.date)
     stage_totals = defaultdict(lambda: {"count": 0, "weighted_estimate": Decimal(0)})
+    forecast_totals = defaultdict(lambda: {"count": 0, "weighted_estimate": Decimal(0)})
     for row in rows:
         row.weighted_estimate = Decimal(str(row.opportunity_amount or 0)) * Decimal(str(row.probability or 0)) / 100
         row.next_follow_up = due_dates.get(row.name)
         total = stage_totals[(row.sales_stage or "No stage", row.currency or "Unspecified currency")]
         total["count"] += 1
         total["weighted_estimate"] += row.weighted_estimate
+        forecast = forecast_totals[(str(row.expected_closing)[:7] if row.expected_closing else "Closing date unknown", row.currency or "Unspecified currency")]
+        forecast["count"] += 1
+        forecast["weighted_estimate"] += row.weighted_estimate
     today = getdate()
     return {
         "count": len(rows), "rows": rows,
@@ -58,6 +62,8 @@ def get_pipeline(company, from_date=None, to_date=None, owner=None):
         "linked_leads": len({row.party_name for row in opportunities if row.opportunity_from == "Lead"}),
         "opportunity_statuses": dict(Counter(row.status for row in opportunities)),
         "stages": [{"stage": stage, "currency": currency, **total} for (stage, currency), total in sorted(stage_totals.items())],
+        "forecasts": [{"closing_month": month, "currency": currency, **total} for (month, currency), total in sorted(forecast_totals.items())],
+        "qualification_history_available": bool(frappe.get_meta("Lead").track_changes),
         "follow_ups": tasks,
         "follow_up_counts": {
             "due_today": sum(bool(row.status == "Open" and row.date and getdate(row.date) == today) for row in tasks),

@@ -2,6 +2,8 @@
 
 ## 20 November 2026 report extension
 
+The continuous wave adds a fail-closed disposable identity preflight and Administrator-only mitigation commands. The command locks existing issue/Task rows, validates Company links and expected revision, and appends server-authored reopening/completion evidence. Direct resolved-record edits remain denied. Access Review search/history and GL/budget/operations/access downloads require source-site Administrator checks plus native permissions. The integration test verifies review leaves Company permission rows unchanged. Independent certification, business roles and activation decisions remain pending.
+
 CRM, draft quotation comparison and KPI trend download endpoints reuse the source-site Administrator gate, Company scope and native export permissions. Positive CSV/XLSX downloads and restricted-user/Guest denial were exercised. Text cells beginning with spreadsheet formula markers are escaped; numeric negative values remain numeric. Downloads return directly to the authorized session and neither create public Files nor invoke email delivery. Cross-company business-role authorization remains disabled pending ADR-0002; these tests are not an independent audit.
 
 Synthetic KPI sums are explicitly selected per request, require matching definitions, units, periods and directions, and retain measurement source references. Undefined aggregation remains unavailable. Measured goal definitions cannot be silently changed. Existing target snapshots and append-only measurement corrections remain preserved.

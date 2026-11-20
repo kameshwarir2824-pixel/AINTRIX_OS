@@ -46,6 +46,15 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
                     [JSON.stringify(data.lead_statuses), data.linked_leads, data.follow_up_counts.due_today,
                         data.follow_up_counts.overdue, data.follow_up_counts.completed]);
                 results.append(summary);
+                const forecastNote = document.createElement('p');
+                forecastNote.textContent = __('Expected-closing forecasts are weighted estimates from selected active Opportunities, not booked, invoiced or collected revenue.')
+                    + (!data.qualification_history_available ? ' ' + __('Native Lead change tracking is disabled; historical qualification transitions are unavailable.') : '');
+                results.append(forecastNote);
+                for (const forecast of data.forecasts) {
+                    const text = document.createElement('p');
+                    text.textContent = __('Expected closing {0}: {1} opportunities · weighted estimate {2} {3}', [forecast.closing_month, forecast.count, forecast.currency, forecast.weighted_estimate]);
+                    results.append(text);
+                }
                 for (const stage of data.stages) {
                     const text = document.createElement('p');
                     text.textContent = __('{0}: {1} active · weighted estimate {2} {3}', [stage.stage, stage.count, stage.currency, stage.weighted_estimate]);

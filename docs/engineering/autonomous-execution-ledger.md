@@ -1,5 +1,29 @@
 # Autonomous execution ledger
 
+## 20 November 2026 — continuous completion wave
+
+Entry checkpoint `ada2877`/`fc4b8d4`, clean Git. Active Docker lab and distinct source/baseline routing verified. Actual versions: Frappe 16.56.0, ERPNext 16.55.0, AINTRIX 0.1.0. Read relevant original SRS PDF pages 12–14/19–20 and V2 pages 19–20, plus authority, phase policy, contracts, prior acceptance/security records and six project skills. Context7 resolved the exact Frappe version and was queried; its returned snippets did not establish all requested hook behavior, so installed source and native lifecycle tests remained authoritative. No GitHub/Figma/Sentry changes were made.
+
+Created [completion matrix](../requirements/completion-matrix.json) covering all 25 V2 module groups and phase 0–15 statuses, with source references, implementation/gaps, existing test paths, security, dependencies and A–E queue classification. It explicitly does NOT claim complete atomic SRS decomposition or 100% implementation. Corrected module 07's extracted label against the original V2 PDF: Inter-company funding.
+
+CRM now groups selected active Opportunities by native expected-closing month and currency, retaining an unknown-date bucket. Estimates are explicitly separate from booked/invoiced/received revenue. Installed native Lead has `track_changes=0`; historical qualification transitions cannot be inferred and are labeled unavailable rather than fabricated.
+
+Implemented [mitigation commands](mitigation-transitions.md) and native form actions using the existing risk and Task. Row locks, same-Company checks, stale revision rejection, server evidence timestamps and evidence-preserving controlled reopening are enforced. Resolved documents still reject direct edits. Operations reports include dates/progress/overdue/mismatch diagnostics and authorized CSV/XLSX.
+
+Access Review adds proposal/principal search, recorded Version review/withdrawal history and exports. The integration test compares Company permission records around review to prove review does not grant/revoke access. Budget diagnostics add CSV/XLSX. Accounting adds bounded read-only native GL rows, Company/period/Account/Cost Center filters and CSV/XLSX, keeping missing actual data distinct from zero. Correct accounting Desk route is `/desk/aintrix-accounting`; earlier route descriptions saying `aintrix-accounting-inspection` were inaccurate.
+
+Added `aintrix_os.lab_reporting.environment_identity` as an Administrator-only preflight checking actual connected DB against config, distinct baseline DB, required installed apps and muted mail before browser writes. Updated commercial/integrated browser and performance fixture harnesses to use it. No credentials are returned or committed.
+
+Bench Operations Issue: 2/2 PASS. Commercial forecast browser regression PASS. Expanded integrated browser tests PASS for mitigation form completion/reopen, history/reload, access review audit/search, unchanged permission snapshot, native GL empty state and authorized/denied CSV/XLSX for GL/budget/operations/access reports. Further final-image regressions are recorded at the next checkpoint. No new DocTypes or schema fields in this milestone; source cache clear and backend restart applied hooks without baseline migration.
+
+[Query attribution and benchmark](command-query-profile-2026-11-20.md): cached first-process 44 SQL; cleared site cache 409 SQL including 363 metadata-loading calls; warm 42 SQL. This does not reproduce the exact earlier 341-call cache state. Warm Company/Group/expanded runs each used 100 samples; p50/p95/p99 were 58.0/104.6/115.3, 72.2/136.2/165.4 and 86.7/179.1/194.6 ms respectively. Expanded 120-risk fixtures rolled back. No private-result cache or unmeasured optimization was introduced. No production SLA claim.
+
+Next queued schema-sensitive work is capacity corrections/calendars; assess every allocation reader before adding correction references. New schema/attachment work requires its own migration and distinct-database recovery verification. ADR-0002/0003/0004 and independent certification remain pending; production NO-GO.
+
+Milestone validation finished against baked image `sha256:d330767b7ab9fc1f79e3b9907214bfbfba0f2945dffbb3b645bf7a88fb04bc43`, with backend/frontend/workers/scheduler/websocket recreated. Final-image Operations Bench 2/2 and integrated Playwright PASS; commercial and 15-type authorization regression PASS; protected baseline Bench 12/12 PASS; third-database native GL harness PASS with rollback; three report harness tests, PDFKit and Chromium controls PASS. Post-recreation reads verified mitigation evidence and Version persistence, correct disposable DB identity, disabled MCP and zero source GL Entries/Purchase Orders/submitted Material Requests/submitted Supplier Quotations/Email Queue rows. No new recovery drill or independent audit was claimed.
+
+Reproduction adds `bench --site aintrix-phase2-workflow.localhost run-tests --doctype "Aintrix Operations Issue"`, and pipes `infra/scripts/profile_command_queries.py` and `infra/scripts/measure_integrated_command.py` to the Bench virtualenv from the sites directory. Browser scripts use the private Playwright environment recorded below. Read-only GL API is `aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting.get_ledger`; mitigation POST is `aintrix_os.mitigation.transition`. Relevant export endpoints are recorded in `check_integrated_reports.cjs`. No application schema migration occurred in this milestone.
+
 ## 20 November 2026 — CRM, procurement, KPI reporting and native GL integration
 
 Verified clean entry at `5accb0a`, including checkpoint commits `40855fb`, `2453567` and `6ef9396`. Docker Desktop was stopped and restarted. The fixed source frontend was recreated at loopback 18088; protected baseline remains 18087. Source and baseline database names were checked to be distinct. No baseline metadata migration was performed.

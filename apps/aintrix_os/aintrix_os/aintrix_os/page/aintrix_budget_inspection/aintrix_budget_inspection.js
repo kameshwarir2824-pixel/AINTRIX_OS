@@ -12,6 +12,12 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
     page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
 
     let sequence = 0;
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
+        const filters = page.get_form_values();
+        if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection.export_comparison?'
+            + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
+    });
     page.add_inner_button(__('Compare'), async () => {
         const filters = page.get_form_values();
         const request = ++sequence;

@@ -5,6 +5,7 @@ from frappe.query_builder.functions import Count, Sum
 
 from aintrix_os.lab_reporting import company_scope, reporting_dates
 from aintrix_os.finance_diagnostics import expense_variance
+from aintrix_os.report_exports import download_report
 
 
 def expense_totals(company, cost_center, start, end):
@@ -56,3 +57,13 @@ def compare(company, from_date, to_date):
         row.diagnostic_variance_percent = calculation["variance_percent"]
         result.append(row)
     return result
+
+
+@frappe.whitelist(methods=["GET"])
+def export_comparison(company, from_date, to_date, file_type="CSV"):
+    rows = compare(company, from_date, to_date)
+    for doctype in ("Aintrix Budget Scenario", "GL Entry"):
+        frappe.permissions.can_export(doctype, raise_exception=True)
+    download_report("Budget Expense Comparison", ["Scenario", "Cost Center", "From", "To", "Currency", "Budget", "Forecast", "Expense rows", "Expense actual", "Actual variance"],
+                    [[row.name, row.cost_center, row.period_start, row.period_end, row.currency, row.budget_amount,
+                      row.forecast_amount, row.expense_entries, row.expense_actual, row.diagnostic_actual_variance] for row in rows], file_type)

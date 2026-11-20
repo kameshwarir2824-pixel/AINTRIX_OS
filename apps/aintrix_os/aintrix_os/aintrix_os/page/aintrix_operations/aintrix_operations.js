@@ -17,6 +17,12 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
         section.append(button);
     };
     let sequence = 0;
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
+        const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
+        if (!filters.company) return frappe.msgprint(__('Select a Company.'));
+        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_operations.aintrix_operations.export_operations?'
+            + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
+    });
     status.textContent = __('Select a Company.');
     page.add_inner_button(__('Show Operations'), async () => {
         const { company, assignee } = page.get_form_values();
@@ -51,6 +57,11 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
                 if (issue.task && issue.mitigation_status) link(
                     __('Linked Task · {0} · {1}', [issue.mitigation_status, issue.mitigation_due_date || __('No due date')]),
                     'Form', 'Task', issue.task);
+                if (issue.mitigation_overdue || issue.completion_mismatch) {
+                    const warning = document.createElement('p');
+                    warning.textContent = issue.completion_mismatch ? __('Resolved issue has an incomplete linked Task; review required.') : __('Mitigation Task overdue.');
+                    section.append(warning);
+                }
             }
             for (const row of risk_matrix) {
                 const text = document.createElement('p');

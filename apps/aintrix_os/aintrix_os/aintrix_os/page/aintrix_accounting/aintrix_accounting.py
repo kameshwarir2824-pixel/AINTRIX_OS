@@ -3,6 +3,8 @@
 import frappe
 
 from aintrix_os.lab_commercial import SITE
+from aintrix_os.lab_reporting import company_scope, reporting_dates
+from aintrix_os.report_exports import download_report
 
 
 @frappe.whitelist(methods=["GET"])
@@ -40,3 +42,37 @@ def inspect_company(company):
         "cost_center_count": frappe.db.count("Cost Center", {"company": company}),
         "active_ledger_entry_count": frappe.db.count("GL Entry", {"company": company, "is_cancelled": 0}),
     }
+
+
+@frappe.whitelist(methods=["GET"])
+def get_ledger(company, from_date, to_date, account=None, cost_center=None):
+    company_scope(company)
+    start, end = reporting_dates(from_date, to_date)
+    frappe.has_permission("GL Entry", "read", throw=True)
+    filters = {"company": company, "posting_date": ["between", [start, end]], "is_cancelled": 0}
+    for field, doctype, value in (("account", "Account", account), ("cost_center", "Cost Center", cost_center)):
+        if value:
+            record = frappe.get_doc(doctype, value)
+            record.check_permission("read")
+            if record.company != company:
+                frappe.throw("Account and Cost Center filters must belong to the selected Company.")
+            filters[field] = value
+    rows = frappe.get_list("GL Entry", filters=filters, fields=["name", "posting_date", "account", "cost_center", "debit", "credit", "voucher_type", "voucher_no"],
+                           order_by="posting_date asc, name asc", limit=1001)
+    if len(rows) > 1000:
+        frappe.throw("Narrow the period or account filters to at most 1,000 GL rows.")
+    from decimal import Decimal
+    debit = sum((Decimal(str(row.debit)) for row in rows), Decimal(0))
+    credit = sum((Decimal(str(row.credit)) for row in rows), Decimal(0))
+    return {"company": company, "currency": frappe.db.get_value("Company", company, "default_currency"),
+            "from_date": start, "to_date": end, "rows": rows, "debit": debit, "credit": credit,
+            "net": debit-credit if rows else None,
+            "balance_check_applicable": bool(rows and not account and not cost_center)}
+
+
+@frappe.whitelist(methods=["GET"])
+def export_ledger(company, from_date, to_date, account=None, cost_center=None, file_type="CSV"):
+    result = get_ledger(company, from_date, to_date, account, cost_center)
+    frappe.permissions.can_export("GL Entry", raise_exception=True)
+    download_report("Native General Ledger", ["GL Entry", "Posting date", "Account", "Cost Center", "Debit (Company currency)", "Credit (Company currency)", "Voucher type", "Voucher"],
+                    [[row.name, row.posting_date, row.account, row.cost_center, row.debit, row.credit, row.voucher_type, row.voucher_no] for row in result["rows"]], file_type)

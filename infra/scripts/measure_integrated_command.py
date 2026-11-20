@@ -59,6 +59,8 @@ def main():
     try:
         frappe.connect()
         frappe.set_user("Administrator")
+        from aintrix_os.lab_reporting import environment_identity
+        environment_identity()
         assert frappe.are_emails_muted()
         print(json.dumps({"company": COMPANY,
                           "risk_rows": frappe.db.count("Aintrix Operations Issue", {"company": COMPANY}),

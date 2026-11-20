@@ -8,7 +8,8 @@ required_apps = ["erpnext"]
 after_install = "aintrix_os.site_security.disable_builtin_mcp"
 after_migrate = "aintrix_os.site_security.disable_builtin_mcp"
 
-doctype_js = {"Company": "public/js/company_registry.js", "Opportunity": "public/js/opportunity_follow_up.js"}
+doctype_js = {"Company": "public/js/company_registry.js", "Opportunity": "public/js/opportunity_follow_up.js",
+              "Aintrix Operations Issue": "public/js/operations_mitigation.js"}
 before_request = [
     "aintrix_os.lab_pdf.set_lab_pdf_origin",
     "aintrix_os.registry_files.guard_v2_agreement_upload",

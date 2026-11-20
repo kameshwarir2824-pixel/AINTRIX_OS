@@ -6,6 +6,7 @@ import frappe
 from frappe.utils import getdate
 
 from aintrix_os.lab_reporting import company_scope
+from aintrix_os.report_exports import download_report
 
 
 @frappe.whitelist(methods=["GET"])
@@ -13,7 +14,7 @@ def get_operations(company, assignee=None):
     company_scope(company)
     tasks = frappe.get_list(
         "Task", filters={"company": company},
-        fields=["name", "subject", "status", "priority", "exp_end_date", "project"],
+        fields=["name", "subject", "status", "priority", "exp_start_date", "exp_end_date", "progress", "project"],
         order_by="exp_end_date asc, name asc", limit=0,
     )
     assignments = {}
@@ -42,7 +43,7 @@ def get_operations(company, assignee=None):
         issue_filters["responsible_owner"] = assignee
     issues = frappe.get_list(
         "Aintrix Operations Issue", filters=issue_filters,
-        fields=["name", "title", "kind", "status", "task", "likelihood", "impact", "mitigation"],
+        fields=["name", "title", "kind", "status", "task", "likelihood", "impact", "mitigation", "responsible_owner", "resolution_notes"],
         order_by="modified desc, name desc", limit=0,
     )
     tasks_by_name = {task.name: task for task in tasks}
@@ -50,6 +51,11 @@ def get_operations(company, assignee=None):
         mitigation = tasks_by_name.get(issue.task)
         issue.mitigation_status = mitigation.status if mitigation else None
         issue.mitigation_due_date = mitigation.exp_end_date if mitigation else None
+        issue.mitigation_start_date = mitigation.exp_start_date if mitigation else None
+        issue.mitigation_progress = mitigation.progress if mitigation else None
+        issue.mitigation_overdue = bool(mitigation and mitigation.status not in ("Completed", "Cancelled")
+                                      and mitigation.exp_end_date and getdate(mitigation.exp_end_date) < as_of)
+        issue.completion_mismatch = bool(issue.status == "Resolved" and mitigation and mitigation.status != "Completed")
     matrix = Counter(
         (row.likelihood, row.impact) for row in issues if row.kind == "Risk" and row.status != "Resolved"
     )
@@ -71,3 +77,14 @@ def get_operations(company, assignee=None):
         "projects": list(projects.values()),
         "risk_matrix": [{"likelihood": key[0], "impact": key[1], "count": count} for key, count in sorted(matrix.items())],
     }
+
+
+@frappe.whitelist(methods=["GET"])
+def export_operations(company, assignee=None, file_type="CSV"):
+    result = get_operations(company, assignee)
+    for doctype in ("Task", "Aintrix Operations Issue"):
+        frappe.permissions.can_export(doctype, raise_exception=True)
+    download_report("Operations Mitigations", ["Issue", "Type", "Status", "Owner", "Task", "Task status", "Start", "Due", "Progress", "Overdue", "Completion mismatch"],
+                    [[row.name, row.kind, row.status, row.responsible_owner, row.task, row.mitigation_status,
+                      row.mitigation_start_date, row.mitigation_due_date, row.mitigation_progress,
+                      str(row.mitigation_overdue), str(row.completion_mismatch)] for row in result["issues"]], file_type)

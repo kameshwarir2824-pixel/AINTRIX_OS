@@ -23,6 +23,9 @@ async function run() {
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
         assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        const identity = await admin.request.get(base + '/api/method/aintrix_os.lab_reporting.environment_identity');
+        assert.equal(identity.status(), 200);
+        assert.equal((await identity.json()).message.baseline_distinct, true);
         await login(restricted, owner, 'restricted');
         const headers = { 'X-Frappe-CSRF-Token': await admin.evaluate(() => frappe.csrf_token) };
         const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type)
@@ -59,10 +62,13 @@ async function run() {
         assert.equal((await update({ probability: 120 })).status(), 417);
         assert.equal((await update({ company: 'Workflow Setup Company' })).status(), 417);
         assert.equal((await update({ probability: 55 })).status(), 200);
+        assert.equal((await update({ expected_closing: '2090-02-15' })).status(), 200);
         const query = '?company=' + encodeURIComponent(company);
         const summary = await admin.request.get(base + pipeline + query);
         assert.equal(summary.status(), 200);
-        const { count, rows } = (await summary.json()).message;
+        const pipelineData = (await summary.json()).message;
+        const { count, rows } = pipelineData;
+        assert.ok(pipelineData.forecasts.some(row => row.closing_month === '2090-02' && row.currency === 'INR' && Number(row.weighted_estimate) >= 550));
         assert.ok(count >= 1);
         assert.equal(Number(rows.find(row => row.name === opportunity).weighted_estimate), 550);
         await admin.goto(base + '/desk/aintrix-crm');

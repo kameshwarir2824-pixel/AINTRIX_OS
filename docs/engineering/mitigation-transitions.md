@@ -1,0 +1,11 @@
+# Synthetic mitigation transition contract
+
+Administrator-only, disposable source site. Reuses `Aintrix Operations Issue` and its existing same-Company native `Task`; creates no Task, assignment, Company grant or business authority. The existing risk owner is the mitigation owner. Planned dates and progress remain native Task fields.
+
+`POST aintrix_os.mitigation.transition(issue, action, expected_modified, reason)` locks the issue and Task. Start moves the Task to Working and risk to Monitoring. Complete requires evidence and atomically marks Task Completed and risk Resolved. Reopen requires a resolved risk, completed Task and reason, then moves Task to Open and risk to Monitoring. Cancelled Tasks, cross-Company links and stale issue revisions are rejected. Previously resolved risks without a linked Task are not eligible for this command.
+
+The server appends actor, timestamp, action and evidence to existing resolution notes. Native Version change tracking preserves status history. Direct edits to a resolved issue remain prohibited. Only the scoped server command sets the internal reopening flag; request document flags are not trusted. Reopening preserves all prior resolution text. Repeated calls create no duplicate Task; stale retries must reload rather than silently apply to a newer revision.
+
+The form provides Start/Complete/Reopen Mitigation actions using a native dialog. Operations reporting includes native start/due dates, progress, overdue state and resolved/Task-state mismatch diagnostics. Completing a native Task independently does not silently assert that a business risk is resolved: closure still requires recorded evidence. No escalation thresholds or risk severity formulas are invented.
+
+Bench coverage: start, evidence requirement, complete, reopen, retained evidence, stale rejection, Guest denial and retained direct-edit rejection. Integrated Playwright coverage: native risk/Task creation, form completion/reopening, reload persistence, Version timeline, unsupported action and restricted/Guest denial; authorized Operations CSV/XLSX and denied downloads. Remaining edge/concurrency coverage is tracked in the completion matrix. No schema migration was required. Existing site recovery evidence is historical; these code changes do not certify a new restore.
