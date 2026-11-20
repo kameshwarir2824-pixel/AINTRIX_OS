@@ -42,6 +42,26 @@ Phase 2 engineering PASS; formal acceptance PENDING OWNER REVIEW. Phases 3–15 
 
 Final-image commercial and integrated browser suites passed again, including the explicit parent-sum Desk selection. The native GL harness also checked the expense-only endpoint, both lower-privilege identities and balanced debit/credit totals of 125.15. The source retained its synthetic records after app-container recreation, with zero GL Entries, Purchase Orders, submitted Material Requests, submitted Supplier Quotations and Email Queue rows. A broad assertion incorrectly applied the disposable site's zero-submitted-request expectation to the protected baseline and failed: read-only inspection identified one baseline Purchase Material Request created and modified on 17 November, predating this execution. It was preserved. Baseline DMA/DMB/DMG remained exact. Compose publication and Git integrity checks passed; no remote exists.
 
+Implementation milestone: `fc4b8d4` (18 inspected source/documentation files). Credential-marker and staged-artifact checks passed before commit. Tested app image: `sha256:85d62d63436836849c56c9abdf2e6f5874039289eba804b68dbaeea69d079231`. No push or remote creation. The final evidence-only commit records this milestone.
+
+| Phase | Implemented checkpoint / remaining requirement | Desk route | This execution |
+| --- | --- | --- | --- |
+| 3 | Access review and session reporting / grants, reviewer-policy completion pending | `/desk/aintrix-access-review` | Integrated report and authorization regressions; no grants |
+| 4 | Scoped AURORA components / broader accessibility audit pending | `/desk/aintrix-home` and AINTRIX Pages | Protected Desk light/dark, keyboard and 390px checks; mobile integrated search; no full accessibility certification |
+| 5 | Native accounting inspection / readiness and reconciliation reports incomplete | `/desk/aintrix-accounting-inspection` | Third-database native GL integration; no production posting policy |
+| 6 | Budget diagnostics and native expense query / period comparisons and exports incomplete | `/desk/aintrix-budget-inspection` | Nonzero expense/credit/boundary integration and no-actual browser checks PASS |
+| 7 | Private agreement revisions and renewal preparation / legal review reports incomplete | `/desk/aintrix-agreement` | Authorization regression only; prior functional evidence retained |
+| 8 | HMAC mock callbacks and immutable receipts / expanded callback reporting incomplete | `/desk/aintrix-mock-signature` | Authorization regression only; no new callback workflow run |
+| 9 | Funding intake and evidence / review dashboard incomplete, approvals disabled | `/desk/aintrix-funding-request` | Authorization regression only; no financial actions |
+| 10 | 20-indicator Command Centre / new drill-downs and cold attribution incomplete | `/desk/aintrix-command` | Group/date integration regression PASS; no new performance benchmark |
+| 11 | Correction-aware KPI hierarchy/trends, explicit compatible direct-child sums and downloads / recursive and persisted aggregation policy incomplete | `/desk/aintrix-kpi-portfolio` | Goal Measurement Bench 1/1; 3 report harness cases; browser sum/trend/CSV/XLSX and denial PASS. Strategic Goal validation changed; no schema changes |
+| 12 | Native Task/project issue reporting / dedicated mitigation lifecycle incomplete | `/desk/aintrix-operations` | Existing Task/project integrated browser regression PASS; no mitigation schema changes |
+| 13 | Native CRM and draft procurement reports and downloads / historical conversion trends, forecasts and broader qualification comparison incomplete | `/desk/aintrix-crm`, `/desk/aintrix-procurement` | Vendor Review Bench 2/2; native workflow, history, missing responses, export and denial browser checks PASS; native DocTypes preserved |
+| 14 | Person daily allocation and continuity foundation / append-only corrections and calendars incomplete | `/desk/aintrix-organization`, `/desk/aintrix-capacity-allocation` | Authorization/persistence checks only; earlier capacity/recovery evidence retained |
+| 15 | Scoped security and recovery tooling / independent audit and remaining security paths pending | `/desk/aintrix-summary-audit` | 15-type negative regression, export formula protection, PDFKit/Chromium and Compose checks PASS; prior 31-table/27-file recovery retained, no new restoration certification |
+
+Every row remains PARTIAL ENGINEERING. No schema migrations in this execution. No whole-phase completion is inferred from the passing regression subsets. Rollback preserves all databases/files and can rebuild the previous committed app in an isolated checkout; do not drop retained databases or volumes. Resume with the mitigation/capacity gaps above, and treat the unpublished native GL database solely as synthetic test evidence.
+
 ## 17 November 2026
 
 Starting checkpoint `ecc3941`. Verified 160 tracked files at entry, a clean tree, and no remotes. Docker Desktop was stopped. Starting it brought up the existing Phase 2 Compose services. Only the frontend publishes a host port, on loopback port 18087.
