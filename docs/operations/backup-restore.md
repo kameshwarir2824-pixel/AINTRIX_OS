@@ -2,6 +2,28 @@
 
 ## Retained development snapshots
 
+### Verified non-destructive procedure — 21 November 2026
+
+Installed Frappe 16.56.0 `utils/backups.py:new_backup` calls `delete_temp_backups()` before generating a backup, even when an explicit output directory is supplied. Cleanup uses `cint(keep_backups_for_hours) or 23`, `backup_path` (default `private/backups`), and filesystem **ctime**, not a timestamp parsed from archive names. Zero does not disable rotation. Source and protected baseline have no overrides. Neither site's persistent retention configuration was changed.
+
+`create_retained_lab_backup.py` now invokes the same native `BackupGenerator.get_backup` directly, avoiding the rotating convenience wrapper entirely. It verifies site/database identity and muted mail, copies any preexisting temporary artifacts into a unique directory, validates those copies before continuing, produces SQL/config/public/private archives, checks completeness, validates gzip CRC/TAR contents/JSON, and seals a SHA-256/size manifest. No deletion or overwrite operation is provided. Until an owner approves expiration rules, the explicit development policy is **retain all recovery points**. Native scheduled or manually invoked convenience backups can still rotate their temporary directory; it is never the recovery-point store.
+
+Four surviving retained directories were verified in both the volume and external private storage: `pre-capacity-20261120`, historical recovery `20261120_133938_983673`, source `20261120_171223_622112` and source `20261120_173219_218944` (20 archive copies, including duplicated preserved temporary sets). Gzip/config/TAR validation passed and all file hashes/sizes matched. Private checksum manifests and `retention-verification-20261121.json` are outside Git. The removed older originals remain unavailable.
+
+A fresh complete, sealed backup `aintrix-phase2-workflow.localhost-20261121_033825_044190` was generated with the no-cleanup path, copied to `%LOCALAPPDATA%/AINTRIX/phase2/retained-backups/` and verified there. Existing directories were not overwritten. Archive structural integrity does not replace a restore drill.
+
+Use the private path, never a repository/OneDrive path:
+
+```powershell
+python infra/scripts/retained_backup_tool.py verify <private-snapshot-directory>
+python infra/scripts/retained_backup_tool.py preserve <private-snapshot-directory> <new-private-copy-directory>
+python infra/scripts/test_backup_retention.py
+```
+
+`seal` is available only for a previously unmanifested directory; it refuses an existing manifest. A damaged or changed source/copy fails verification and remains for investigation. No pruning command is implemented. Production retention periods, encryption/offsite policy and recovery objectives still require owner/security approval.
+
+Five disposable fixture cases passed preservation across simulated rotation, corruption/missing-file detection, invalid gzip rejection, collision refusal and nested-path protection. `check_native_retention.py`, run under Bench, also called the actual installed cleanup function with its path restricted to a temporary fixture; the separate retained recovery point remained valid. No existing backup was deleted by those tests.
+
 Use `infra/scripts/create_retained_lab_backup.py` from the Bench sites directory for ongoing lab snapshots. It verifies the disposable database, preserves preexisting temporary archives, and writes a unique snapshot directory under `.aintrix-retained-backups`, outside Frappe's temporary rotation path. Copy that directory to the private local lab directory outside Git/Docker as well. Do not commit configuration backups or SQL/file archives. `restore_capacity_calendar_lab.py` accepts only this retained root, refuses an existing destination, and restores/migrates a distinct unpublished database with muted mail and disabled scheduling.
 
 **20 November preservation incident:** invoking native `bench backup --with-files` applied Frappe's default temporary-backup cleanup and removed older source archives before they were copied. Those original archive bytes are unavailable. The earlier restored `aintrix-person-capacity-recovery.localhost` database/files remained intact and were backed up anew into retained storage; this is a fresh archive of the restored checkpoint, not a byte-identical recovery of the original archives. The pre-capacity and post-capacity snapshots are now retained in both the persistent volume and the private Windows lab directory. The wrapper now copies temporary files before invoking the native backup function.

@@ -1,0 +1,50 @@
+{
+  "authority": "Existing traceability-matrix.md and checkpoint-2026-11-21.md; slice keys below are engineering identifiers, not newly invented SRS requirements.",
+  "coverage": "Executable selected closure slices; not a complete atomic SRS audit.",
+  "items": [
+    {
+      "slice": "BACKUP-PRESERVATION", "requirement_id": "SRS §24–25 / V2 module 24",
+      "existing": "Retained snapshots and restored capacity/calendar checkpoint",
+      "missing_behavior": "Explicit non-destructive retention, archive integrity and checksum manifests",
+      "required_test": "Fixture rotation/corruption/collision tests; actual native rotation restricted to fixture; surviving archive and external-copy equality",
+      "security_boundary": "Disposable source; private external storage; no deletion, overwrite, secret logging or baseline retention change",
+      "dependencies": "Installed Frappe backup implementation; surviving archives",
+      "completion_evidence": "test_backup_retention.py 5/5 PASS; check_native_retention.py PASS; four surviving directories / 20 archive copies verified; fresh sealed backup copied and verified externally",
+      "owner_approval_required": "No for retain-all development copies; yes for production expiration/encryption/recovery policy",
+      "status": "IMPLEMENTED AND VERIFIED"
+    },
+    {
+      "slice": "CONTINUITY-REVISIONS", "requirement_id": "SRS §20–21 / V2 modules 20–21",
+      "existing": "Continuity Record with owner, dependencies, Project, review and exercise fields; native Version changes",
+      "missing_behavior": "Immutable explicit plan revisions, successor prevention and source-linked history/export UI",
+      "required_test": "Revision chain, same-Company/identity constraints, immutable originals, duplicate successor denial, browser revision/exercise/history, exports/role denial and distinct-database recovery",
+      "security_boundary": "Synthetic Administrator-only source; no business readiness or escalation policy inferred",
+      "dependencies": "Additive source-only fields, retained backup, supported migrate and isolated restoration",
+      "completion_evidence": null,
+      "owner_approval_required": "No for synthetic version foundation; yes for business continuity policy",
+      "status": "NOT IMPLEMENTED"
+    },
+    {
+      "slice": "CRM-QUALIFICATION-AUDIT", "requirement_id": "SRS §13 / V2 module 13; checkpoint CRM history gap",
+      "existing": "Native Lead/Opportunity, current qualification status and currency-separated forecasts",
+      "missing_behavior": "Prospective native qualification history and source-linked trend reporting; historical events cannot be backfilled",
+      "required_test": "Native tracked status change, historical-unavailable label, authorization, report/export/browser and recovery",
+      "security_boundary": "Source-only metadata; synthetic leads; no contact; no historical conversion rates inferred",
+      "dependencies": "Native property setter/configuration and recovery verification",
+      "completion_evidence": null,
+      "owner_approval_required": "No for prospective synthetic audit; yes for governed commercial policy",
+      "status": "NOT IMPLEMENTED"
+    },
+    {
+      "slice": "GOVERNED-ACTIVATION", "requirement_id": "SRS §3, §7, §19 / V2 modules 02, 07, 19",
+      "existing": "Proposals/reviews, deny-only execution adapter and native permission guards",
+      "missing_behavior": "Authorized business identities, delegation and approved grants/posting/approvals",
+      "required_test": "Approved policy and authority-specific acceptance tests before activation",
+      "security_boundary": "Keep all governed execution disabled",
+      "dependencies": "ADR-0002/0003/0004 and authorized owners",
+      "completion_evidence": "Existing negative API/worker/browser tests; no approval recorded",
+      "owner_approval_required": "Yes",
+      "status": "BLOCKED BY OWNER DECISION"
+    }
+  ]
+}

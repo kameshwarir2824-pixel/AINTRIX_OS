@@ -1,5 +1,13 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — requirements closure, preservation first
+
+Entry `f4395d0`, clean tree; read new closure request, checkpoint/manifest, ledger, traceability, decisions, acceptance policy and matching skills. Docker was stopped; started existing Desktop and reused volumes. [Executable closure slices](closure-queue-2026-11-21.json) distinguish exact gaps and source references from already tested functionality; full atomic SRS audit is not yet claimed.
+
+Inspected installed backup implementation and actual source/baseline configuration: no overrides; native convenience backup rotates `private/backups` at default 23 hours using filesystem ctime. New helper uses native on-demand BackupGenerator directly, avoids that cleanup, verifies preserved temporary copies, validates complete generated SQL/config/public/private sets and seals private SHA-256/size manifests. Retain-all policy provides no deletion or overwrite command and does not alter baseline settings.
+
+Five fixture tests PASS locally, actual Frappe rotation against a temporary-only fixture PASS, four surviving retained directories / 20 archive copies structurally verified and matched against external private copies. Fresh complete backup `aintrix-phase2-workflow.localhost-20261121_033825_044190` generated, externally copied and verified (8 files including preserved temporary set). Four-site DB/MCP/no-prohibited-side-effects probe PASS. No existing backups or volumes deleted. Removed original archive bytes remain unavailable; the preservation incident is not erased. Updated retention runbook records mechanism, settings/consequences, private manifests and exact procedure. Next: continuity revision closure using existing native-linked records, not duplicate masters.
+
 ## 21 November 2026 — procurement history and broad regression
 
 Verified feature commit: `13ffd44`. Prior milestones in this execution: `c4c723d`, `ace4d57`, `25a6ce5`. The final documentation follow-up records these identifiers without changing application code. Exact feature paths: [changed-file manifest](checkpoint-2026-11-21-files.txt).
