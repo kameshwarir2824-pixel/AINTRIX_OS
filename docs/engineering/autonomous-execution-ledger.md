@@ -1,5 +1,55 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category D & C: HR recruitment pipeline, interview records, onboarding, and performance reviews (14 requirements promoted to A)
+
+Implemented and verified synthetic HR lifecycle governance requirements across Phase 14 (M15 HR), resolving 4 Category-D verification gaps (`SRS-CLAUSE-0389-A01` Hiring pipeline, `SRS-CLAUSE-0390-A01` Interview records, `SRS-CLAUSE-0392-A01` Onboarding, `SRS-CLAUSE-0393-A01` Performance reviews) along with 10 Category-C HR source assertions (`SRS-CLAUSE-0382-A01` through `0388-A01`, `0391-A01`, `0394-A01`, `0395-A01`).
+
+### Implemented Requirements & Verifications
+- **Hiring Pipeline & Recruitment (`Aintrix Candidate Record`)**:
+  - Created DocType `Aintrix Candidate Record` with autoname `CAND-.#####` capturing full recruitment and hiring lifecycle:
+    - `candidate_name`, `company` (fixed upon creation)
+    - `department`, `designation` (scoped to Candidate Company)
+    - `hiring_stage` (Applied, Screening, Interview, Offer Extended, Offer Accepted, Rejected, Onboarding Completed)
+    - `interview_records` (mandatory before advancing to Interview stage)
+    - `offer_status` (Not Extended, Pending Response, Accepted, Declined, Withdrawn)
+    - `compensation_offered` (mandatory currency before extending/accepting offer)
+    - `onboarding_status` (Pending, In Progress, Completed — automatically advances hiring stage to Onboarding Completed)
+    - `onboarding_notes`
+    - `converted_employee` (company-scoped link to Employee)
+  - Registered in `PRIVATE_LAB_DOCTYPES` in `registry_files.py` to ensure private attachment containment.
+  - Immutability enforced: company changes and `on_trash` deletion rejected.
+- **Performance Review Lifecycle (`Aintrix Performance Review`)**:
+  - Created DocType `Aintrix Performance Review` with autoname `PERF-.#####`:
+    - `employee`, `employee_name` (auto-derived)
+    - `company` (must match Employee company, immutable)
+    - `department`
+    - `reviewer` (synthetic User link ending with `@example.invalid`)
+    - `review_period_start` & `review_period_end` (validated date sequence)
+    - `performance_rating` (1 - Unsatisfactory to 5 - Outstanding)
+    - `goals_achieved`, `development_plan`
+    - `status` (Draft, Finalized)
+    - `review_notes` (mandatory to finalize)
+  - Finalized review records are strictly immutable; `on_trash` deletion rejected for audit retention.
+  - Registered in `PRIVATE_LAB_DOCTYPES` in `registry_files.py`.
+- **Promoted Requirements (14 total)**:
+  - Category D: `SRS-CLAUSE-0389-A01` (Hiring pipeline), `SRS-CLAUSE-0390-A01` (Interview records), `SRS-CLAUSE-0392-A01` (Onboarding), `SRS-CLAUSE-0393-A01` (Performance reviews).
+  - Category C: `SRS-CLAUSE-0382-A01` (Employee records), `0383-A01` (Role), `0384-A01` (Department), `0385-A01` (Reporting manager), `0386-A01` (Joining date), `0387-A01` (Employment status), `0388-A01` (Compensation information), `0391-A01` (Offer status), `0394-A01` (Leadership assignments), `0395-A01` (Sensitive HR data protection).
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_candidate_record.py`: **1/1 PASS in 4.566s** (testing candidate creation, interview records requirement, compensation on offer, onboarding auto-advance, company immutability, deletion prevention, and role denials).
+  - `test_aintrix_performance_review.py`: **1/1 PASS in 4.783s** (testing review creation, date sequence validation, mandatory review notes on finalization, immutability of finalized reviews, deletion prevention, and role denials).
+- **Playwright Browser Runner** (`check_organization.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (person capacity, append-only correction, versioned calendar, unknown/zero availability, conflicts, candidate pipeline, performance reviews, desk form verification, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 40.858s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_123452_429299` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,615,447 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 14 requirements to A (4 Category D, 10 Category C).
+  - Updated register counts: A: 134, C: 1908, D: 1, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category D & C: meetings and dedicated decision register (26 requirements promoted to A)
 
 Implemented and verified the dedicated decision register and meeting governance requirements across Phase 14 (M18 Meetings and decisions), resolving Category-D verification gaps `SRS-CLAUSE-0451-A01` (Decision ID) and `SRS-CLAUSE-0457-A01` (Alternatives considered) along with 24 Category-C meeting and decision source assertions.

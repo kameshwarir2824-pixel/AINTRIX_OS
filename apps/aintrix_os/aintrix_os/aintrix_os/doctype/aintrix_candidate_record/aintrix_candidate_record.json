@@ -1,0 +1,112 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Candidate Record",
+  "module": "Aintrix OS",
+  "autoname": "CAND-.#####",
+  "title_field": "candidate_name",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "candidate_name",
+    "company",
+    "department",
+    "designation",
+    "hiring_stage",
+    "interview_records",
+    "offer_status",
+    "compensation_offered",
+    "joining_date",
+    "onboarding_status",
+    "onboarding_notes",
+    "converted_employee"
+  ],
+  "fields": [
+    {
+      "fieldname": "candidate_name",
+      "label": "Candidate Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "department",
+      "label": "Department",
+      "fieldtype": "Link",
+      "options": "Department",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "designation",
+      "label": "Role / Designation",
+      "fieldtype": "Link",
+      "options": "Designation",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "hiring_stage",
+      "label": "Hiring Stage",
+      "fieldtype": "Select",
+      "options": "Applied\nScreening\nInterview\nOffer Extended\nOffer Accepted\nRejected\nOnboarding Completed",
+      "default": "Applied",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "interview_records",
+      "label": "Interview Records",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "offer_status",
+      "label": "Offer Status",
+      "fieldtype": "Select",
+      "options": "Not Extended\nPending Response\nAccepted\nDeclined\nWithdrawn",
+      "default": "Not Extended",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "compensation_offered",
+      "label": "Compensation Offered (Annual)",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "joining_date",
+      "label": "Target Joining Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "onboarding_status",
+      "label": "Onboarding Status",
+      "fieldtype": "Select",
+      "options": "Pending\nIn Progress\nCompleted",
+      "default": "Pending",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "onboarding_notes",
+      "label": "Onboarding Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "converted_employee",
+      "label": "Converted Employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "read_only": 1
+    }
+  ]
+}

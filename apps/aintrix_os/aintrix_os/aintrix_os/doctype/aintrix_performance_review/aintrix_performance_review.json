@@ -1,0 +1,112 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Performance Review",
+  "module": "Aintrix OS",
+  "autoname": "PERF-.#####",
+  "title_field": "employee_name",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "employee",
+    "employee_name",
+    "company",
+    "department",
+    "reviewer",
+    "review_period_start",
+    "review_period_end",
+    "performance_rating",
+    "review_notes",
+    "goals_achieved",
+    "development_plan",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "employee",
+      "label": "Employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "employee_name",
+      "label": "Employee Name",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "department",
+      "label": "Department",
+      "fieldtype": "Link",
+      "options": "Department",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reviewer",
+      "label": "Reviewer",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "review_period_start",
+      "label": "Review Period Start",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "review_period_end",
+      "label": "Review Period End",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "performance_rating",
+      "label": "Performance Rating",
+      "fieldtype": "Select",
+      "options": "1 - Unsatisfactory\n2 - Needs Improvement\n3 - Meets Expectations\n4 - Exceeds Expectations\n5 - Outstanding",
+      "default": "3 - Meets Expectations",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "review_notes",
+      "label": "Review Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "goals_achieved",
+      "label": "Goals Achieved",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "development_plan",
+      "label": "Development Plan",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nFinalized",
+      "default": "Draft",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ]
+}

@@ -237,7 +237,134 @@ async function check() {
             resource('Aintrix Working Calendar'), availabilityRoute + '?' + new URLSearchParams(calendarQuery)]) {
             assert.equal((await actor.request.get(url)).status(), 403);
         }
-        console.log('PASS person capacity, append-only correction, versioned calendar, unknown/zero availability, conflicts, browser and authorization');
+
+        // Synthetic HR Candidate & Recruitment pipeline
+        console.log('Testing Aintrix Candidate Record pipeline');
+        const candidateData = {
+            candidate_name: 'Synthetic Candidate ' + token,
+            company,
+            department: department.name,
+            hiring_stage: 'Applied',
+            offer_status: 'Not Extended',
+            onboarding_status: 'Pending',
+        };
+        const candidate = await create('Aintrix Candidate Record', candidateData);
+        assert.ok(candidate.name.startsWith('CAND-'));
+        assert.equal(candidate.hiring_stage, 'Applied');
+
+        // Move to Interview stage requires interview records
+        const badInterview = await admin.request.put(resource('Aintrix Candidate Record', candidate.name), {
+            headers,
+            data: { hiring_stage: 'Interview', interview_records: '' },
+        });
+        assert.equal(badInterview.status(), 417);
+
+        // Update with interview records
+        const interviewUpdate = await admin.request.put(resource('Aintrix Candidate Record', candidate.name), {
+            headers,
+            data: {
+                hiring_stage: 'Interview',
+                interview_records: 'Strong technical engineering panel; recommended for offer.',
+            },
+        });
+        assert.equal(interviewUpdate.status(), 200);
+
+        // Offer requires compensation
+        const badOffer = await admin.request.put(resource('Aintrix Candidate Record', candidate.name), {
+            headers,
+            data: { offer_status: 'Pending Response', compensation_offered: 0 },
+        });
+        assert.equal(badOffer.status(), 417);
+
+        // Valid offer and onboarding completion
+        const offerUpdate = await admin.request.put(resource('Aintrix Candidate Record', candidate.name), {
+            headers,
+            data: {
+                hiring_stage: 'Offer Extended',
+                offer_status: 'Accepted',
+                compensation_offered: 135000,
+                onboarding_status: 'Completed',
+                onboarding_notes: 'Synthetic onboarding completed with full workstation provisioning.',
+            },
+        });
+        assert.equal(offerUpdate.status(), 200);
+        const completedCandidate = (await offerUpdate.json()).data;
+        assert.equal(completedCandidate.hiring_stage, 'Onboarding Completed');
+
+        // Deletion denial
+        const candidateDelete = await admin.request.delete(resource('Aintrix Candidate Record', candidate.name), { headers });
+        assert.equal(candidateDelete.status(), 417);
+
+        // Synthetic HR Performance Review
+        console.log('Testing Aintrix Performance Review lifecycle');
+        const reviewData = {
+            employee: employee.name,
+            company,
+            department: department.name,
+            reviewer: 'phase2-workflow-restricted@example.invalid',
+            review_period_start: '2026-01-01',
+            review_period_end: '2026-12-31',
+            performance_rating: '4 - Exceeds Expectations',
+            status: 'Draft',
+            goals_achieved: 'Completed automated testing and capacity infrastructure.',
+            development_plan: 'Expand system reliability engineering skillset.',
+        };
+        const review = await create('Aintrix Performance Review', reviewData);
+        assert.ok(review.name.startsWith('PERF-'));
+        assert.equal(review.status, 'Draft');
+        assert.equal(review.employee_name, employee.first_name);
+
+        // Finalizing without review_notes is rejected
+        const badFinalize = await admin.request.put(resource('Aintrix Performance Review', review.name), {
+            headers,
+            data: { status: 'Finalized', review_notes: '' },
+        });
+        assert.equal(badFinalize.status(), 417);
+
+        // Valid finalization
+        const finalizeUpdate = await admin.request.put(resource('Aintrix Performance Review', review.name), {
+            headers,
+            data: {
+                status: 'Finalized',
+                review_notes: 'Exceeded all synthetic performance metrics for the cycle.',
+            },
+        });
+        assert.equal(finalizeUpdate.status(), 200);
+
+        // Modifying finalized review is rejected
+        const postFinalizeUpdate = await admin.request.put(resource('Aintrix Performance Review', review.name), {
+            headers,
+            data: { goals_achieved: 'Modified goals after finalization' },
+        });
+        assert.equal(postFinalizeUpdate.status(), 417);
+
+        // Deletion denial
+        const reviewDelete = await admin.request.delete(resource('Aintrix Performance Review', review.name), { headers });
+        assert.equal(reviewDelete.status(), 417);
+
+        // Role denial on Candidate and Performance Review
+        for (const actor of [restricted, guest]) {
+            for (const doctype of ['Aintrix Candidate Record', 'Aintrix Performance Review']) {
+                assert.equal((await actor.request.get(resource(doctype))).status(), 403);
+            }
+            assert.equal((await actor.request.get(resource('Aintrix Candidate Record', candidate.name))).status(), 403);
+            assert.equal((await actor.request.get(resource('Aintrix Performance Review', review.name))).status(), 403);
+        }
+
+        // Desk form navigation and field rendering verification
+        await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Candidate Record', name); }, candidate.name);
+        await admin.waitForFunction(name => window.cur_frm?.doc?.name === name, candidate.name);
+        assert.equal(await admin.evaluate(() => cur_frm.doc.candidate_name), candidate.candidate_name);
+        assert.equal(await admin.evaluate(() => cur_frm.doc.hiring_stage), 'Onboarding Completed');
+        assert.equal(await admin.evaluate(() => cur_frm.doc.offer_status), 'Accepted');
+
+        await admin.evaluate(name => { frappe.set_route('Form', 'Aintrix Performance Review', name); }, review.name);
+        await admin.waitForFunction(name => window.cur_frm?.doc?.name === name, review.name);
+        assert.equal(await admin.evaluate(() => cur_frm.doc.status), 'Finalized');
+        assert.equal(await admin.evaluate(() => cur_frm.doc.performance_rating), '4 - Exceeds Expectations');
+        assert.equal(await admin.evaluate(() => cur_frm.doc.employee_name), employee.first_name);
+
+        console.log('PASS person capacity, append-only correction, versioned calendar, unknown/zero availability, conflicts, candidate pipeline, performance reviews, browser and authorization');
     } finally {
         await browser.close();
     }
