@@ -6,10 +6,26 @@ import frappe
 from frappe.utils import random_string
 
 from aintrix_os.aintrix_os.page.aintrix_organization.aintrix_organization import get_directory
+from aintrix_os.person_capacity import summarize_windows
 
 
 class OrganizationChecks(unittest.TestCase):
+    def test_inclusive_unknown_days_and_maximum_date(self):
+        row = frappe._dict(name="original", period_start="9999-12-31", period_end="9999-12-31",
+            daily_capacity="7.5", daily_allocated="1.25")
+        summary = summarize_windows([row], "9999-12-30", "9999-12-31")
+        self.assertEqual(summary["capacity_hours"], 7.5)
+        self.assertEqual(summary["allocated_hours"], 1.25)
+        self.assertEqual((summary["known_days"], summary["unknown_days"]), (1, 1))
+        gap = summarize_windows([frappe._dict(**{**row, "period_start": "2026-11-18", "period_end": "2026-11-18"}),
+            frappe._dict(**{**row, "name": "second", "period_start": "2026-11-20", "period_end": "2026-11-20"})], "2026-11-18", "2026-11-20")
+        self.assertEqual((gap["known_days"], gap["unknown_days"]), (2, 1))
+        corrected = frappe._dict(**{**row, "name": "correction", "supersedes": "original", "daily_allocated": 0})
+        self.assertEqual(summarize_windows([row, corrected], "9999-12-31", "9999-12-31")["allocated_hours"], 0)
+
     def test_native_reporting_scope_and_cycle(self):
+        from aintrix_os.lab_reporting import environment_identity
+        environment_identity()
         token = random_string(10)
         company = "Workflow Test Venture"
         department = frappe.get_doc(
@@ -43,6 +59,26 @@ class OrganizationChecks(unittest.TestCase):
         self.assertEqual(summary["department_capacity"][department.name]["allocated_hours"], 22.5)
         unknown = next(row for row in summary["person_capacity"] if row["employee"] == manager.name)
         self.assertIsNone(unknown["summary"])
+        self.assertEqual(person["summary"]["known_days"], 4)
+        self.assertEqual(person["summary"]["unknown_days"], 0)
+        self.assertEqual(summary["company_capacity"]["capacity_hours"], 32)
+        self.assertEqual(summary["company_capacity"]["allocated_hours"], 22.5)
+        self.assertEqual(summary["company_capacity"]["unknown_person_days"], 4)
+        self.assertFalse(summary["company_capacity"]["complete_coverage"])
+        project_totals = {row["project"]: row for row in summary["project_capacity"]}
+        self.assertEqual(project_totals[projects[0].name]["allocated_person_hours"], 10.5)
+        self.assertEqual(project_totals[projects[1].name]["allocated_person_hours"], 12)
+        clipped = get_directory(company, department.name, "2026-11-19", "2026-11-19")
+        self.assertEqual(clipped["company_capacity"]["capacity_hours"], 8)
+        self.assertEqual(clipped["company_capacity"]["allocated_hours"], 7.5)
+        pooled = frappe.get_doc(doctype="Aintrix Capacity Allocation", company=company,
+            project=projects[2].name, capacity_pool=f"Synthetic pooled {token}", period_start="2026-11-18",
+            period_end="2026-11-21", capacity_hours=100, allocated_hours=80).insert()
+        scope = get_directory(company, from_date="2026-11-19", to_date="2026-11-19")
+        pool_summary = next(row for row in scope["project_capacity"] if row["project"] == projects[2].name)
+        self.assertEqual(pool_summary["pooled_window_count"], 1)
+        self.assertEqual(pool_summary["allocated_person_hours"], 0)
+        self.assertIn(pooled.name, pool_summary["source_names"])
         transferred = frappe.get_doc(
             doctype="Department", department_name=f"Synthetic transfer {token}", company=company,
         ).insert()
@@ -78,6 +114,8 @@ class OrganizationChecks(unittest.TestCase):
         current = get_directory(company, department.name, "2026-11-18", "2026-11-21")
         self.assertEqual(current["department_capacity"][department.name]["allocated_hours"], 12)
         self.assertEqual(current["department_capacity"][department.name]["capacity_hours"], 32)
+        self.assertEqual(current["company_capacity"]["allocated_hours"], 12)
+        self.assertEqual(next(row for row in current["project_capacity"] if row["project"] == projects[0].name)["allocated_person_hours"], 0)
         with self.assertRaises(frappe.ValidationError):
             first.daily_allocated = 1
             first.save()
@@ -87,6 +125,12 @@ class OrganizationChecks(unittest.TestCase):
         frappe.set_user("phase2-workflow-restricted@example.invalid")
         with self.assertRaises(frappe.PermissionError):
             get_directory(company)
+        from aintrix_os.aintrix_os.page.aintrix_organization.aintrix_organization import export_capacity
+        for user in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(user)
+            with self.assertRaises(frappe.PermissionError):
+                export_capacity(company, "2026-11-18", "2026-11-21")
+        frappe.set_user("Administrator")
 
 
 frappe.init("aintrix-phase2-workflow.localhost", sites_path=".")

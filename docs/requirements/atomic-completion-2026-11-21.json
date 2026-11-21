@@ -15,6 +15,15 @@
       ],
       "evidence": "docs/engineering/completion-continuation-2026-11-21.md",
       "remaining": "Full attempt logging, semantic reconciliation and owner finance policy remain incomplete."
+    },
+    {
+      "date": "2026-11-21",
+      "scope": "Recorded Company/project person capacity rollups",
+      "verified_ids": [
+        "EXEC-07-011",
+        "EXEC-07-012"
+      ],
+      "evidence": "docs/engineering/completion-continuation-2026-11-21.md"
     }
   ],
   "prior_register": {
@@ -77365,7 +77374,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Recurring calendar rules, approved scheduling/inheritance, expanded person/Department/Company rollups and Command Centre integration.",
-      "existing_test": null,
+      "existing_test": "check_organization_bench.py 2/2 PASS; check_organization.cjs persisted corrections, scoped Company/project totals, exports, lower-privilege denial and four Axe scans PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §7: 7. PHASE 14 — COMPLETE WORKING CALENDARS AND CAPACITY",
@@ -77374,15 +77383,15 @@
       ],
       "approval_dependency": "Allocation reviewers and outcome metrics",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 14,
       "decomposition_kind": "requested independently testable behavior",
       "source_review_complete": false,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "19–20 §23",
@@ -77390,17 +77399,15 @@
       },
       "module": "Phase 14 requested behavior",
       "expected_behavior": "Company capacity summaries",
-      "existing_implementation": "calendar_capacity.py; person_capacity.py",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
-      "dependency": "Allocation reviewers and outcome metrics",
+      "existing_implementation": "person_capacity.py; Organization get_directory/export_capacity; existing immutable native allocations",
+      "missing_functionality": "None for explicit recorded person-window rollups; real HR availability and owner policy remain separate.",
+      "dependency": "Existing synthetic person allocations and reporting dates only.",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §7: 7. PHASE 14 — COMPLETE WORKING CALENDARS AND CAPACITY",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M23"
+        "docs/engineering/completion-continuation-2026-11-21.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve unknown coverage and unprorated pooled totals; no inferred schedules."
     },
     {
       "requirement_id": "EXEC-07-012",
@@ -77414,7 +77421,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Recurring calendar rules, approved scheduling/inheritance, expanded person/Department/Company rollups and Command Centre integration.",
-      "existing_test": null,
+      "existing_test": "check_organization_bench.py 2/2 PASS; check_organization.cjs persisted corrections, scoped Company/project totals, exports, lower-privilege denial and four Axe scans PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §7: 7. PHASE 14 — COMPLETE WORKING CALENDARS AND CAPACITY",
@@ -77423,15 +77430,15 @@
       ],
       "approval_dependency": "Allocation reviewers and outcome metrics",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 14,
       "decomposition_kind": "requested independently testable behavior",
       "source_review_complete": false,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "19–20 §23",
@@ -77439,17 +77446,15 @@
       },
       "module": "Phase 14 requested behavior",
       "expected_behavior": "Project allocation rollups",
-      "existing_implementation": "calendar_capacity.py; person_capacity.py",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
-      "dependency": "Allocation reviewers and outcome metrics",
+      "existing_implementation": "person_capacity.py; Organization get_directory/export_capacity; existing immutable native allocations",
+      "missing_functionality": "None for explicit recorded person-window rollups; real HR availability and owner policy remain separate.",
+      "dependency": "Existing synthetic person allocations and reporting dates only.",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §7: 7. PHASE 14 — COMPLETE WORKING CALENDARS AND CAPACITY",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M23"
+        "docs/engineering/completion-continuation-2026-11-21.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve unknown coverage and unprorated pooled totals; no inferred schedules."
     },
     {
       "requirement_id": "EXEC-07-013",
@@ -86986,15 +86991,15 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 42,
+      "A": 44,
       "B": 15,
-      "C": 1971,
+      "C": 1969,
       "D": 15,
       "E": 60,
       "F": 9,
       "G": 8
     },
-    "verified_percent": 1.9811,
+    "verified_percent": 2.0755,
     "denominator": "Every active source assertion plus 280 prior requested behaviors; overlapping source obligations are not unique product features.",
     "incomplete_ids": [
       "SRS-CLAUSE-0002-A01",
@@ -88891,8 +88896,6 @@
       "EXEC-07-008",
       "EXEC-07-009",
       "EXEC-07-010",
-      "EXEC-07-011",
-      "EXEC-07-012",
       "EXEC-07-013",
       "EXEC-07-014",
       "EXEC-07-015",

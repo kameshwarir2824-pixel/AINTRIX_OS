@@ -48,8 +48,9 @@ frappe.pages['aintrix-organization'].on_page_load = wrapper => {
             for (const person of message.person_capacity) {
                 const text = document.createElement('p');
                 text.textContent = person.summary
-                    ? __('{0} · Recorded capacity {1} h · Allocated {2} h · Remaining {3} h', [
+                    ? __('{0} · Recorded capacity {1} h · Allocated {2} h · Remaining {3} h · Known days {4} · Unknown days {5}', [
                         person.employee, person.summary.capacity_hours, person.summary.allocated_hours, person.summary.remaining_hours,
+                        person.summary.known_days, person.summary.unknown_days,
                     ]) : __('{0} · Capacity unknown for the selected dates', [person.employee]);
                 results.append(text);
             }
@@ -59,6 +60,34 @@ frappe.pages['aintrix-organization'].on_page_load = wrapper => {
                     name || __('No Department'), totals.capacity_hours, totals.allocated_hours,
                 ]);
                 results.append(text);
+            }
+            if (message.company_capacity) {
+                const totals = message.company_capacity;
+                const summary = document.createElement('p');
+                summary.textContent = __('Selected Company/Department scope · Recorded capacity {0} h · Allocated {1} h · Remaining {2} h · Known person-days {3} · Unknown person-days {4}', [
+                    totals.capacity_hours, totals.allocated_hours, totals.remaining_hours, totals.known_person_days, totals.unknown_person_days,
+                ]);
+                results.append(summary);
+                const basis = document.createElement('p');
+                basis.textContent = message.capacity_basis;
+                results.append(basis);
+                for (const project of message.project_capacity) {
+                    link(__('Project {0} · Allocated person hours {1} · Unprorated pooled windows {2}', [
+                        project.project, project.allocated_person_hours, project.pooled_window_count,
+                    ]), 'Project', project.project);
+                    for (const name of project.source_names) link(__('Allocation evidence {0}', [name]), 'Aintrix Capacity Allocation', name);
+                }
+                for (const file_type of ['CSV', 'XLSX']) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'btn btn-default';
+                    button.textContent = __('Export recorded capacity {0}', [file_type]);
+                    button.addEventListener('click', () => {
+                        const params = new URLSearchParams({ ...filters, file_type });
+                        window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_organization.aintrix_organization.export_capacity?' + params, '_blank', 'noopener');
+                    });
+                    results.append(button);
+                }
             }
         } catch {
             if (request === sequence) status.textContent = __('Organization could not be loaded.');

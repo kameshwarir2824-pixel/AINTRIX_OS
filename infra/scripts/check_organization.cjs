@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const base = 'http://127.0.0.1:18088';
 const company = 'Workflow Test Venture';
@@ -9,10 +10,10 @@ const endpoint = '/api/method/aintrix_os.aintrix_os.page.aintrix_organization.ai
 async function check() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
-        const admin = await browser.newPage();
+        const admin = await (await browser.newContext()).newPage();
         admin.setDefaultTimeout(45000);
-        const restricted = await browser.newPage();
-        const guest = await browser.newPage();
+        const restricted = await (await browser.newContext()).newPage();
+        const guest = await (await browser.newContext()).newPage();
         for (const [page, usr, file] of [[admin, 'Administrator', 'workflow-admin'],
             [restricted, 'phase2-workflow-restricted@example.invalid', 'restricted']]) {
             const pwd = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, file), 'utf8').trim();
@@ -97,6 +98,24 @@ async function check() {
         assert.equal(Number(personSummary.summary.allocated_hours), 21);
         assert.equal(Number(personSummary.summary.remaining_hours), 11);
         assert.equal(Number(capacity.department_capacity[department.name].allocated_hours), 21);
+        assert.equal(Number(capacity.company_capacity.capacity_hours), 32);
+        assert.equal(Number(capacity.company_capacity.allocated_hours), 21);
+        assert.equal(capacity.company_capacity.unknown_person_days, 4);
+        assert.equal(capacity.company_capacity.complete_coverage, false);
+        assert.equal(Number(capacity.project_capacity.find(row => row.project === projects[0].name).allocated_person_hours), 9);
+        assert.equal(Number(capacity.project_capacity.find(row => row.project === projects[1].name).allocated_person_hours), 12);
+        const exportRoute = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_organization.aintrix_organization.export_capacity';
+        for (const file_type of ['CSV', 'XLSX']) {
+            const exported = await admin.request.get(exportRoute, { params: { ...capacityQuery, file_type } });
+            assert.equal(exported.status(), 200);
+            const bytes = await exported.body();
+            if (file_type === 'CSV') {
+                assert.ok(bytes.toString().includes(employee.name));
+                assert.ok(bytes.toString().includes(first.name));
+                assert.ok(bytes.toString().includes('Unknown days'));
+            } else assert.equal(bytes.subarray(0, 2).toString(), 'PK');
+        }
+        for (const actor of [restricted, guest]) assert.equal((await actor.request.get(exportRoute, { params: capacityQuery })).status(), 403);
         assert.equal((await admin.request.put(resource('Aintrix Capacity Allocation', first.name),
             { headers, data: { daily_allocated: 1 } })).status(), 417);
         assert.equal((await admin.request.get(base + endpoint, { params: { company, department: other.name } })).status(), 403);
@@ -115,6 +134,19 @@ async function check() {
         await admin.getByRole('button', { name: 'Show Organization', exact: true }).click();
         await admin.getByText(new RegExp(employee.name + '.*Recorded capacity 32 h.*Allocated 21 h.*Remaining 11 h')).waitFor();
         console.log('Organization period UI PASS');
+        await admin.getByText(/Known person-days 4.*Unknown person-days 4/).waitFor();
+        await admin.getByRole('button', { name: new RegExp('^Project ' + projects[0].name + '.*Allocated person hours 9') }).waitFor();
+        for (const width of [1280, 320]) for (const theme of ['light', 'dark']) {
+            await admin.setViewportSize({ width, height: 900 });
+            await admin.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+            const scan = await new AxeBuilder({ page: admin }).include('section[aria-label="Organization and project capacity"]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+            assert.deepEqual(scan.violations.map(row => row.id), []);
+        }
+        const [download] = await Promise.all([
+            admin.waitForEvent('download'),
+            admin.getByRole('button', { name: 'Export recorded capacity CSV', exact: true }).click(),
+        ]);
+        assert.equal(await download.failure(), null);
         const staff = admin.getByRole('button', { name: new RegExp('^Synthetic Staff ' + token) });
         await staff.waitFor();
         await admin.setViewportSize({ width: 390, height: 850 });
@@ -145,6 +177,9 @@ async function check() {
         assert.equal(correction.supersedes, first.name);
         const corrected = (await (await admin.request.get(base + endpoint, { params: capacityQuery })).json()).message;
         assert.equal(Number(corrected.department_capacity[department.name].allocated_hours), 18);
+        assert.equal(Number(corrected.company_capacity.allocated_hours), 18);
+        assert.equal(Number(corrected.project_capacity.find(row => row.project === projects[0].name).allocated_person_hours), 6);
+        assert.ok(!corrected.project_capacity.some(row => row.source_names.includes(first.name)));
         assert.ok(!corrected.project_allocations.some(row => row.name === first.name));
         assert.ok(corrected.allocation_history.some(row => row.name === first.name));
         const calendarValues = { calendar_identifier: 'LAB-CALENDAR-' + token, company, employee: employee.name,
