@@ -85,7 +85,7 @@ Pre-change retained point is `aintrix-phase2-workflow.localhost-20261121_033825_
 
 ## K. Git and reproducibility
 
-Local feature commits: `dacfb26` (preservation), `fe7f16d` (continuity/CRM/recovery), `7d0ede2` (GL diagnostics/native Trial Balance), followed by the evidence/closeout commit recorded in the ledger. Previous commits and unrelated files remain intact. No remote was created and nothing pushed. Exact paths are available with `git diff --name-status f4395d0..HEAD`; the final file manifest records feature paths.
+Local commits: `dacfb26` (preservation), `fe7f16d` (continuity/CRM/recovery), `7d0ede2` (GL diagnostics/native Trial Balance), `51e364f` (audit/current performance/closeout). Previous commits and unrelated files remain intact. No remote was created and nothing pushed. [Exact changed-file manifest](closure-2026-11-21-files.txt) covers entry through `51e364f`; the subsequent final documentation follow-up is separate. Current complete paths are available with `git diff --name-status f4395d0..HEAD`.
 
 The ledger records final image/file hash consistency, Git integrity and final working-tree observations. No final-state claim is based merely on a successful build.
 

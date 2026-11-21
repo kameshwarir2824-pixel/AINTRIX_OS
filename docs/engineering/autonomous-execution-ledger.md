@@ -2,6 +2,8 @@
 
 ## 21 November 2026 — continuity, CRM and accounting closure evidence
 
+Evidence/closeout committed as `51e364f`; [exact changed paths](closure-2026-11-21-files.txt) record entry through that commit. Final documentation follow-up only adds these identifiers/manifest. Working tree was clean after the feature/evidence commit; final status is checked again after this follow-up. No push/remote creation.
+
 Feature milestones: `dacfb26` preservation, `fe7f16d` continuity/CRM and `7d0ede2` read-only GL/native Trial Balance. [Current A–L closeout](engineering-closeout-2026-11-21.md) and [50-row source acceptance/module audit](../requirements/closure-audit-2026-11-21.json) preserve actual remaining technical gaps; full atomic requirements coverage is still partial.
 
 Final image `sha256:dc726df501d58028be4314bf6a7b1cdbbe48ee4f2b683be01b1c9d3deb09e407`: all seven app containers matched, and 168 local app-source byte hashes matched the baked backend. Final-image baseline 12/12 PASS. Final-image enhanced integrated browser PASS checks unknown bank-reconciliation state and actual native Trial Balance result/denial. Restored nine-module/private-download browser PASS again after backend/worker/frontend recreation; temporary recovery frontend stopped. Five-site boundary probe PASS; source scheduler enabled, recovery scheduler disabled, loopback 18087/18088 only. Seven additional native accounting/reference table snapshots matched (188 Accounts, four Cost Centers, 149 Currencies, 16 Fiscal Years, zero GL/Journals/Journal Accounts). `git fsck --full --no-dangling` and changed-file syntax/limited secret/artifact checks PASS; no object pruning or history rewrite.
