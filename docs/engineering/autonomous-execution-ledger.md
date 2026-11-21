@@ -465,3 +465,7 @@ Fresh separate lifecycle recovery passed35 tables/61 file hashes plus seven acco
 ### Recorded resource rollups
 
 Company/project capacity now reports explicit effective person windows with known/unknown days, correction provenance and unprorated pooled-window counts. Native integration2/2 and persisted Organization/browser/export/authorization/four scoped Axe checks PASS. Post-image integration2/2, protected baseline12/12 and174 source hashes/seven image identities PASS. No schema migration. EXEC-07-011/012 promoted; exact commands, performance, initial test-runner correction and recovery limits in continuation evidence.
+
+### Exact KPI comparison
+
+Explicit selected periods, effective correction provenance, compatible units/directions/durations, unknown observations and retained target snapshots now have read-only comparison/exports and Desk controls. Goal Measurement Bench2/2 before/after image and new persisted KPI browser/four Axe/negative workflow PASS; existing integrated reports PASS. No schema migration. EXEC-06-006/009 verified. Evidence and image identity in continuation report.

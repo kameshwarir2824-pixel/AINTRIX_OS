@@ -10,6 +10,8 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
     page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
     page.add_field({ label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' });
     page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
+    page.add_field({ label: __('Previous From Date'), fieldname: 'previous_from', fieldtype: 'Date' });
+    page.add_field({ label: __('Previous To Date'), fieldname: 'previous_to', fieldtype: 'Date' });
     page.add_field({ label: __('Synthetic aggregation'), fieldname: 'aggregation', fieldtype: 'Select', options: 'Separate\nSynthetic Sum', default: 'Separate' });
     for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
         const filters = page.get_form_values();
@@ -26,6 +28,56 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
         return button;
     };
     let sequence = 0;
+    page.add_inner_button(__('Compare Exact Periods'), async () => {
+        const { company, from_date, to_date, previous_from, previous_to } = page.get_form_values();
+        const filters = { company, from_date, to_date, previous_from, previous_to };
+        const request = ++sequence;
+        results.replaceChildren();
+        if (Object.values(filters).some(value => !value)) {
+            status.textContent = __('Select a Company and both exact reporting periods.');
+            return;
+        }
+        status.textContent = __('Loading exact period comparison…');
+        try {
+            const { message } = await frappe.call({
+                method: 'aintrix_os.aintrix_os.page.aintrix_kpi_portfolio.aintrix_kpi_portfolio.compare_periods',
+                type: 'GET', args: filters,
+            });
+            if (request !== sequence) return;
+            status.textContent = __('Exact selected periods · {0} goals', [message.comparisons.length]);
+            const basis = document.createElement('p');
+            basis.textContent = message.basis;
+            results.append(basis);
+            for (const row of message.comparisons) {
+                const card = document.createElement('article');
+                card.append(link(row.title, 'Aintrix Strategic Goal', row.goal));
+                const text = document.createElement('p');
+                text.textContent = row.comparison_available
+                    ? __('Previous {0} {1} · Current {2} {3} · Actual delta {4}', [row.previous.actual, row.previous.unit, row.current.actual, row.current.unit, row.actual_delta])
+                    : __('Comparison unavailable: {0}', [__(row.reason)]);
+                card.append(text);
+                for (const [label, source] of [[__('Previous source'), row.previous], [__('Current source'), row.current]]) {
+                    if (source) {
+                        card.append(link(__('{0} · {1} to {2}', [label, source.period_start, source.period_end]), 'Aintrix Goal Measurement', source.name));
+                        const target = document.createElement('p');
+                        target.textContent = __('{0} · Target snapshot {1} · {2}', [label, source.target_snapshot, source.direction_snapshot || __('Direction unspecified')]);
+                        card.append(target);
+                    }
+                }
+                results.append(card);
+            }
+            for (const file_type of ['CSV', 'XLSX']) {
+                const button = document.createElement('button');
+                button.type = 'button'; button.className = 'btn btn-default';
+                button.textContent = __('Export exact periods {0}', [file_type]);
+                button.addEventListener('click', () => window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_kpi_portfolio.aintrix_kpi_portfolio.export_periods?'
+                    + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener'));
+                results.append(button);
+            }
+        } catch {
+            if (request === sequence) status.textContent = __('Exact comparison could not be loaded. Check Company, dates and access.');
+        }
+    });
     page.add_inner_button(__('Compare'), async () => {
         const filters = page.get_form_values();
         const request = ++sequence;

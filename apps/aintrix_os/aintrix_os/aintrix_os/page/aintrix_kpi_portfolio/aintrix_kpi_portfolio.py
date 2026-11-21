@@ -92,3 +92,50 @@ def export_portfolio(company, from_date, to_date, aggregation="Separate", file_t
                     [[goal.name, goal.parent_goal, goal.metric, row.name, row.period_start, row.period_end,
                       row.unit, row.actual, row.target_snapshot, row.direction_snapshot]
                      for goal in goals for row in goal.trend], file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def compare_periods(company, from_date, to_date, previous_from, previous_to):
+    company_scope(company)
+    start, end = reporting_dates(from_date, to_date)
+    prior_start, prior_end = reporting_dates(previous_from, previous_to)
+    if prior_end >= start:
+        frappe.throw("Select a previous period ending before the current period begins.")
+    goals = get_portfolio(company, prior_start, end)
+    comparisons = []
+    for goal in goals:
+        current = next((row for row in goal.trend if (row.period_start, row.period_end) == (start, end)), None)
+        previous = next((row for row in goal.trend if (row.period_start, row.period_end) == (prior_start, prior_end)), None)
+        reason = None
+        if not current or not previous:
+            reason = "Exact-period observation missing"
+        elif end-start != prior_end-prior_start:
+            reason = "Selected periods have different durations; no normalization rule applied"
+        elif current.unit != previous.unit or current.direction_snapshot != previous.direction_snapshot:
+            reason = "Incompatible unit or direction"
+        elif current.direction_snapshot not in ("At Least", "At Most"):
+            reason = "Direction unspecified"
+        comparisons.append(dict(goal=goal.name, title=goal.title, metric=goal.metric, company=company,
+            current=current, previous=previous, comparison_available=reason is None, reason=reason,
+            actual_delta=Decimal(str(current.actual))-Decimal(str(previous.actual)) if reason is None else None,
+            current_outcome=target_outcome(current) if current else "Unknown",
+            previous_outcome=target_outcome(previous) if previous else "Unknown"))
+    return dict(company=company, from_date=start, to_date=end, previous_from=prior_start, previous_to=prior_end,
+        comparisons=comparisons, basis="Exact selected observation periods, effective corrections only. Delta is current minus previous. No cadence, rate normalization, missing zero, unlike-unit sum or target revision rewrite.")
+
+
+@frappe.whitelist(methods=["GET"])
+def export_periods(company, from_date, to_date, previous_from, previous_to, file_type="CSV"):
+    report = compare_periods(company, from_date, to_date, previous_from, previous_to)
+    frappe.permissions.can_export("Aintrix Strategic Goal", raise_exception=True)
+    frappe.permissions.can_export("Aintrix Goal Measurement", raise_exception=True)
+    rows = []
+    for item in report["comparisons"]:
+        current, previous = item["current"] or {}, item["previous"] or {}
+        rows.append([company, item["goal"], item["metric"], previous_from, previous_to, previous.get("name"),
+            previous.get("actual"), previous.get("unit"), previous.get("target_snapshot"), previous.get("direction_snapshot"),
+            from_date, to_date, current.get("name"), current.get("actual"), current.get("unit"), current.get("target_snapshot"),
+            current.get("direction_snapshot"), item["actual_delta"], item["reason"], report["basis"]])
+    return download_report("Exact KPI period comparison", ["Company", "Goal", "Metric", "Previous from", "Previous to", "Previous source",
+        "Previous actual", "Previous unit", "Previous target", "Previous direction", "Current from", "Current to", "Current source",
+        "Current actual", "Current unit", "Current target", "Current direction", "Actual delta", "Unavailable reason", "Basis"], rows, file_type)
