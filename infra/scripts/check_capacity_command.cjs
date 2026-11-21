@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const base = 'http://127.0.0.1:18088';
 const owner = 'phase2-workflow-restricted@example.invalid';
@@ -19,13 +20,16 @@ async function login(page, usr, secret) {
 async function check() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
-        const admin = await browser.newPage();
+        const admin = await (await browser.newContext()).newPage();
         const restricted = await browser.newPage();
         const guest = await browser.newPage();
         await login(admin, 'Administrator', 'workflow-admin');
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
         assert.equal(await admin.evaluate(() => frappe.boot.sitename), 'aintrix-phase2-workflow.localhost');
+        const identity = await admin.request.get(base + '/api/method/aintrix_os.lab_reporting.environment_identity');
+        assert.equal(identity.status(), 200);
+        assert.equal((await identity.json()).message.baseline_distinct, true);
         await login(restricted, owner, 'restricted');
         const headers = { 'X-Frappe-CSRF-Token': await admin.evaluate(() => frappe.csrf_token) };
         const resource = (type, name) => base + '/api/resource/' + encodeURIComponent(type)
@@ -60,14 +64,42 @@ async function check() {
         assert.equal(continuityResponse.status(), 200);
         const record = (await continuityResponse.json()).data;
         await admin.evaluate(([type, name]) => frappe.set_route('Form', type, name), [continuity, record.name]);
+        await admin.getByRole('button', { name: 'Record Plan Revision', exact: true }).click();
+        await admin.waitForFunction(name => window.cur_frm?.is_new() && cur_frm.doc.supersedes === name, record.name);
+        await admin.locator('textarea[data-fieldname="revision_reason"]:visible').fill('Synthetic exercise evidence revision');
         const outcome = admin.locator('textarea[data-fieldname="exercise_outcome"]:visible');
         await outcome.fill('Synthetic recovery evidence updated');
         await outcome.blur();
         await admin.waitForFunction(() => cur_frm.doc.exercise_outcome === 'Synthetic recovery evidence updated');
-        await admin.evaluate(() => cur_frm.save());
+        await admin.getByRole('button', { name: 'Save', exact: true }).click();
+        await admin.waitForFunction(() => window.cur_frm && !cur_frm.is_new());
+        const revision = await admin.evaluate(() => cur_frm.doc.name);
         await admin.reload();
         assert.equal(await outcome.inputValue(), 'Synthetic recovery evidence updated');
-        await admin.locator('.timeline-item').filter({ hasText: 'Synthetic recovery evidence updated' }).first().waitFor();
+        assert.equal((await (await admin.request.get(resource(continuity, record.name))).json()).data.exercise_outcome, 'Synthetic recovery completed');
+        assert.equal((await admin.request.put(resource(continuity, record.name), { headers, data: { dependencies: 'Silent edit' } })).status(), 417);
+        const historyURL = base + '/api/method/aintrix_os.continuity.get_history?name=' + encodeURIComponent(record.name);
+        const history = (await (await admin.request.get(historyURL)).json()).message;
+        assert.deepEqual(history.rows.map(row => row.name), [record.name, revision]);
+        assert.equal(history.business_readiness_evaluated, false);
+        await admin.getByRole('button', { name: 'Plan History', exact: true }).click();
+        await admin.getByText(/Business readiness is not evaluated/).waitFor();
+        assert.deepEqual((await new AxeBuilder({ page: admin }).include('.modal .aintrix-registry-actions')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(row => row.id), []);
+        await admin.keyboard.press('Tab');
+        assert.ok(await admin.evaluate(() => !!document.activeElement.closest('.modal')));
+        await admin.keyboard.press('Escape');
+        for (const file_type of ['CSV', 'XLSX']) {
+            const url = base + '/api/method/aintrix_os.continuity.export_history?' + new URLSearchParams({ name: record.name, file_type });
+            const response = await admin.request.get(url);
+            assert.equal(response.status(), 200);
+            if (file_type === 'CSV') assert.ok((await response.text()).includes(revision));
+            else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) {
+                assert.equal((await actor.request.get(url)).status(), 403);
+                assert.equal((await actor.request.get(historyURL)).status(), 403);
+            }
+        }
         const companyQuery = '?company=' + encodeURIComponent(company);
         for (const actor of [restricted, guest]) {
             for (const route of [resource(allocation), resource(allocation, capacity.name),

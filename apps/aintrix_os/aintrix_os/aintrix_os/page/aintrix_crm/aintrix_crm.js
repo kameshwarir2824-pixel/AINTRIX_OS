@@ -7,6 +7,32 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
     status.setAttribute('role', 'status');
     page.main.append(status, results);
     page.add_inner_button(__('Leads'), () => frappe.set_route('List', 'Lead'));
+    page.add_inner_button(__('Qualification History'), async () => {
+        const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
+        if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select Company, From Date and To Date for recorded changes.'));
+        const { message } = await frappe.call({ method: 'aintrix_os.crm_audit.get_history', type: 'GET', args: filters });
+        if (frappe.get_route()[0] !== 'aintrix-crm' || frappe.session.user !== 'Administrator'
+            || JSON.stringify(filters) !== JSON.stringify(Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value)))) return;
+        const dialog = new frappe.ui.Dialog({ title: __('Recorded Qualification History'), fields: [{ fieldname: 'history', fieldtype: 'HTML' }] });
+        const section = document.createElement('section'); section.className = 'aintrix-registry-actions';
+        const notice = document.createElement('p'); notice.setAttribute('role', 'status');
+        notice.textContent = __('Prospective audit configuration recorded: {0}. Earlier qualification history is incomplete; no conversion rate is inferred. Owner filtering uses current Lead owner.',
+            [message.tracking_config_recorded_at || __('Unknown')]);
+        section.append(notice);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const link = document.createElement('a'); link.className = 'btn btn-default'; link.textContent = __('Export {0}', [file_type]);
+            link.href = '/api/method/aintrix_os.crm_audit.export_history?' + new URLSearchParams({ ...filters, file_type });
+            section.append(link);
+        }
+        for (const row of message.rows) {
+            const link = document.createElement('a'); link.href = '/desk/lead/' + encodeURIComponent(row.lead); link.textContent = row.lead;
+            const detail = document.createElement('p');
+            detail.textContent = [row.recorded_at, row.actor, row.field === 'status' ? __('Status') : __('Owner'), row.previous, '→', row.current].join(' · ');
+            section.append(link, detail);
+        }
+        if (!message.rows.length) { const empty = document.createElement('p'); empty.textContent = __('No recorded changes in this event period.'); section.append(empty); }
+        dialog.fields_dict.history.$wrapper.append(section); dialog.show();
+    });
     let requestNumber = 0;
     let selectedCompany;
     for (const field of [
@@ -48,7 +74,9 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
                 results.append(summary);
                 const forecastNote = document.createElement('p');
                 forecastNote.textContent = __('Expected-closing forecasts are weighted estimates from selected active Opportunities, not booked, invoiced or collected revenue.')
-                    + (!data.qualification_history_available ? ' ' + __('Native Lead change tracking is disabled; historical qualification transitions are unavailable.') : '');
+                    + ' ' + (data.qualification_history_available
+                        ? __('Native Lead tracking is prospective; earlier qualification history remains incomplete.')
+                        : __('Native Lead change tracking is disabled; historical qualification transitions are unavailable.'));
                 results.append(forecastNote);
                 for (const forecast of data.forecasts) {
                     const text = document.createElement('p');

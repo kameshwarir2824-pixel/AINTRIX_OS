@@ -6,7 +6,7 @@ app_license = "All rights reserved"
 required_apps = ["erpnext"]
 
 after_install = "aintrix_os.site_security.disable_builtin_mcp"
-after_migrate = "aintrix_os.site_security.disable_builtin_mcp"
+after_migrate = ["aintrix_os.site_security.disable_builtin_mcp", "aintrix_os.crm_audit.enable_source_history"]
 
 doctype_js = {"Company": "public/js/company_registry.js", "Opportunity": "public/js/opportunity_follow_up.js",
               "Aintrix Operations Issue": "public/js/operations_mitigation.js"}

@@ -13,7 +13,11 @@
     "dependencies",
     "review_date",
     "exercise_date",
-    "exercise_outcome"
+    "exercise_outcome",
+    "supersedes",
+    "revision_reason",
+    "version_number",
+    "recorded_at"
   ],
   "fields": [
     {
@@ -71,6 +75,31 @@
       "fieldname": "exercise_outcome",
       "label": "Exercise Outcome",
       "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "supersedes",
+      "label": "Previous Plan Record",
+      "fieldtype": "Link",
+      "options": "Aintrix Continuity Record",
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "revision_reason",
+      "label": "Revision Reason",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "version_number",
+      "label": "Recorded Version",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recorded_at",
+      "label": "Revision Recorded At",
+      "fieldtype": "Datetime",
+      "read_only": 1
     }
   ]
 }

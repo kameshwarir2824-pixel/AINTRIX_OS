@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const base = 'http://127.0.0.1:18088';
 const company = 'Workflow Test Venture';
@@ -16,7 +17,7 @@ async function login(page, usr, secret) {
 async function run() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
-        const admin = await browser.newPage();
+        const admin = await (await browser.newContext()).newPage();
         const restricted = await browser.newPage();
         const guest = await browser.newPage();
         await login(admin, 'Administrator', 'workflow-admin');
@@ -47,6 +48,24 @@ async function run() {
         await admin.evaluate(() => cur_frm.save());
         const qualified = await admin.request.get(resource('Lead', lead.name));
         assert.equal((await qualified.json()).data.status, 'Interested');
+        const eventDate = await admin.evaluate(() => frappe.datetime.get_today());
+        const historyArgs = { company, from_date: eventDate, to_date: eventDate };
+        const qualificationURL = base + '/api/method/aintrix_os.crm_audit.get_history?' + new URLSearchParams(historyArgs);
+        const qualification = (await (await admin.request.get(qualificationURL)).json()).message;
+        assert.equal(qualification.prospective_tracking_enabled, true);
+        assert.equal(qualification.historical_completeness_established, false);
+        assert.ok(qualification.rows.some(row => row.lead === lead.name && row.field === 'status' && row.current === 'Interested'));
+        for (const file_type of ['CSV', 'XLSX']) {
+            const url = base + '/api/method/aintrix_os.crm_audit.export_history?' + new URLSearchParams({ ...historyArgs, file_type });
+            const response = await admin.request.get(url);
+            assert.equal(response.status(), 200);
+            if (file_type === 'CSV') assert.ok((await response.text()).includes(lead.name));
+            else assert.equal((await response.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) {
+                assert.equal((await actor.request.get(url)).status(), 403);
+                assert.equal((await actor.request.get(qualificationURL)).status(), 403);
+            }
+        }
 
         await admin.evaluate(() => frappe.model.open_mapped_doc({
             method: 'erpnext.crm.doctype.lead.lead.make_opportunity', frm: cur_frm,
@@ -76,6 +95,20 @@ async function run() {
         await companyField.fill(company);
         await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();
         const link = admin.getByRole('link', { name: new RegExp(opportunity) });
+        await link.waitFor();
+        for (const field of ['from_date', 'to_date']) {
+            const input = admin.locator('input[data-fieldname="' + field + '"]:visible');
+            await input.fill(await admin.evaluate(date => frappe.datetime.str_to_user(date), eventDate));
+            await input.blur();
+        }
+        await admin.getByRole('button', { name: 'Qualification History', exact: true }).click();
+        await admin.getByText(/Earlier qualification history is incomplete/).waitFor();
+        await admin.locator('.modal:visible').getByRole('link', { name: lead.name, exact: true }).first().waitFor();
+        assert.deepEqual((await new AxeBuilder({ page: admin }).include('.modal .aintrix-registry-actions')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(row => row.id), []);
+        await admin.keyboard.press('Tab');
+        assert.ok(await admin.evaluate(() => !!document.activeElement.closest('.modal')));
+        await admin.keyboard.press('Escape');
         await link.waitFor();
         await link.press('Enter');
         await admin.waitForFunction(name => window.cur_frm?.doc.name === name, opportunity);

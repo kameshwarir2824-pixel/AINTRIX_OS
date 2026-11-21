@@ -10,7 +10,8 @@ import secrets
 import subprocess
 import sys
 
-target = "aintrix-capacity-calendar-recovery.localhost"
+target = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-capacity-calendar-recovery.localhost")
+assert target in ("aintrix-capacity-calendar-recovery.localhost", "aintrix-closure-recovery.localhost")
 sites = Path("sites")
 assert not (sites / target).exists(), "Refusing to overwrite an existing recovery target"
 root_password = sys.stdin.read().strip()
@@ -18,11 +19,13 @@ assert root_password
 backup = Path(os.environ["AINTRIX_RETAINED_BACKUP"]).resolve()
 retained = (sites / ".aintrix-retained-backups").resolve()
 assert backup.is_relative_to(retained)
+from aintrix_os.backup_retention import verify
+verify(backup)
 sql = list(backup.glob("*-database.sql.gz"))
 public = [path for path in backup.glob("*-files.tar") if not path.name.endswith("-private-files.tar")]
 private = list(backup.glob("*-private-files.tar"))
 assert len(sql) == len(public) == len(private) == 1
-log = retained / "capacity-calendar-restore.log"
+log = retained / (target + "-restore.log")
 
 
 def run(step, arguments):

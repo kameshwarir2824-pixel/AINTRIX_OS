@@ -13,6 +13,8 @@ TARGET = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-expanded-recovery.loca
 BASELINE = "aintrix-phase2.localhost"
 NATIVE = ("Company", "Department", "Employee", "Lead", "Opportunity", "Supplier", "Material Request", "Material Request Item",
           "Task", "Project", "File", "Version")
+if TARGET == "aintrix-closure-recovery.localhost":
+    NATIVE += ("Property Setter",)
 
 
 def configuration(site):
@@ -85,7 +87,7 @@ def main():
                 windows, min(row.period_start for row in windows), max(row.period_end for row in windows),
             )
             assert not totals["conflict"] and totals["remaining_hours"] >= 0
-        if TARGET == "aintrix-capacity-calendar-recovery.localhost":
+        if TARGET in ("aintrix-capacity-calendar-recovery.localhost", "aintrix-closure-recovery.localhost"):
             from aintrix_os.calendar_capacity import calculate_days
             calendars = frappe.get_all("Aintrix Working Calendar", pluck="name")
             assert calendars
@@ -94,6 +96,14 @@ def main():
                 days = calculate_days(calendar, [], calendar.effective_from, calendar.effective_to)
                 assert sum(row["capacity_hours"] is not None for row in days) == len(calendar.days)
                 assert all(row["remaining_hours"] is None for row in days if row["capacity_hours"] is None)
+        if TARGET == "aintrix-closure-recovery.localhost":
+            assert frappe.get_meta("Lead").track_changes
+            revisions = frappe.get_all("Aintrix Continuity Record", filters={"supersedes": ["is", "set"]},
+                fields=["name", "supersedes", "company", "version_number", "recorded_at"])
+            assert revisions
+            for revision in revisions:
+                assert revision.recorded_at and revision.version_number >= 1
+                assert frappe.db.get_value("Aintrix Continuity Record", revision.supersedes, "company") == revision.company
         assert frappe.db.exists("Aintrix Mock Signature", {
             "status": "Mock Completed", "callback_payload_hash": ["is", "set"],
         })

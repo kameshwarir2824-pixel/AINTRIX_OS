@@ -27,7 +27,8 @@ async function check() {
         await login(restricted, 'phase2-workflow-restricted@example.invalid', 'restricted');
         const types = ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
             'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit'];
-        if (site === 'aintrix-capacity-calendar-recovery.localhost') types.push('Aintrix Working Calendar', 'Aintrix Capacity Allocation');
+        if (['aintrix-capacity-calendar-recovery.localhost', 'aintrix-closure-recovery.localhost'].includes(site)) types.push('Aintrix Working Calendar', 'Aintrix Capacity Allocation');
+        if (site === 'aintrix-closure-recovery.localhost') types.push('Aintrix Continuity Record');
         for (const type of types) {
             const collection = await admin.request.get(resource(type), { params: { limit_page_length: '1' } });
             assert.equal(collection.status(), 200, type);

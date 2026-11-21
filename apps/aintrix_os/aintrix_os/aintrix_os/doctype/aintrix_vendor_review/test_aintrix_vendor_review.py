@@ -8,6 +8,24 @@ IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Supplier", "Material Request", "U
 
 
 class TestAintrixVendorReview(IntegrationTestCase):
+    def test_prospective_native_lead_qualification_history(self):
+        from aintrix_os.crm_audit import get_history
+        from frappe.utils import today
+        frappe.set_user("Administrator")
+        self.assertTrue(frappe.get_meta("Lead").track_changes)
+        lead = frappe.get_doc(doctype="Lead", first_name="Synthetic qualification audit", company="Workflow Test Venture",
+            email_id=f"audit-{random_string(12)}@example.invalid").insert()
+        initial = lead.status
+        lead.status = "Interested"
+        lead.save(ignore_version=False)
+        data = get_history(lead.company, today(), today())
+        self.assertFalse(data["historical_completeness_established"])
+        self.assertTrue(any(row["lead"] == lead.name and row["previous"] == initial and row["current"] == "Interested" for row in data["rows"]))
+        for actor in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(actor)
+            with self.assertRaises(frappe.PermissionError):
+                get_history(lead.company, today(), today())
+
     def test_recorded_review_history_is_scoped_and_preserves_changes(self):
         from aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement import compare_request
         frappe.set_user("Administrator")

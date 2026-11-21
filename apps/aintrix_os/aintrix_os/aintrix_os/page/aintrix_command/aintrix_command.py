@@ -55,6 +55,13 @@ def get_summary(company=None, scope="Company", from_date=None, to_date=None):
             continue
         company_field = "source_company" if doctype == "Aintrix Funding Request" else "company"
         filters = {company_field: companies, **extra, **window}
+        if doctype == "Aintrix Continuity Record":
+            predecessors = frappe.get_list(doctype, filters={"company": companies, "supersedes": ["is", "set"]},
+                pluck="supersedes", limit=5001)
+            if len(predecessors) > 5000:
+                frappe.throw("Narrow the Company scope to at most 5,000 continuity revisions.")
+            if predecessors:
+                filters["name"] = ["not in", predecessors]
         result.append({"label": label, "doctype": doctype, "filters": filters, "count": frappe.db.count(doctype, filters)})
         recent = frappe.get_list(
             doctype, filters=filters, fields=["name", "modified"], order_by="modified desc, name desc", limit=1,
