@@ -1,0 +1,566 @@
+{
+  "date": "2026-11-21",
+  "coverage": "All 25 explicit SRS \u00a728 acceptance cases and all 25 existing V2 module groups. This does not claim full atomic decomposition/audit of every sentence and bullet in SRS \u00a7\u00a71\u201330 or all proposed V2 additions.",
+  "status_enum": [
+    "IMPLEMENTED AND VERIFIED",
+    "PARTIALLY IMPLEMENTED",
+    "BLOCKED BY OWNER DECISION",
+    "BLOCKED BY EXTERNAL DEPENDENCY",
+    "NOT IMPLEMENTED",
+    "NOT APPLICABLE WITH EVIDENCE"
+  ],
+  "srs_acceptance_cases": [
+    {
+      "requirement_id": "SRS-28-01",
+      "source": "SRS v1.2 p.23 \u00a728 case 1",
+      "requirement": "Exactly two privileged Group Authority accounts exist.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Actual Group Authority identities await owner decision; no identities invented."
+    },
+    {
+      "requirement_id": "SRS-28-02",
+      "source": "SRS v1.2 p.23 \u00a728 case 2",
+      "requirement": "Both accounts have group-wide visibility.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Group prototype is Administrator-only; business authority visibility disabled."
+    },
+    {
+      "requirement_id": "SRS-28-03",
+      "source": "SRS v1.2 p.23 \u00a728 case 3",
+      "requirement": "Venture CEOs cannot access other ventures' restricted data.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Restricted/Guest denials verified; approved venture-CEO identities/roster remain pending."
+    },
+    {
+      "requirement_id": "SRS-28-04",
+      "source": "SRS v1.2 p.23 \u00a728 case 4",
+      "requirement": "Every transaction belongs to the correct legal entity.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Same-Company validations verified for tested paths; all transaction workflows not covered."
+    },
+    {
+      "requirement_id": "SRS-28-05",
+      "source": "SRS v1.2 p.23 \u00a728 case 5",
+      "requirement": "Consolidated reporting retains entity-level details.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "No approved consolidation perimeter or elimination policy."
+    },
+    {
+      "requirement_id": "SRS-28-06",
+      "source": "SRS v1.2 p.23 \u00a728 case 6",
+      "requirement": "Joint approval is mandatory above the configured threshold.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Approval thresholds and real approvals disabled pending ADR-0004."
+    },
+    {
+      "requirement_id": "SRS-28-07",
+      "source": "SRS v1.2 p.23 \u00a728 case 7",
+      "requirement": "A requester cannot approve their own request.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Deny-only adapter is tested; live eligibility/self-approval policy is not activated."
+    },
+    {
+      "requirement_id": "SRS-28-08",
+      "source": "SRS v1.2 p.23 \u00a728 case 8",
+      "requirement": "Excel imports detect duplicates and invalid records.",
+      "status": "NOT IMPLEMENTED",
+      "evidence_and_gap": "Controlled financial Excel import with duplicate/invalid-record workflow is not implemented."
+    },
+    {
+      "requirement_id": "SRS-28-09",
+      "source": "SRS v1.2 p.23 \u00a728 case 9",
+      "requirement": "Financial corrections retain history.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Finance correction/reversal rights and accounting policy await ADR-0003."
+    },
+    {
+      "requirement_id": "SRS-28-10",
+      "source": "SRS v1.2 p.23 \u00a728 case 10",
+      "requirement": "Inter-company balances can be reconciled.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Read-only diagnostics do not establish intercompany financial reconciliation."
+    },
+    {
+      "requirement_id": "SRS-28-11",
+      "source": "SRS v1.2 p.23 \u00a728 case 11",
+      "requirement": "Budgets can be compared against actual expenditure.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Native nonzero GL expense/credit query and variance calculations pass in isolated schema; portfolio integration partial."
+    },
+    {
+      "requirement_id": "SRS-28-12",
+      "source": "SRS v1.2 p.23 \u00a728 case 12",
+      "requirement": "Cash forecasts distinguish estimates from actuals.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Opportunity/scenario estimates labeled separately; comprehensive cash forecasting incomplete."
+    },
+    {
+      "requirement_id": "SRS-28-13",
+      "source": "SRS v1.2 p.23 \u00a728 case 13",
+      "requirement": "Approved templates retain version history.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Private revisions exist; authorized template approval/publishing policy remains pending."
+    },
+    {
+      "requirement_id": "SRS-28-14",
+      "source": "SRS v1.2 p.23 \u00a728 case 14",
+      "requirement": "Executed agreements cannot be silently modified.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Private immutable revisions tested; real legally executed lifecycle remains disabled."
+    },
+    {
+      "requirement_id": "SRS-28-15",
+      "source": "SRS v1.2 p.23 \u00a728 case 15",
+      "requirement": "Digital signature evidence is retained.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Mock HMAC receipts and retained hashes verified; approved real provider/signatory workflow absent."
+    },
+    {
+      "requirement_id": "SRS-28-16",
+      "source": "SRS v1.2 p.23 \u00a728 case 16",
+      "requirement": "Compliance reminders are generated.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Synthetic reminder generation is tested; professionally reviewed statutory obligations not approved."
+    },
+    {
+      "requirement_id": "SRS-28-17",
+      "source": "SRS v1.2 p.23 \u00a728 case 17",
+      "requirement": "Overdue tasks and blockers escalate.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Overdue reporting exists; escalation levels/timings require approved policy."
+    },
+    {
+      "requirement_id": "SRS-28-18",
+      "source": "SRS v1.2 p.23 \u00a728 case 18",
+      "requirement": "Customer opportunities are not counted as cash collections.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Weighted opportunities explicitly labeled estimates; booked/invoiced/received integration incomplete."
+    },
+    {
+      "requirement_id": "SRS-28-19",
+      "source": "SRS v1.2 p.23 \u00a728 case 19",
+      "requirement": "Decisions have owners and implementation deadlines.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Meeting owner/Task/deadline foundation exists; full decision register incomplete."
+    },
+    {
+      "requirement_id": "SRS-28-20",
+      "source": "SRS v1.2 p.23 \u00a728 case 20",
+      "requirement": "Vendor purchases follow the approval workflow.",
+      "status": "BLOCKED BY OWNER DECISION",
+      "evidence_and_gap": "Draft comparison and submission denial tested; authorized purchase approvals not activated."
+    },
+    {
+      "requirement_id": "SRS-28-21",
+      "source": "SRS v1.2 p.23 \u00a728 case 21",
+      "requirement": "Critical incidents can be recorded and escalated.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Continuity revision/exercise foundation tested; complete incident/severity/escalation workflow incomplete."
+    },
+    {
+      "requirement_id": "SRS-28-22",
+      "source": "SRS v1.2 p.23 \u00a728 case 22",
+      "requirement": "Data can be backed up and restored.",
+      "status": "IMPLEMENTED AND VERIFIED",
+      "evidence_and_gap": "Current synthetic restore PASS: 34 table snapshots / 37 file hashes, worker, nine module reads, private download denial and post-recreation browser; production DR approval and original removed archive bytes remain unresolved separately."
+    },
+    {
+      "requirement_id": "SRS-28-23",
+      "source": "SRS v1.2 p.23 \u00a728 case 23",
+      "requirement": "Sensitive information is restricted by role.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Deny-by-default subset verified across API/files/reports/jobs; full approved role matrix pending."
+    },
+    {
+      "requirement_id": "SRS-28-24",
+      "source": "SRS v1.2 p.23 \u00a728 case 24",
+      "requirement": "Reports can be exported.",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Authorized CSV/XLSX tested on selected reports; comprehensive financial/legal report suite incomplete."
+    },
+    {
+      "requirement_id": "SRS-28-25",
+      "source": "SRS v1.2 p.23 \u00a728 case 25",
+      "requirement": "Developer maintenance actions are logged. ",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidence_and_gap": "Native record change actors and private backup manifests exist; comprehensive maintenance-action audit incomplete."
+    }
+  ],
+  "v2_module_groups": [
+    {
+      "requirement_id": "V2-M01",
+      "source": {
+        "srs": "2\u00e2\u20ac\u201c3 \u00c2\u00a72\u00e2\u20ac\u201c2.1, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Distinguish verified entities from brands; prove every scoped record resolves to the correct Company",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native Company-linked immutable registry; retained baseline profiles",
+      "remaining": "Verified legal entity facts and owner-reviewed mapping",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Corporate register, CINs, board and ownership",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M02",
+      "source": {
+        "srs": "2\u00e2\u20ac\u201c3 \u00c2\u00a73, 20 \u00c2\u00a725, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Exactly CEO and MD hold Group business authority with visibility across all ventures; deny venture cross-access, restrict HR and log developer maintenance",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Synthetic Access Proposals, expiry records, session regression and review reporting; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
+      "remaining": "Provisioning dry-run, delegation and approved Company grants/revocations",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Named accounts and grants",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M03",
+      "source": {
+        "srs": "3\u00e2\u20ac\u201c5 \u00c2\u00a74, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Open Group users on five-panel Command Centre; drill down consolidated figures; keep critical risks visible and authorize exports",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Twenty Company-scoped counters, Group prototype, deterministic source-audited summary",
+      "remaining": "New cross-module indicators/drill-downs and complete executive requirements",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Health scoring and metric definitions",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M04",
+      "source": {
+        "srs": "5\u00e2\u20ac\u201c6 \u00c2\u00a75",
+        "v2": "19"
+      },
+      "expected_behavior": "Cascade annual through daily priorities, with entity, owner, budget and evidence",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Strategic Goal hierarchy and accountable synthetic owner",
+      "remaining": "Strategic initiatives and full cadence/portfolio coverage",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Goal owners",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M05",
+      "source": {
+        "srs": "6 \u00c2\u00a76",
+        "v2": "19"
+      },
+      "expected_behavior": "Recompute formula and detect missed/exceeded/missing targets with historical evidence",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Append-only measurements, corrections, directional targets, compatible direct-child sum, trend exports",
+      "remaining": "Versioned KPI definitions, approved formula catalog and recursive aggregation policy",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "KPI catalog",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M06",
+      "source": {
+        "srs": "6\u00e2\u20ac\u201c8 \u00c2\u00a77.1\u00e2\u20ac\u201c7.3, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Reject bad and duplicate Excel rows; retain original submitter, period, approval and workbook version; reconcile ledgers and reversals by company; track debt and repayments",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native account inspection and read-only GL; isolated native posting integration; read-only reference diagnostics and native Trial Balance drill-down/nonzero integration",
+      "remaining": "Workbook import validation, reconciliation and full accounting readiness",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Workbook standard, submitter, accounts and finance baseline",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M07",
+      "source": {
+        "srs": "8\u00e2\u20ac\u201c9 \u00c2\u00a77.4\u00e2\u20ac\u201c7.5, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Validate classification, joint approval above threshold, no self-vote, signed instrument, bank proof, posting, repayment and reconciliation",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Draft/Ready for Review funding intake and private evidence; governed actions disabled; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
+      "remaining": "Full disabled approval adapter, repayment and reconciliation workflows",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Thresholds, policy, classification and signatories",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M08",
+      "source": {
+        "srs": "9\u00e2\u20ac\u201c10 \u00c2\u00a78, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Compare approved and revised budgets by company and period to actuals; flag overspend; show scenario forecasts as estimates",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Versioned Cost Center scenarios, forecast/actual diagnostics and exports",
+      "remaining": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Budget limits and forecast methodology",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M09",
+      "source": {
+        "srs": "10 \u00c2\u00a79\u00e2\u20ac\u201c9.1, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Only Aintrix CEO approves and publishes template versions; edits preserve historical versions and legal review evidence",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Private Agreement register, immutable file revisions, renewal reminders",
+      "remaining": "Legal review queues, classification and complete renewal reporting",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Template owner identity and legal review arrangements",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M10",
+      "source": {
+        "srs": "10\u00e2\u20ac\u201c11 \u00c2\u00a710, 23 \u00c2\u00a728",
+        "v2": "19, 33"
+      },
+      "expected_behavior": "Verify authorized signatory, ordered execution, version/hash, final PDF and provider or physical evidence; reject unverifiable execution",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "HMAC-authenticated local mock requests and immutable callback receipts",
+      "remaining": "Provider interface, ordered signers and failure/retry dashboard",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M11",
+      "source": {
+        "srs": "11\u00e2\u20ac\u201c12 \u00c2\u00a711, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Track scoped dependencies and evidence; escalate overdue tasks",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native Project/Task reporting and ToDo assignments",
+      "remaining": "Milestones and comprehensive native dependency lifecycle coverage",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Escalation timings",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M12",
+      "source": {
+        "srs": "12 \u00c2\u00a712, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "Exercise four escalation levels; distinguish risk, blocker and incident",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Risk/blocker register; linked native mitigation Task commands and evidence-preserving reopen",
+      "remaining": "Full mitigation lifecycle edge/concurrency coverage; incidents and escalation policy",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Severity and escalation policy",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M13",
+      "source": {
+        "srs": "12\u00e2\u20ac\u201c13 \u00c2\u00a713, 23 \u00c2\u00a728",
+        "v2": "19"
+      },
+      "expected_behavior": "A lead contributes no collections; trace booked, invoiced and received amounts separately",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native Lead/Opportunity/ToDo reporting, currency-separated expected-closing forecasts and exports; prospective native Lead Version history, event-period/owner filters, source links and CSV/XLSX",
+      "remaining": "Pre-enablement qualification history is unavailable and cannot be reconstructed; full conversion trends and contracted/invoiced/received revenue integration",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Revenue recognition policy",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M14",
+      "source": {
+        "srs": "13\u00e2\u20ac\u201c14 \u00c2\u00a714, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Compare quotations and require relevant approval before commitment; uploaded invoice carries no approval",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native Supplier, draft Material Request/Quotation comparison, vendor review and missing-response reporting; recorded native Version review history, current owner/status links and authorized CSV/XLSX history exports",
+      "remaining": "Qualification history, performance and all draft procurement lifecycle reports",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Procurement authority",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M15",
+      "source": {
+        "srs": "14 \u00c2\u00a715, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Restrict compensation and recruitment records in lists, exports and APIs",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Synthetic Employee/Department reporting and manager validation",
+      "remaining": "Recruitment/onboarding/performance and approved sensitive HR policy",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "HR access rules",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M16",
+      "source": {
+        "srs": "14\u00e2\u20ac\u201c15 \u00c2\u00a716",
+        "v2": "20"
+      },
+      "expected_behavior": "Compare company-linked portfolio budget, milestones, testing, validation and launch",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Native Project completion reporting; no complete product-portfolio model",
+      "remaining": "Product roadmap, validation, launch and investment comparisons",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Product ownership and scope",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M17",
+      "source": {
+        "srs": "15\u00e2\u20ac\u201c16 \u00c2\u00a717, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Generate reminders and overdue escalation from professionally reviewed obligations; retain completion evidence",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Obligation/evidence register and idempotent reminder jobs",
+      "remaining": "Professionally reviewed obligations and complete review history/reporting",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "CA/CS/legal review and compliance owners",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M18",
+      "source": {
+        "srs": "16 \u00c2\u00a718\u00e2\u20ac\u201c18.1, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Capture minutes and approvals; record decision owner, implementation deadline and outcome",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Meeting records, private evidence and native Task references",
+      "remaining": "Agendas/decisions, action dashboard and comprehensive completion history",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Cadence and reviewers",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M19",
+      "source": {
+        "srs": "16\u00e2\u20ac\u201c17 \u00c2\u00a719, 8\u00e2\u20ac\u201c9 \u00c2\u00a77.5",
+        "v2": "20"
+      },
+      "expected_behavior": "Separate request, review, recommendation, approval, joint approval, signing and fund release; test scoped delegation",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "No real authority/delegation activation; policy decisions pending; actual-record governance preview, deny-only adapter and native Company grant/posting safety hooks",
+      "remaining": "Delegation model/dry-run, joint approval policy and business identities",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Delegation, emergency rules and policy criteria",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M20",
+      "source": {
+        "srs": "17\u00e2\u20ac\u201c18 \u00c2\u00a720, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Escalate critical incidents and trace recovery owner, funding, continuity plan and closure evidence",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Continuity record/exercise foundation; immutable explicit plan revisions, successor prevention, recorded exercises, history/exports and effective due-review count",
+      "remaining": "Critical process dependencies, plan versioning and readiness reporting",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Continuity owners",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M21",
+      "source": {
+        "srs": "18 \u00c2\u00a721, 23 \u00c2\u00a728",
+        "v2": "20"
+      },
+      "expected_behavior": "Prevent silent overwrite, log downloads and test authorized archival and export",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Private attachment guards and immutable Agreement revision hashes",
+      "remaining": "Download auditing, retention/holds, archival and complete file access coverage",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Retention, holds and closure handling",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M22",
+      "source": {
+        "srs": "18\u00e2\u20ac\u201c19 \u00c2\u00a722",
+        "v2": "20"
+      },
+      "expected_behavior": "Show source and reasoning; deny prohibited changes and unauthorized data",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Deterministic count-only mock summary, stored snapshot and integrity verifier",
+      "remaining": "Additional authorized summaries and prompt-injection/hallucination evaluation",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Optional launch scope and evaluation",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M23",
+      "source": {
+        "srs": "19\u00e2\u20ac\u201c20 \u00c2\u00a723",
+        "v2": "20"
+      },
+      "expected_behavior": "Compare requested, allocated and used resources and measured return; prohibit automatic bank transfer",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Employee daily capacity windows, overlap detection and historical Department totals; append-only daily allocation correction chains and explicit immutable calendar versions; unknown/zero availability and conflict exports",
+      "remaining": "Recurring calendar rules, approved scheduling/inheritance, expanded person/Department/Company rollups and Command Centre integration.",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Allocation reviewers and outcome metrics",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M24",
+      "source": {
+        "srs": "20\u00e2\u20ac\u201c21 \u00c2\u00a724\u00e2\u20ac\u201c25",
+        "v2": "20, 22"
+      },
+      "expected_behavior": "Check MFA, encryption, backup, revocation, API scope, INR, IST and responsive dashboards; measure suggested 3s and qualified 99.9% targets",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Loopback Docker, private files, PDFKit/Chromium controls and scoped permission regressions",
+      "remaining": "Privileged MFA, production encryption/deployment evidence and independent review",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Stack, private object storage and recovery policy",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    },
+    {
+      "requirement_id": "V2-M25",
+      "source": {
+        "srs": "21\u00e2\u20ac\u201c23 \u00c2\u00a726\u00e2\u20ac\u201c28",
+        "v2": "20, 25"
+      },
+      "expected_behavior": "Run 25 SRS acceptance scenarios, security, signature and restored evidence tests; record Group Authority and venture CEO UAT",
+      "status": "PARTIALLY IMPLEMENTED",
+      "existing": "Bench/browser/security/recovery scripts with recorded subset evidence",
+      "remaining": "Every SRS acceptance scenario, full cross-module regressions and owner UAT",
+      "required_tests_still_missing": "Complete SRS acceptance scenario and applicable integration/negative paths.",
+      "security_boundary": "Server-side Company/resource/action/state authorization; Guest/restricted denial; private evidence; synthetic-only.",
+      "owner_decision": "Authorized UAT sign-off",
+      "evidence": "docs/engineering/autonomous-execution-ledger.md; test-file presence alone is not execution evidence"
+    }
+  ]
+}

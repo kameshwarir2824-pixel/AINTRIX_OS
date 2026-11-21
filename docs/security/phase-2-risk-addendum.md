@@ -1,5 +1,13 @@
 # Phase 2 security risk addendum
 
+## 21 November closure update
+
+Retained backup integrity checks, manifests and the no-cleanup native generator path now pass fixture and actual isolated-rotation tests. Older original archive loss remains a preservation exception; fresh archives of surviving restored data do not recover those bytes. Manifests detect corruption relative to recorded checksums but do not provide independent/WORM tamper evidence against a privileged operator. Production retention/encryption/offsite/recovery objectives remain pending. No existing backup was deleted during this closure execution.
+
+Continuity revisions are immutable through normal lifecycle APIs, with same-Company/Project/critical-process binding, predecessor locking, unique successor constraint and Guest/restricted history/export denial. Prospective Lead audit uses native tracking only in the source; earlier events remain incomplete. New history dialogs passed scoped automated checks and keyboard focus/Escape behavior. Native arbitrary SQL/maintenance trust and comprehensive audit remain open.
+
+Read-only GL diagnostics and native Trial Balance drill-down passed authorized/denied browser paths. Genuine nonzero native Trial Balance and reference checks ran only in the third isolated schema and rolled back. No bank reconciliation, accounting policy or production approval is inferred. Actual Guest/restricted short-worker read jobs were denied. Existing PDFKit restrictions, Chromium containment, disabled MCP and loopback-only publication remain enforced. Historical Critical/High advisory dispositions and final independent review remain unresolved; no new whole-image vulnerability scan or exception approval is claimed.
+
 ## 20 November 2026 report extension
 
 Capacity/calendar scope added immutable parent versions and denial of direct calendar-day mutations, unique correction references, same-Company validation and private File publication protection. Guest/restricted coverage expanded to 16 record types; calendar downloads and Company mismatch were tested. A 33-table/30-file isolated restore plus worker/private-download checks passed. Backup retention handling had a preservation error: native temporary rotation removed older source archives; historical restored DB/files survived and were archived anew. Original archive bytes were not recovered. Current snapshots are retained outside rotation and copied outside Docker, and the wrapper preserves temporary files before native backup. The incident and rollback constraints are recorded in the execution ledger/runbook; do not infer independent security or recovery certification.

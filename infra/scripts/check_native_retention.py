@@ -25,6 +25,19 @@ try:
             backups.delete_temp_backups()
         assert not list(rotating.iterdir())
         assert verify(retained)["files"] == expected["files"]
-    print("PASS installed Frappe temporary rotation deleted only disposable fixtures; retained recovery point intact")
+        from frappe.desk.page.backups.backups import cleanup_old_backups
+        count_rotating = root / "count-limited"
+        count_rotating.mkdir()
+        groups = {}
+        for index in range(3):
+            path = count_rotating / f"synthetic-point-{index}.txt"
+            path.write_text(f"Synthetic count-retention point {index}")
+            groups[str(index)] = [path]
+        count_retained = root / "count-retained"
+        count_expected = preserve(count_rotating, count_retained)
+        cleanup_old_backups(groups, 1)
+        assert len(list(count_rotating.iterdir())) == 1
+        assert verify(count_retained)["files"] == count_expected["files"]
+    print("PASS installed age-based and count-based Frappe rotations removed only temporary fixtures; retained recovery points intact")
 finally:
     frappe.destroy()

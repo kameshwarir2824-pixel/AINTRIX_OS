@@ -3,7 +3,8 @@
   "coverage": "Executable selected closure slices; not a complete atomic SRS audit.",
   "items": [
     {
-      "slice": "BACKUP-PRESERVATION", "requirement_id": "SRS §24–25 / V2 module 24",
+      "slice": "BACKUP-PRESERVATION",
+      "requirement_id": "SRS \u00c2\u00a724\u00e2\u20ac\u201c25 / V2 module 24",
       "existing": "Retained snapshots and restored capacity/calendar checkpoint",
       "missing_behavior": "Explicit non-destructive retention, archive integrity and checksum manifests",
       "required_test": "Fixture rotation/corruption/collision tests; actual native rotation restricted to fixture; surviving archive and external-copy equality",
@@ -14,29 +15,32 @@
       "status": "IMPLEMENTED AND VERIFIED"
     },
     {
-      "slice": "CONTINUITY-REVISIONS", "requirement_id": "SRS §20–21 / V2 modules 20–21",
+      "slice": "CONTINUITY-REVISIONS",
+      "requirement_id": "SRS \u00c2\u00a720\u00e2\u20ac\u201c21 / V2 modules 20\u00e2\u20ac\u201c21",
       "existing": "Continuity Record with owner, dependencies, Project, review and exercise fields; native Version changes",
       "missing_behavior": "Immutable explicit plan revisions, successor prevention and source-linked history/export UI",
       "required_test": "Revision chain, same-Company/identity constraints, immutable originals, duplicate successor denial, browser revision/exercise/history, exports/role denial and distinct-database recovery",
       "security_boundary": "Synthetic Administrator-only source; no business readiness or escalation policy inferred",
       "dependencies": "Additive source-only fields, retained backup, supported migrate and isolated restoration",
-      "completion_evidence": null,
+      "completion_evidence": "Bench/native Desk/API/CSV/XLSX/role denial/dialog Axe and Tab/Escape PASS; distinct restore 34 table snapshots / 37 file hashes; restored metadata, relationships, worker, nine module reads/private downloads and post-recreation browser PASS",
       "owner_approval_required": "No for synthetic version foundation; yes for business continuity policy",
-      "status": "NOT IMPLEMENTED"
+      "status": "IMPLEMENTED AND VERIFIED"
     },
     {
-      "slice": "CRM-QUALIFICATION-AUDIT", "requirement_id": "SRS §13 / V2 module 13; checkpoint CRM history gap",
+      "slice": "CRM-QUALIFICATION-AUDIT",
+      "requirement_id": "SRS \u00c2\u00a713 / V2 module 13; checkpoint CRM history gap",
       "existing": "Native Lead/Opportunity, current qualification status and currency-separated forecasts",
       "missing_behavior": "Prospective native qualification history and source-linked trend reporting; historical events cannot be backfilled",
       "required_test": "Native tracked status change, historical-unavailable label, authorization, report/export/browser and recovery",
       "security_boundary": "Source-only metadata; synthetic leads; no contact; no historical conversion rates inferred",
       "dependencies": "Native property setter/configuration and recovery verification",
-      "completion_evidence": null,
+      "completion_evidence": "Bench/native Desk/API/CSV/XLSX/role denial/dialog Axe and Tab/Escape PASS; distinct restore 34 table snapshots / 37 file hashes; restored metadata, relationships, worker, nine module reads/private downloads and post-recreation browser PASS",
       "owner_approval_required": "No for prospective synthetic audit; yes for governed commercial policy",
-      "status": "NOT IMPLEMENTED"
+      "status": "IMPLEMENTED AND VERIFIED"
     },
     {
-      "slice": "GOVERNED-ACTIVATION", "requirement_id": "SRS §3, §7, §19 / V2 modules 02, 07, 19",
+      "slice": "GOVERNED-ACTIVATION",
+      "requirement_id": "SRS \u00c2\u00a73, \u00c2\u00a77, \u00c2\u00a719 / V2 modules 02, 07, 19",
       "existing": "Proposals/reviews, deny-only execution adapter and native permission guards",
       "missing_behavior": "Authorized business identities, delegation and approved grants/posting/approvals",
       "required_test": "Approved policy and authority-specific acceptance tests before activation",
@@ -45,6 +49,30 @@
       "completion_evidence": "Existing negative API/worker/browser tests; no approval recorded",
       "owner_approval_required": "Yes",
       "status": "BLOCKED BY OWNER DECISION"
+    },
+    {
+      "slice": "READ-ONLY-GL-DIAGNOSTICS",
+      "requirement_id": "SRS \u00a76, \u00a726 / V2 module 06",
+      "existing": "Company accounting readiness and bounded native GL retrieval",
+      "missing_behavior": "Read-only reference/period balance diagnostics and native Trial Balance drill-down",
+      "required_test": "Empty data unknown; real native GL and Trial Balance nonzero values; malformed-reference input; browser/export/API denial and no source postings",
+      "security_boundary": "Source Administrator read-only API; financial test postings only in third verified schema, then rollback",
+      "dependencies": "Installed native GL/Trial Balance; existing synthetic Company configuration",
+      "completion_evidence": "Funding Bench 4/4; integrated native report/CSV/XLSX/role-denial browser PASS; actual native Trial Balance opening 5 + debit 100.10 - credit 20.05 = closing 85.05; zero financial remnants",
+      "owner_approval_required": "No for these read-only synthetic diagnostics; yes for bank/intercompany policy and posting",
+      "status": "IMPLEMENTED AND VERIFIED"
+    },
+    {
+      "slice": "FULL-ATOMIC-REQUIREMENTS-AUDIT",
+      "requirement_id": "SRS \u00a726\u201328 / V2 module 25",
+      "existing": "25 V2 module groups and all 25 original SRS \u00a728 cases have explicit conservative status/evidence/gap rows",
+      "missing_behavior": "Every atomic requirement across SRS \u00a7\u00a71\u201330 and all V2 additions crosschecked with exact individual tests",
+      "required_test": "Complete source decomposition, no omitted clauses, owner UAT and complete per-clause engineering evidence",
+      "security_boundary": "No inferred approval or blanket phase PASS",
+      "dependencies": "Remaining technical functionality and source audit",
+      "completion_evidence": "docs/requirements/closure-audit-2026-11-21.json covers 50 specified rows only",
+      "owner_approval_required": "No for engineering audit; yes for formal UAT",
+      "status": "PARTIALLY IMPLEMENTED"
     }
   ]
 }

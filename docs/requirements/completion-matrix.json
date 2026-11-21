@@ -62,7 +62,7 @@
     {
       "requirement_id": "V2-M01",
       "module": "01 Legal entities",
-      "srs_reference": "2–3 §2–2.1, 23 §28",
+      "srs_reference": "2\u00e2\u20ac\u201c3 \u00c2\u00a72\u00e2\u20ac\u201c2.1, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "2",
       "expected_behavior": "Distinguish verified entities from brands; prove every scoped record resolves to the correct Company",
@@ -85,7 +85,7 @@
     {
       "requirement_id": "V2-M02",
       "module": "02 Roles and access",
-      "srs_reference": "2–3 §3, 20 §25, 23 §28",
+      "srs_reference": "2\u00e2\u20ac\u201c3 \u00c2\u00a73, 20 \u00c2\u00a725, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "3",
       "expected_behavior": "Exactly CEO and MD hold Group business authority with visibility across all ventures; deny venture cross-access, restrict HR and log developer maintenance",
@@ -112,7 +112,7 @@
     {
       "requirement_id": "V2-M03",
       "module": "03 Command Centre",
-      "srs_reference": "3–5 §4, 23 §28",
+      "srs_reference": "3\u00e2\u20ac\u201c5 \u00c2\u00a74, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "10",
       "expected_behavior": "Open Group users on five-panel Command Centre; drill down consolidated figures; keep critical risks visible and authorize exports",
@@ -135,7 +135,7 @@
     {
       "requirement_id": "V2-M04",
       "module": "04 Strategy and goals",
-      "srs_reference": "5–6 §5",
+      "srs_reference": "5\u00e2\u20ac\u201c6 \u00c2\u00a75",
       "v2_reference": "19",
       "phase": "11",
       "expected_behavior": "Cascade annual through daily priorities, with entity, owner, budget and evidence",
@@ -159,7 +159,7 @@
     {
       "requirement_id": "V2-M05",
       "module": "05 KPI management",
-      "srs_reference": "6 §6",
+      "srs_reference": "6 \u00c2\u00a76",
       "v2_reference": "19",
       "phase": "11",
       "expected_behavior": "Recompute formula and detect missed/exceeded/missing targets with historical evidence",
@@ -184,13 +184,13 @@
     {
       "requirement_id": "V2-M06",
       "module": "06 Financial management",
-      "srs_reference": "6–8 §7.1–7.3, 23 §28",
+      "srs_reference": "6\u00e2\u20ac\u201c8 \u00c2\u00a77.1\u00e2\u20ac\u201c7.3, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "5",
       "expected_behavior": "Reject bad and duplicate Excel rows; retain original submitter, period, approval and workbook version; reconcile ledgers and reversals by company; track debt and repayments",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Native account inspection and read-only GL; isolated native posting integration",
+      "existing_implementation": "Native account inspection and read-only GL; isolated native posting integration; read-only reference diagnostics and native Trial Balance drill-down/nonzero integration",
       "missing_functionality": "Workbook import validation, reconciliation and full accounting readiness",
       "existing_tests": [
         "infra/scripts/check_accounting_lab.cjs",
@@ -208,7 +208,7 @@
     {
       "requirement_id": "V2-M07",
       "module": "07 Inter-company funding",
-      "srs_reference": "8–9 §7.4–7.5, 23 §28",
+      "srs_reference": "8\u00e2\u20ac\u201c9 \u00c2\u00a77.4\u00e2\u20ac\u201c7.5, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "9",
       "expected_behavior": "Validate classification, joint approval above threshold, no self-vote, signed instrument, bank proof, posting, repayment and reconciliation",
@@ -234,7 +234,7 @@
     {
       "requirement_id": "V2-M08",
       "module": "08 Budget/forecasting",
-      "srs_reference": "9–10 §8, 23 §28",
+      "srs_reference": "9\u00e2\u20ac\u201c10 \u00c2\u00a78, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "6",
       "expected_behavior": "Compare approved and revised budgets by company and period to actuals; flag overspend; show scenario forecasts as estimates",
@@ -259,7 +259,7 @@
     {
       "requirement_id": "V2-M09",
       "module": "09 Agreement management",
-      "srs_reference": "10 §9–9.1, 23 §28",
+      "srs_reference": "10 \u00c2\u00a79\u00e2\u20ac\u201c9.1, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "7",
       "expected_behavior": "Only Aintrix CEO approves and publishes template versions; edits preserve historical versions and legal review evidence",
@@ -283,7 +283,7 @@
     {
       "requirement_id": "V2-M10",
       "module": "10 Digital signing",
-      "srs_reference": "10–11 §10, 23 §28",
+      "srs_reference": "10\u00e2\u20ac\u201c11 \u00c2\u00a710, 23 \u00c2\u00a728",
       "v2_reference": "19, 33",
       "phase": "8",
       "expected_behavior": "Verify authorized signatory, ordered execution, version/hash, final PDF and provider or physical evidence; reject unverifiable execution",
@@ -306,7 +306,7 @@
     {
       "requirement_id": "V2-M11",
       "module": "11 Task management",
-      "srs_reference": "11–12 §11, 23 §28",
+      "srs_reference": "11\u00e2\u20ac\u201c12 \u00c2\u00a711, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "12",
       "expected_behavior": "Track scoped dependencies and evidence; escalate overdue tasks",
@@ -331,7 +331,7 @@
     {
       "requirement_id": "V2-M12",
       "module": "12 Risk and blockers",
-      "srs_reference": "12 §12, 23 §28",
+      "srs_reference": "12 \u00c2\u00a712, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "12",
       "expected_behavior": "Exercise four escalation levels; distinguish risk, blocker and incident",
@@ -356,14 +356,14 @@
     {
       "requirement_id": "V2-M13",
       "module": "13 CRM/revenue",
-      "srs_reference": "12–13 §13, 23 §28",
+      "srs_reference": "12\u00e2\u20ac\u201c13 \u00c2\u00a713, 23 \u00c2\u00a728",
       "v2_reference": "19",
       "phase": "13",
       "expected_behavior": "A lead contributes no collections; trace booked, invoiced and received amounts separately",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Native Lead/Opportunity/ToDo reporting, currency-separated expected-closing forecasts and exports",
-      "missing_functionality": "Historical qualification events and contracted/invoiced/received revenue integration",
+      "existing_implementation": "Native Lead/Opportunity/ToDo reporting, currency-separated expected-closing forecasts and exports; prospective native Lead Version history, event-period/owner filters, source links and CSV/XLSX",
+      "missing_functionality": "Pre-enablement qualification history is unavailable and cannot be reconstructed; full conversion trends and contracted/invoiced/received revenue integration",
       "existing_tests": [
         "infra/scripts/check_commercial_lab.cjs"
       ],
@@ -379,7 +379,7 @@
     {
       "requirement_id": "V2-M14",
       "module": "14 Vendor procurement",
-      "srs_reference": "13–14 §14, 23 §28",
+      "srs_reference": "13\u00e2\u20ac\u201c14 \u00c2\u00a714, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "13",
       "expected_behavior": "Compare quotations and require relevant approval before commitment; uploaded invoice carries no approval",
@@ -403,7 +403,7 @@
     {
       "requirement_id": "V2-M15",
       "module": "15 HR and leadership",
-      "srs_reference": "14 §15, 23 §28",
+      "srs_reference": "14 \u00c2\u00a715, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "14",
       "expected_behavior": "Restrict compensation and recruitment records in lists, exports and APIs",
@@ -427,7 +427,7 @@
     {
       "requirement_id": "V2-M16",
       "module": "16 Product portfolio",
-      "srs_reference": "14–15 §16",
+      "srs_reference": "14\u00e2\u20ac\u201c15 \u00c2\u00a716",
       "v2_reference": "20",
       "phase": "12",
       "expected_behavior": "Compare company-linked portfolio budget, milestones, testing, validation and launch",
@@ -452,7 +452,7 @@
     {
       "requirement_id": "V2-M17",
       "module": "17 Compliance calendar",
-      "srs_reference": "15–16 §17, 23 §28",
+      "srs_reference": "15\u00e2\u20ac\u201c16 \u00c2\u00a717, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "14",
       "expected_behavior": "Generate reminders and overdue escalation from professionally reviewed obligations; retain completion evidence",
@@ -475,7 +475,7 @@
     {
       "requirement_id": "V2-M18",
       "module": "18 Meetings/decisions",
-      "srs_reference": "16 §18–18.1, 23 §28",
+      "srs_reference": "16 \u00c2\u00a718\u00e2\u20ac\u201c18.1, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "14",
       "expected_behavior": "Capture minutes and approvals; record decision owner, implementation deadline and outcome",
@@ -499,7 +499,7 @@
     {
       "requirement_id": "V2-M19",
       "module": "19 Delegation of authority",
-      "srs_reference": "16–17 §19, 8–9 §7.5",
+      "srs_reference": "16\u00e2\u20ac\u201c17 \u00c2\u00a719, 8\u00e2\u20ac\u201c9 \u00c2\u00a77.5",
       "v2_reference": "20",
       "phase": "3, 9",
       "expected_behavior": "Separate request, review, recommendation, approval, joint approval, signing and fund release; test scoped delegation",
@@ -525,13 +525,13 @@
     {
       "requirement_id": "V2-M20",
       "module": "20 Business continuity",
-      "srs_reference": "17–18 §20, 23 §28",
+      "srs_reference": "17\u00e2\u20ac\u201c18 \u00c2\u00a720, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "14",
       "expected_behavior": "Escalate critical incidents and trace recovery owner, funding, continuity plan and closure evidence",
       "classification": "B",
       "completion_status": "PARTIALLY IMPLEMENTED",
-      "existing_implementation": "Continuity record/exercise foundation",
+      "existing_implementation": "Continuity record/exercise foundation; immutable explicit plan revisions, successor prevention, recorded exercises, history/exports and effective due-review count",
       "missing_functionality": "Critical process dependencies, plan versioning and readiness reporting",
       "existing_tests": [
         "infra/scripts/check_capacity_command.cjs"
@@ -548,7 +548,7 @@
     {
       "requirement_id": "V2-M21",
       "module": "21 Document governance",
-      "srs_reference": "18 §21, 23 §28",
+      "srs_reference": "18 \u00c2\u00a721, 23 \u00c2\u00a728",
       "v2_reference": "20",
       "phase": "7",
       "expected_behavior": "Prevent silent overwrite, log downloads and test authorized archival and export",
@@ -573,7 +573,7 @@
     {
       "requirement_id": "V2-M22",
       "module": "22 AI executive intelligence",
-      "srs_reference": "18–19 §22",
+      "srs_reference": "18\u00e2\u20ac\u201c19 \u00c2\u00a722",
       "v2_reference": "20",
       "phase": "15",
       "expected_behavior": "Show source and reasoning; deny prohibited changes and unauthorized data",
@@ -597,7 +597,7 @@
     {
       "requirement_id": "V2-M23",
       "module": "23 Resource allocation",
-      "srs_reference": "19–20 §23",
+      "srs_reference": "19\u00e2\u20ac\u201c20 \u00c2\u00a723",
       "v2_reference": "20",
       "phase": "14",
       "expected_behavior": "Compare requested, allocated and used resources and measured return; prohibit automatic bank transfer",
@@ -625,7 +625,7 @@
     {
       "requirement_id": "V2-M24",
       "module": "24 Architecture/security",
-      "srs_reference": "20–21 §24–25",
+      "srs_reference": "20\u00e2\u20ac\u201c21 \u00c2\u00a724\u00e2\u20ac\u201c25",
       "v2_reference": "20, 22",
       "phase": "1, 3, 15",
       "expected_behavior": "Check MFA, encryption, backup, revocation, API scope, INR, IST and responsive dashboards; measure suggested 3s and qualified 99.9% targets",
@@ -651,7 +651,7 @@
     {
       "requirement_id": "V2-M25",
       "module": "25 Testing/QA",
-      "srs_reference": "21–23 §26–28",
+      "srs_reference": "21\u00e2\u20ac\u201c23 \u00c2\u00a726\u00e2\u20ac\u201c28",
       "v2_reference": "20, 25",
       "phase": "All, release at 15",
       "expected_behavior": "Run 25 SRS acceptance scenarios, security, signature and restored evidence tests; record Group Authority and venture CEO UAT",

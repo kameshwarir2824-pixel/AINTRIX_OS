@@ -20,6 +20,8 @@ Administrator-only [governance previews](docs/engineering/disabled-governance-bo
 
 The [21 November development checkpoint](docs/engineering/checkpoint-2026-11-21.md) provides the phase 0–15 matrix, executed tests, schema/security/performance/recovery evidence, preservation exception and remaining approvals.
 
+The [requirements closure checkpoint](docs/engineering/engineering-closeout-2026-11-21.md) adds immutable continuity revisions, prospective Lead qualification history and read-only native GL/Trial Balance diagnostics. It records current test/performance/recovery results and the still-partial 50-row source acceptance/module audit. The [backup runbook](docs/operations/backup-restore.md) now documents both native cleanup paths and verified retention outside them. Overall development remains partial; production stays NO-GO.
+
 ## Repository layout
 
 | Path | Contents |
