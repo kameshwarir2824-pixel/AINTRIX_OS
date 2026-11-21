@@ -5,6 +5,27 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, getdate
 
+VALID_RETENTION_CLASSIFICATIONS = {
+    "Permanent Statutory",
+    "7 Years Statutory",
+    "6 Years Contractual",
+    "3 Years Operational",
+    "1 Year Working",
+    "Disposable Lab",
+}
+
+STANDARD_DOCUMENT_CATEGORIES = {
+    "Corporate",
+    "Finance",
+    "HR",
+    "Legal",
+    "Operations",
+    "Product",
+    "Customer",
+    "Vendor",
+    "Compliance",
+}
+
 
 class AintrixAgreement(Document):
     def validate(self):
@@ -12,6 +33,10 @@ class AintrixAgreement(Document):
             frappe.throw(_("Agreements are restricted to the disposable lab."), frappe.PermissionError)
         if not (self.responsible_owner or "").endswith("@example.invalid"):
             frappe.throw(_("Select a synthetic agreement owner."))
+        if not self.retention_classification:
+            self.retention_classification = "7 Years Statutory"
+        if self.retention_classification not in VALID_RETENTION_CLASSIFICATIONS:
+            frappe.throw(_("Select an authorized retention classification."))
         effective, expiry = getdate(self.effective_date), getdate(self.expiry_date)
         if expiry < effective:
             frappe.throw(_("Expiry Date must be on or after Effective Date."))
@@ -31,3 +56,14 @@ class AintrixAgreement(Document):
 
     def on_trash(self):
         frappe.throw(_("Archive agreements to retain their history."))
+
+
+@frappe.whitelist()
+def get_agreement_download_history(agreement):
+    if frappe.local.site != "aintrix-phase2-workflow.localhost" or frappe.session.user != "Administrator":
+        raise frappe.PermissionError
+    from aintrix_os.aintrix_os.doctype.aintrix_agreement_revision.aintrix_agreement_revision import (
+        get_download_history,
+    )
+    return get_download_history(agreement=agreement)
+

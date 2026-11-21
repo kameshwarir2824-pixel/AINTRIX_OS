@@ -12,6 +12,7 @@
     "company",
     "responsible_owner",
     "counterparty",
+    "retention_classification",
     "effective_date",
     "expiry_date",
     "renewal_date",
@@ -61,6 +62,16 @@
       "label": "Synthetic Counterparty Reference",
       "fieldtype": "Data",
       "reqd": 1
+    },
+    {
+      "fieldname": "retention_classification",
+      "label": "Retention Classification",
+      "fieldtype": "Select",
+      "options": "Permanent Statutory\n7 Years Statutory\n6 Years Contractual\n3 Years Operational\n1 Year Working\nDisposable Lab",
+      "default": "7 Years Statutory",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
     },
     {
       "fieldname": "effective_date",

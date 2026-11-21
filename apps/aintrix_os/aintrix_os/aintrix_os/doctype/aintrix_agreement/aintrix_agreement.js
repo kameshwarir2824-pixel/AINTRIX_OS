@@ -6,6 +6,35 @@ frappe.ui.form.on('Aintrix Agreement', {
         const type = 'Aintrix Agreement Revision';
         const agreement = frm.doc.name;
         frm.add_custom_button(__('Revision History'), () => frappe.set_route('List', type, { agreement }));
+        frm.add_custom_button(__('Download History'), async () => {
+            const res = await frappe.call({
+                method: 'aintrix_os.aintrix_os.doctype.aintrix_agreement.aintrix_agreement.get_agreement_download_history',
+                args: { agreement },
+            });
+            const records = res.message || [];
+            const d = new frappe.ui.Dialog({
+                title: __('Agreement Download History'),
+                fields: [
+                    {
+                        fieldname: 'history_html',
+                        fieldtype: 'HTML',
+                    },
+                ],
+            });
+            let html = '<div class="table-responsive"><table class="table table-bordered table-sm"><thead><tr><th>' +
+                __('Revision') + '</th><th>' + __('User') + '</th><th>' + __('Timestamp') + '</th><th>' +
+                __('File') + '</th><th>' + __('SHA-256') + '</th></tr></thead><tbody>';
+            if (records.length === 0) {
+                html += '<tr><td colspan="5" class="text-muted text-center">' + __('No downloads recorded.') + '</td></tr>';
+            } else {
+                for (const r of records) {
+                    html += `<tr><td>Rev ${r.version_number || 1}</td><td>${frappe.utils.escape_html(r.user)}</td><td>${r.timestamp}</td><td>${frappe.utils.escape_html(r.file)}</td><td><small><code>${(r.integrity_sha256 || '').substring(0, 16)}...</code></small></td></tr>`;
+                }
+            }
+            html += '</tbody></table></div>';
+            d.fields_dict.history_html.$wrapper.html(html);
+            d.show();
+        });
         try {
             const rows = await frappe.db.get_list(type, {
                 filters: { agreement }, fields: ['name', 'version_number'], order_by: 'version_number desc', limit: 1,

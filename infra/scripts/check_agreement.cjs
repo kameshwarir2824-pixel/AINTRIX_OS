@@ -3,6 +3,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const base = 'http://127.0.0.1:18088';
 const type = 'Aintrix Agreement';
@@ -17,9 +18,12 @@ async function login(page, usr, file) {
 async function check() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
-        const admin = await browser.newPage();
-        const restricted = await browser.newPage();
-        const guest = await browser.newPage();
+        const adminContext = await browser.newContext();
+        const restrictedContext = await browser.newContext();
+        const guestContext = await browser.newContext();
+        const admin = await adminContext.newPage();
+        const restricted = await restrictedContext.newPage();
+        const guest = await guestContext.newPage();
         await login(admin, 'Administrator', 'workflow-admin');
         await admin.goto(base + '/desk');
         await admin.waitForFunction(() => window.frappe?.boot);
@@ -41,6 +45,7 @@ async function check() {
         assert.equal(created.status(), 200);
         const saved = (await created.json()).data;
         const name = saved.name;
+        assert.equal(saved.retention_classification, '7 Years Statutory');
         assert.equal(saved.notice_due_date, '2026-12-22');
         assert.equal((await admin.request.post(resource, { headers, data: { ...draft, notice_days: -1 } })).status(), 417);
         await admin.evaluate(([type, name]) => frappe.set_route('Form', type, name), [type, name]);
@@ -104,8 +109,34 @@ async function check() {
         const second = submissions.find(response => response.ok());
         const latest = (await second.json()).data;
         assert.equal(latest.version_number, 2);
+        assert.equal(latest.retention_classification, '7 Years Statutory');
+
+        const recordDl = base + '/api/method/aintrix_os.aintrix_os.doctype.aintrix_agreement_revision.aintrix_agreement_revision.record_revision_download';
+        const dlRes = await admin.request.post(recordDl, { headers, data: { revision_name: latest.name } });
+        assert.equal(dlRes.status(), 200);
+        const dlData = await dlRes.json();
+        assert.equal(dlData.message.status, 'recorded');
+        assert.equal(dlData.message.entry.user, 'Administrator');
+
+        const getDlHist = base + '/api/method/aintrix_os.aintrix_os.doctype.aintrix_agreement_revision.aintrix_agreement_revision.get_download_history?' + new URLSearchParams({ agreement: name });
+        const histRes = await admin.request.get(getDlHist);
+        assert.equal(histRes.status(), 200);
+        const histData = (await histRes.json()).message;
+        assert.equal(histData.length, 1);
+        assert.equal(histData[0].user, 'Administrator');
+        assert.equal(histData[0].version_number, 2);
+
         await admin.reload();
         await admin.getByRole('button', { name: 'Current Revision 2', exact: true }).waitFor();
+        await admin.getByRole('button', { name: 'Download History', exact: true }).click();
+        await admin.locator('.modal-title:has-text("Agreement Download History")').waitFor();
+        await admin.locator('.modal-body:has-text("Rev 2")').waitFor();
+        const modalAxe = await new AxeBuilder({ page: admin })
+            .include('.modal-dialog')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+        assert.deepEqual(modalAxe.violations.map(row => row.id), []);
+        await admin.locator('.modal:visible .btn-modal-close').click();
 
         const search = base + '/api/method/frappe.desk.search.search_link?' + new URLSearchParams({
             doctype: type, txt: name,
@@ -124,9 +155,11 @@ async function check() {
         for (const actor of [restricted, guest]) {
             for (const route of [resource, resource + '/' + name, fileMetadata, base + file.file_url,
                 exportRoute, pdfRoute, revisions, revisions + '/' + latest.name,
+                getDlHist,
                 base + '/api/resource/Aintrix%20Renewal%20Reminder']) {
                 assert.equal((await actor.request.get(route)).status(), 403, route);
             }
+            assert.equal((await actor.request.post(recordDl, { data: { revision_name: latest.name } })).status(), 403);
             const lookup = await actor.request.get(search);
             assert.ok(lookup.status() === 403 || (lookup.ok() && !(await lookup.text()).includes(name)));
         }
@@ -151,6 +184,7 @@ async function check() {
         console.log('PASS agreement history, renewal queues, private attachment, search/export and access denial');
     } finally {
         await browser.close();
+        process.exit(0);
     }
 }
 

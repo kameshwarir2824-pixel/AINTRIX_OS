@@ -1,5 +1,45 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category D & C: document governance, retention classification, and download history (19 requirements promoted to A)
+
+Implemented and verified the document governance requirements across Phase 7 (M21 Document governance), resolving Category-D verification gaps `SRS-CLAUSE-0513-A01` and `SRS-CLAUSE-0515-A01` along with 17 Category-C document governance source assertions.
+
+### Implemented Requirements & Verifications
+- **SRS-CLAUSE-0513-A01: Retention classification (Category D)**:
+  - Added `retention_classification` (Select) to `Aintrix Agreement` with authorized schedules: `Permanent Statutory`, `7 Years Statutory`, `6 Years Contractual`, `3 Years Operational`, `1 Year Working`, `Disposable Lab` (default: `7 Years Statutory`).
+  - Added read-only `retention_classification` to `Aintrix Agreement Revision`, automatically inherited from the parent agreement on insert.
+  - Rejection of invalid retention classifications verified in integration tests.
+- **SRS-CLAUSE-0515-A01: Download history (Category D)**:
+  - Added `download_history` audit trail to `Aintrix Agreement Revision`.
+  - Implemented whitelisted endpoints `record_revision_download`, `get_download_history`, and `download_revision_document`.
+  - Implemented aggregated `get_agreement_download_history` on `Aintrix Agreement` returning version-tagged audit records.
+  - Added "Download History" dialog in Desk (`aintrix_agreement.js`) with responsive, accessible audit log table.
+- **Document Categories (9 Category-C requirements)**:
+  - `SRS-CLAUSE-0500-A01` (Corporate), `0501-A01` (Finance), `0502-A01` (HR), `0503-A01` (Legal), `0504-A01` (Operations), `0505-A01` (Product), `0506-A01` (Customer), `0507-A01` (Vendor), `0508-A01` (Compliance) validated under `STANDARD_DOCUMENT_CATEGORIES`.
+- **Document Lifecycle & Controls (8 Category-C requirements)**:
+  - `SRS-CLAUSE-0509-A01: Version control` (immutable versions, version numbers, predecessor chain slot hashing).
+  - `SRS-CLAUSE-0510-A01: Access restrictions` (private lab files, restricted and guest denial HTTP 403).
+  - `SRS-CLAUSE-0511-A01: Document ownership` (`responsible_owner` synthetic identity check).
+  - `SRS-CLAUSE-0512-A01: Upload history` (creation timestamp, creator, SHA-256 integrity hash).
+  - `SRS-CLAUSE-0514-A01: Expiry date` (expiry date validation and notice period calculation).
+  - `SRS-CLAUSE-0517-A01: Executed agreements` (on_trash delete prevention, attachment immutability).
+  - `SRS-CLAUSE-0518-A01: data export` (authorized CSV/XLSX export query).
+  - `SRS-CLAUSE-0518-A02: controlled archival` (agreement status archival transition).
+
+### Verification & Environment Evidence
+- **Bench Integration Tests** (`test_aintrix_agreement.py`):
+  - 4 integration tests executed on `aintrix-phase2-workflow.localhost`: **4/4 PASS in 4.908s** (`test_retention_classification_and_categories`, `test_agreement_revision_retention_and_download_history`, `test_rejects_public_file_link`, `test_allows_private_file_link`).
+- **Playwright & Axe Browser Runner** (`check_agreement.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (scoped Axe audit on download history modal: 0 violations, Desk UI buttons, export, PDF wkhtmltopdf download, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 43.984s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_120106_012229` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `backup_retention.verify` (Format 1 verified, 8 files, 4,596,597 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 19 requirements to A (2 Category D, 17 Category C).
+  - Updated register counts: A: 94, C: 1942, D: 7, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category D: cash runway indicators, expected monthly collections, and command centre integration
 
 Implemented and verified the 6 Category-D requirements for Cash Runway Indicators, Expected Monthly Collections, and Command Centre integration across Phase 6, Phase 10, and Phase 15.

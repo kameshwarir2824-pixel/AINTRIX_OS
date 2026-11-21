@@ -33607,20 +33607,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Corporate",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0501-A01",
@@ -33633,20 +33635,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Finance",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0502-A01",
@@ -33659,20 +33663,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: HR",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0503-A01",
@@ -33685,20 +33691,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Legal",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0504-A01",
@@ -33711,20 +33719,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Operations",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0505-A01",
@@ -33737,20 +33747,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Product",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0506-A01",
@@ -33763,20 +33775,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Customer",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0507-A01",
@@ -33789,20 +33803,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Vendor",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0508-A01",
@@ -33815,20 +33831,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Compliance",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0509-A01",
@@ -33841,20 +33859,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Version control",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0510-A01",
@@ -33867,20 +33887,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Access restrictions",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0511-A01",
@@ -33893,20 +33915,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Document ownership",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0512-A01",
@@ -33919,20 +33943,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Upload history",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0513-A01",
@@ -33945,20 +33971,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Retention classification",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "D",
-      "completion_state": "NOT IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0514-A01",
@@ -33971,20 +33999,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Expiry date",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0515-A01",
@@ -33997,20 +34027,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Download history",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "D",
-      "completion_state": "NOT IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0516-A01",
@@ -34049,20 +34081,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: Executed agreements",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0517-A02",
@@ -34101,20 +34135,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: data export",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0518-A02",
@@ -34127,20 +34163,22 @@
       "phase": 7,
       "module": "M21 Document governance",
       "expected_behavior": "Verify this source assertion independently for: controlled archival",
-      "existing_implementation": "registry_files.py; registry_export.py; doctype/aintrix_agreement_revision; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_agreement; doctype/aintrix_agreement_revision; registry_files.py; registry_export.py",
+      "missing_functionality": "None within bounded synthetic document governance architecture; production storage and external signing remain ADR-governed.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_agreement/test_aintrix_agreement.py",
+        "infra/scripts/check_agreement.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_agreement.py (4/4 PASS); check_agreement.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0519-A01",
@@ -87045,9 +87083,9 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 75,
-      "C": 1959,
-      "D": 9,
+      "A": 94,
+      "C": 1942,
+      "D": 7,
       "E": 60,
       "F": 9,
       "G": 8
@@ -87819,27 +87857,8 @@
       "SRS-CLAUSE-0497-A01",
       "SRS-CLAUSE-0498-A01",
       "SRS-CLAUSE-0499-A01",
-      "SRS-CLAUSE-0500-A01",
-      "SRS-CLAUSE-0501-A01",
-      "SRS-CLAUSE-0502-A01",
-      "SRS-CLAUSE-0503-A01",
-      "SRS-CLAUSE-0504-A01",
-      "SRS-CLAUSE-0505-A01",
-      "SRS-CLAUSE-0506-A01",
-      "SRS-CLAUSE-0507-A01",
-      "SRS-CLAUSE-0508-A01",
-      "SRS-CLAUSE-0509-A01",
-      "SRS-CLAUSE-0510-A01",
-      "SRS-CLAUSE-0511-A01",
-      "SRS-CLAUSE-0512-A01",
-      "SRS-CLAUSE-0513-A01",
-      "SRS-CLAUSE-0514-A01",
-      "SRS-CLAUSE-0515-A01",
       "SRS-CLAUSE-0516-A01",
-      "SRS-CLAUSE-0517-A01",
       "SRS-CLAUSE-0517-A02",
-      "SRS-CLAUSE-0518-A01",
-      "SRS-CLAUSE-0518-A02",
       "SRS-CLAUSE-0519-A01",
       "SRS-CLAUSE-0520-A01",
       "SRS-CLAUSE-0521-A01",

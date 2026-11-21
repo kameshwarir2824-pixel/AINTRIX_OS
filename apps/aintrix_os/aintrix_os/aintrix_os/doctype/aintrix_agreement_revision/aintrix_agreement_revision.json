@@ -10,8 +10,10 @@
     "reason",
     "previous_revision",
     "version_number",
+    "retention_classification",
     "integrity_sha256",
-    "chain_slot"
+    "chain_slot",
+    "download_history"
   ],
   "sort_field": "creation",
   "sort_order": "DESC",
@@ -54,6 +56,13 @@
       "read_only": 1
     },
     {
+      "fieldname": "retention_classification",
+      "label": "Retention Classification",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
       "fieldname": "integrity_sha256",
       "label": "SHA-256",
       "fieldtype": "Data",
@@ -66,6 +75,13 @@
       "read_only": 1,
       "unique": 1,
       "hidden": 1
+    },
+    {
+      "fieldname": "download_history",
+      "label": "Download History",
+      "fieldtype": "Long Text",
+      "read_only": 1,
+      "default": "[]"
     }
   ]
 }
