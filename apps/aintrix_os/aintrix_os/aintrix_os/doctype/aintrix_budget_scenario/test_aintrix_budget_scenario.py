@@ -1,21 +1,41 @@
+import json
+from decimal import Decimal
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection import compare
-from aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection import get_versions
+from aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection import (
+    compare,
+    get_versions,
+    get_cash_projections,
+    create_cash_scenario,
+)
 
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Cost Center", "Currency", "Aintrix Budget Scenario"]
 
 
 class TestAintrixBudgetScenario(IntegrationTestCase):
+    def setUp(self):
+        super().setUp()
+        frappe.set_user("Administrator")
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+        super().tearDown()
+
     def test_estimate_variance_writes_no_ledger_entries(self):
         frappe.set_user("Administrator")
         company = "Workflow Test Venture"
         before = frappe.db.count("GL Entry", {"company": company})
         scenario = frappe.get_doc(
-            doctype="Aintrix Budget Scenario", title="Synthetic budget test", company=company,
-            cost_center="Main - WTV", period_start="2099-06-01", period_end="2099-06-30",
-            budget_amount=100.15, forecast_amount=100.25, notes="Synthetic assumptions",
+            doctype="Aintrix Budget Scenario",
+            title="Synthetic budget test",
+            company=company,
+            cost_center="Main - WTV",
+            period_start="2099-06-01",
+            period_end="2099-06-30",
+            budget_amount=100.15,
+            forecast_amount=100.25,
+            notes="Synthetic assumptions",
         ).insert()
         self.assertEqual(scenario.reload().forecast_variance, 0.1)
         row = next(row for row in compare(company, "2099-06-01", "2099-06-30") if row.name == scenario.name)
@@ -27,10 +47,19 @@ class TestAintrixBudgetScenario(IntegrationTestCase):
     def test_version_comparison_preserves_zero_and_negative_changes(self):
         frappe.set_user("Administrator")
         company = "Workflow Test Venture"
-        values = dict(doctype="Aintrix Budget Scenario", title="Synthetic revision report", company=company,
-            cost_center="Main - WTV", period_start="2098-06-01", period_end="2098-06-30", notes="Synthetic assumptions")
+        values = dict(
+            doctype="Aintrix Budget Scenario",
+            title="Synthetic revision report",
+            company=company,
+            cost_center="Main - WTV",
+            period_start="2098-06-01",
+            period_end="2098-06-30",
+            notes="Synthetic assumptions",
+        )
         original = frappe.get_doc({**values, "budget_amount": 0, "forecast_amount": 100.10}).insert()
-        updated = frappe.get_doc({**values, "previous_scenario": original.name, "budget_amount": 50.05, "forecast_amount": 80.05}).insert()
+        updated = frappe.get_doc(
+            {**values, "previous_scenario": original.name, "budget_amount": 50.05, "forecast_amount": 80.05}
+        ).insert()
         rows = get_versions(company, "2098-06-01", "2098-06-30")
         first, second = [next(row for row in rows if row.name == name) for name in (original.name, updated.name)]
         self.assertFalse(first.is_latest)
@@ -41,11 +70,414 @@ class TestAintrixBudgetScenario(IntegrationTestCase):
         self.assertEqual(str(second.forecast_change), "-20.05")
         self.assertIsNone(second.budget_change_percent)
         self.assertEqual(original.reload().forecast_amount, 100.10)
-        other = frappe.get_list("Cost Center", filters={"company": ["!=", company], "is_group": 0}, pluck="name", limit=1)[0]
+        other = frappe.get_list(
+            "Cost Center", filters={"company": ["!=", company], "is_group": 0}, pluck="name", limit=1
+        )[0]
         with self.assertRaises(frappe.ValidationError):
             get_versions(company, "2098-06-01", "2098-06-30", other)
         for user in ("Guest", "phase2-workflow-restricted@example.invalid"):
             frappe.set_user(user)
             with self.assertRaises(frappe.PermissionError):
                 get_versions(company, "2098-06-01", "2098-06-30")
+        frappe.set_user("Administrator")
+
+    def test_cash_projections_explicit_opening_and_calculations(self):
+        """EXEC-05-006: Explicit opening cash and scheduled movements calculate exact closing cash."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        before_gl = frappe.db.count("GL Entry", {"company": company})
+
+        movements = [
+            {
+                "movement_type": "Inflow",
+                "category": "Customer collections",
+                "movement_date": "2097-01-15",
+                "amount": "50000.00",
+                "description": "Expected venture collections",
+                "source_reference": "CRM-FORECAST-01",
+            },
+            {
+                "movement_type": "Inflow",
+                "category": "Expected funding requirements",
+                "movement_date": "2097-01-20",
+                "amount": "25000.00",
+                "description": "Bridge tranche injection",
+                "source_reference": "FUND-REQ-02",
+            },
+            {
+                "movement_type": "Outflow",
+                "category": "Upcoming payroll",
+                "movement_date": "2097-01-25",
+                "amount": "30000.00",
+                "description": "Monthly engineering payroll",
+                "source_reference": "PAY-SCHED-01",
+            },
+            {
+                "movement_type": "Outflow",
+                "category": "Fixed operating costs",
+                "movement_date": "2097-01-28",
+                "amount": "15000.00",
+                "description": "Cloud hosting and facility costs",
+                "source_reference": "OPS-OBLIG-01",
+            },
+            {
+                "movement_type": "Outflow",
+                "category": "Debt repayments",
+                "movement_date": "2097-01-30",
+                "amount": "10000.00",
+                "description": "Equipment term loan repayment",
+                "source_reference": "LOAN-REPAY-01",
+            },
+        ]
+
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Q1 Expected Cash Flow",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-01-01",
+            period_end="2097-01-31",
+            opening_cash_known=1,
+            opening_cash=10000.00,
+            cash_movements=json.dumps(movements),
+            notes="Base case Q1 assumptions with verified categories",
+            budget_amount=55000.00,
+            forecast_amount=55000.00,
+        ).insert()
+
+        self.assertEqual(scenario.currency, "INR")
+        self.assertEqual(scenario.opening_cash_known, 1)
+        self.assertEqual(float(scenario.opening_cash), 10000.00)
+        # Expected: Inflows = 75000.00, Outflows = 55000.00, Net = 20000.00, Closing = 30000.00
+        self.assertEqual(float(scenario.projected_inflows), 75000.00)
+        self.assertEqual(float(scenario.projected_outflows), 55000.00)
+        self.assertEqual(float(scenario.projected_net_cash), 20000.00)
+        self.assertEqual(scenario.closing_cash_known, 1)
+        self.assertEqual(float(scenario.projected_closing_cash), 30000.00)
+
+        # Snapshot check
+        snapshot = json.loads(scenario.cash_calculation_snapshot)
+        self.assertEqual(snapshot["scenario_type"], "Expected")
+        self.assertEqual(snapshot["movement_count"], 5)
+        self.assertTrue(snapshot["is_synthetic_estimate"])
+        self.assertFalse(snapshot["posted_ledger_entries_created"])
+
+        # Ensure no GL or posted entries created
+        self.assertEqual(frappe.db.count("GL Entry", {"company": company}), before_gl)
+
+    def test_unknown_opening_cash_keeps_closing_cash_unknown(self):
+        """EXEC-05-006: Unknown opening cash must NOT default to 0; projected closing cash remains UNKNOWN."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        movements = [
+            {
+                "movement_type": "Inflow",
+                "category": "Customer collections",
+                "movement_date": "2097-02-10",
+                "amount": "12000.00",
+                "description": "Collections without known opening balance",
+            },
+            {
+                "movement_type": "Outflow",
+                "category": "Upcoming payroll",
+                "movement_date": "2097-02-20",
+                "amount": "8000.00",
+                "description": "Payroll outflow",
+            },
+        ]
+
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Q1 Unknown Opening Cash Scenario",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-02-01",
+            period_end="2097-02-28",
+            opening_cash_known=0,
+            opening_cash=None,
+            cash_movements=json.dumps(movements),
+            notes="Explicitly missing opening cash",
+            budget_amount=8000.00,
+            forecast_amount=8000.00,
+        ).insert()
+
+        self.assertEqual(scenario.opening_cash_known, 0)
+        self.assertIsNone(scenario.opening_cash)
+        self.assertEqual(float(scenario.projected_inflows), 12000.00)
+        self.assertEqual(float(scenario.projected_outflows), 8000.00)
+        self.assertEqual(float(scenario.projected_net_cash), 4000.00)
+        # Closing cash must be UNKNOWN
+        self.assertEqual(scenario.closing_cash_known, 0)
+        self.assertIsNone(scenario.projected_closing_cash)
+
+    def test_explicit_zero_opening_cash_distinct_from_unknown(self):
+        """EXEC-05-006: Explicit zero opening cash is known, and allows determining closing cash."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        movements = [
+            {
+                "movement_type": "Inflow",
+                "category": "Expected funding requirements",
+                "movement_date": "2097-03-05",
+                "amount": "5000.00",
+                "description": "Initial capitalization",
+            },
+            {
+                "movement_type": "Outflow",
+                "category": "Fixed operating costs",
+                "movement_date": "2097-03-10",
+                "amount": "2000.00",
+                "description": "Initial setup expenses",
+            },
+        ]
+
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Zero Opening Balance Scenario",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Best-case",
+            period_start="2097-03-01",
+            period_end="2097-03-31",
+            opening_cash_known=1,
+            opening_cash=0.00,
+            cash_movements=json.dumps(movements),
+            notes="Zero cash at inception",
+            budget_amount=2000.00,
+            forecast_amount=2000.00,
+        ).insert()
+
+        self.assertEqual(scenario.opening_cash_known, 1)
+        self.assertEqual(float(scenario.opening_cash), 0.00)
+        self.assertEqual(scenario.closing_cash_known, 1)
+        self.assertEqual(float(scenario.projected_closing_cash), 3000.00)
+
+    def test_negative_projected_cash_preserved(self):
+        """EXEC-05-006: Valid negative projected cash (cash deficit/burn) is preserved, not rejected or zeroed."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        movements = [
+            {
+                "movement_type": "Outflow",
+                "category": "Upcoming payroll",
+                "movement_date": "2097-04-15",
+                "amount": "25000.00",
+                "description": "High payroll burn",
+            }
+        ]
+
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Deficit Scenario",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Worst-case",
+            period_start="2097-04-01",
+            period_end="2097-04-30",
+            opening_cash_known=1,
+            opening_cash=5000.00,
+            cash_movements=json.dumps(movements),
+            notes="Cash burn exceeds opening cash",
+            budget_amount=25000.00,
+            forecast_amount=25000.00,
+        ).insert()
+
+        self.assertEqual(float(scenario.projected_net_cash), -25000.00)
+        self.assertEqual(scenario.closing_cash_known, 1)
+        self.assertEqual(float(scenario.projected_closing_cash), -20000.00)
+
+    def test_movement_validation_rejects_out_of_bounds_date_and_negative_amount(self):
+        """EXEC-05-006: Rejects movement dates outside period and negative/non-numeric amounts."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        # Out-of-bounds date
+        bad_date_movements = [
+            {
+                "movement_type": "Inflow",
+                "category": "Customer collections",
+                "movement_date": "2097-06-01",  # outside 2097-05-01 to 2097-05-31
+                "amount": "1000.00",
+                "description": "Late date",
+            }
+        ]
+        with self.assertRaises(frappe.ValidationError):
+            frappe.get_doc(
+                doctype="Aintrix Budget Scenario",
+                title="Bad Date Scenario",
+                company=company,
+                cost_center="Main - WTV",
+                period_start="2097-05-01",
+                period_end="2097-05-31",
+                cash_movements=json.dumps(bad_date_movements),
+                notes="Assumptions",
+                budget_amount=0,
+                forecast_amount=0,
+            ).insert()
+
+        # Negative amount
+        bad_amt_movements = [
+            {
+                "movement_type": "Inflow",
+                "category": "Customer collections",
+                "movement_date": "2097-05-15",
+                "amount": "-500.00",
+                "description": "Negative amount",
+            }
+        ]
+        with self.assertRaises(frappe.ValidationError):
+            frappe.get_doc(
+                doctype="Aintrix Budget Scenario",
+                title="Bad Amount Scenario",
+                company=company,
+                cost_center="Main - WTV",
+                period_start="2097-05-01",
+                period_end="2097-05-31",
+                cash_movements=json.dumps(bad_amt_movements),
+                notes="Assumptions",
+                budget_amount=0,
+                forecast_amount=0,
+            ).insert()
+
+    def test_scenario_versioning_and_chain_slot(self):
+        """EXEC-05-006: Revisions create auditable successor versions with immutable history."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        v1 = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Q3 Cash Flow Planning",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-07-01",
+            period_end="2097-07-31",
+            opening_cash_known=1,
+            opening_cash=15000.00,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Customer collections", "movement_date": "2097-07-15", "amount": "20000.00", "description": "Collections"}
+            ]),
+            notes="Initial Q3 estimate",
+            budget_amount=10000.00,
+            forecast_amount=10000.00,
+        ).insert()
+
+        self.assertEqual(v1.version_number, 1)
+        self.assertEqual(float(v1.projected_closing_cash), 35000.00)
+
+        # Immutability check
+        with self.assertRaises(frappe.ValidationError):
+            frappe.db.set_value("Aintrix Budget Scenario", v1.name, "opening_cash", 99999)
+            v1.reload().save()
+
+        # Create version 2 with updated assumptions
+        v2 = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Q3 Cash Flow Planning",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-07-01",
+            period_end="2097-07-31",
+            previous_scenario=v1.name,
+            opening_cash_known=1,
+            opening_cash=15000.00,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Customer collections", "movement_date": "2097-07-15", "amount": "25000.00", "description": "Revised collections"},
+                {"movement_type": "Outflow", "category": "Upcoming payroll", "movement_date": "2097-07-28", "amount": "12000.00", "description": "Payroll"}
+            ]),
+            notes="Revised with higher revenue and payroll",
+            budget_amount=10000.00,
+            forecast_amount=12000.00,
+        ).insert()
+
+        self.assertEqual(v2.version_number, 2)
+        # 15000 + 25000 - 12000 = 28000
+        self.assertEqual(float(v2.projected_closing_cash), 28000.00)
+        self.assertEqual(v2.previous_scenario, v1.name)
+
+        # Check get_cash_projections reports v2 as latest and v1 as superseded
+        projections = get_cash_projections(company, "2097-07-01", "2097-07-31")
+        v1_row = next(r for r in projections if r.name == v1.name)
+        v2_row = next(r for r in projections if r.name == v2.name)
+        self.assertFalse(v1_row.is_latest)
+        self.assertTrue(v2_row.is_latest)
+
+    def test_multiperiod_carry_forward(self):
+        """EXEC-05-006: Multi-period cash roll forward carries closing balance only when determined."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+
+        # Month 1: Known opening 10000, Inflow 5000 -> Closing 15000
+        m1 = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Month 1",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-08-01",
+            period_end="2097-08-31",
+            opening_cash_known=1,
+            opening_cash=10000.00,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Customer collections", "movement_date": "2097-08-10", "amount": "5000.00", "description": "M1 sales"}
+            ]),
+            notes="Month 1 base",
+            budget_amount=0,
+            forecast_amount=0,
+        ).insert()
+        self.assertEqual(float(m1.projected_closing_cash), 15000.00)
+
+        # Month 2: Unknown opening cash, Inflow 2000 -> Standalone closing cash is UNKNOWN
+        m2 = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Month 2",
+            company=company,
+            cost_center="Main - WTV",
+            scenario_type="Expected",
+            period_start="2097-09-01",
+            period_end="2097-09-30",
+            opening_cash_known=0,
+            opening_cash=None,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Customer collections", "movement_date": "2097-09-10", "amount": "2000.00", "description": "M2 sales"}
+            ]),
+            notes="Month 2 without explicit opening",
+            budget_amount=0,
+            forecast_amount=0,
+        ).insert()
+        self.assertIsNone(m2.projected_closing_cash)
+
+        # Query reporting multi-period
+        projections = get_cash_projections(company, "2097-08-01", "2097-09-30")
+        m2_report = next(r for r in projections if r.name == m2.name)
+        self.assertTrue(m2_report.carry_forward_available)
+        self.assertEqual(m2_report.preceding_scenario, m1.name)
+        self.assertEqual(float(m2_report.carried_opening_cash), 15000.00)
+        # Carried closing = 15000 + 2000 = 17000
+        self.assertEqual(float(m2_report.carried_projected_closing_cash), 17000.00)
+
+    def test_cash_scenario_authorization_boundaries(self):
+        """EXEC-05-006: Non-administrator and guest cannot view or create cash projection scenarios."""
+        company = "Workflow Test Venture"
+        filters = {"company": company, "from_date": "2097-01-01", "to_date": "2097-12-31"}
+
+        for user in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(user)
+            with self.assertRaises(frappe.PermissionError):
+                get_cash_projections(**filters)
+            with self.assertRaises(frappe.PermissionError):
+                create_cash_scenario(
+                    company=company,
+                    title="Unauthorized Scenario",
+                    cost_center="Main - WTV",
+                    period_start="2097-01-01",
+                    period_end="2097-01-31",
+                    notes="Unauthorized",
+                )
         frappe.set_user("Administrator")

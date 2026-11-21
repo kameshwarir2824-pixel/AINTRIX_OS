@@ -9,12 +9,22 @@
     "title",
     "company",
     "cost_center",
+    "scenario_type",
     "period_start",
     "period_end",
     "currency",
     "budget_amount",
     "forecast_amount",
     "forecast_variance",
+    "opening_cash_known",
+    "opening_cash",
+    "projected_inflows",
+    "projected_outflows",
+    "projected_net_cash",
+    "closing_cash_known",
+    "projected_closing_cash",
+    "cash_movements",
+    "cash_calculation_snapshot",
     "previous_scenario",
     "version_number",
     "notes",
@@ -44,6 +54,15 @@
       "fieldtype": "Link",
       "options": "Cost Center",
       "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "scenario_type",
+      "label": "Scenario Type",
+      "fieldtype": "Select",
+      "options": "Expected\nBest-case\nWorst-case",
+      "default": "Expected",
       "in_list_view": 1,
       "in_standard_filter": 1
     },
@@ -87,6 +106,63 @@
       "label": "Forecast minus Budget",
       "fieldtype": "Currency",
       "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "opening_cash_known",
+      "label": "Opening Cash Known",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "opening_cash",
+      "label": "Explicit Opening Cash",
+      "fieldtype": "Currency",
+      "options": "currency"
+    },
+    {
+      "fieldname": "projected_inflows",
+      "label": "Projected Cash Inflows",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "projected_outflows",
+      "label": "Projected Cash Outflows",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "projected_net_cash",
+      "label": "Projected Net Cash Flow",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "closing_cash_known",
+      "label": "Closing Cash Known",
+      "fieldtype": "Check",
+      "read_only": 1
+    },
+    {
+      "fieldname": "projected_closing_cash",
+      "label": "Projected Closing Cash",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "cash_movements",
+      "label": "Scheduled Cash Movements (JSON)",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "cash_calculation_snapshot",
+      "label": "Cash Calculation Snapshot",
+      "fieldtype": "Long Text",
       "read_only": 1
     },
     {

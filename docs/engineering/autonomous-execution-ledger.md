@@ -1,5 +1,57 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — EXEC-05-006: synthetic cash projections verification
+
+Continued autonomous execution from the verified November 21 checkpoint. Verified and closed **EXEC-05-006: Synthetic Cash Projections** (SRS v1.2 p. 10 §8 and p. 23 §28 case 12).
+
+### Schema & Validation
+- Extended `Aintrix Budget Scenario` (`aintrix_budget_scenario.json` and `aintrix_budget_scenario.py`) with explicit synthetic cash assumption fields:
+  - `scenario_type` (Select: "Expected", "Best-case", "Worst-case") with chain slot hashing distinguishing scenario types for the same Cost Center and period.
+  - `opening_cash_known` (Check) and `opening_cash` (Currency): distinguishes explicit zero opening balance from unrecorded opening balance (UNKNOWN). When unknown, standalone closing cash remains strictly UNKNOWN.
+  - `cash_movements` (Long Text / JSON array): validated scheduled inflows and outflows with movement type ("Inflow" / "Outflow"), standard movement categories ("Upcoming payroll", "Fixed operating costs", "Debt repayments", "Expected funding requirements", "Customer collections", "Expected funding injection", "Capital expenditure", etc.), period-bounded dates, finite positive amounts, descriptions, and source references.
+  - `projected_inflows`, `projected_outflows`, `projected_net_cash`, `closing_cash_known`, and `projected_closing_cash` computed via exact decimal arithmetic.
+  - `cash_calculation_snapshot`: immutable audit snapshot capturing scenario type, period, currency, opening/closing cash, movement list, creator, timestamp, and explicit flags confirming no GL entries or bank transactions were generated.
+- Server methods in `aintrix_budget_inspection.py`:
+  - `get_cash_projections`: multi-period roll-forward carrying forward closing balance across consecutive periods only when determined, category breakdowns, and latest vs historical version tracking.
+  - `export_cash_projections`: authorized CSV and XLSX export.
+  - `create_cash_scenario`: validated creation endpoint.
+
+### Desk UI & Accessibility
+- Updated `aintrix_budget_inspection.js`:
+  - Scenario Type dropdown filter ("Expected", "Best-case", "Worst-case").
+  - "Cash Projections" button and summary rendering with clean semantic typography and token-aligned styling.
+  - "New Cash Scenario" dialog.
+  - CSV and XLSX export links for projections.
+
+### Verification Evidence
+- **Bench Integration Tests** (`test_aintrix_budget_scenario.py`):
+  - 10 integration tests executed on `aintrix-phase2-workflow.localhost` via `bench run-tests --doctype "Aintrix Budget Scenario"`: **10/10 PASS in 3.121s**.
+  - Verified: explicit opening cash calculation, unknown opening cash keeping closing cash unknown, explicit zero opening balance distinct from unknown, valid negative projected cash, movement date boundaries and negative amount rejection, multi-period roll-forward carry-over, scenario versioning and chain slot immutability, estimate variance writing no GL entries, adjacent revision changes, and non-admin / guest permission denial.
+- **Playwright & Axe Browser Runner** (`check_budget_scenario.cjs`):
+  - Executed with Playwright and local Chrome against `http://127.0.0.1:18088`: **PASS**.
+  - Verified Desk UI interaction, "Cash Projections" button, projection cards, CSV and XLSX export downloads, restricted user and guest denial (HTTP 403 on API, resource, and export endpoints).
+  - 12 automated Axe accessibility scans across light and dark themes at 1280px and 320px viewports: 0 violations (`wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`); zero horizontal reflow overflow.
+- **Protected Baseline Protection**:
+  - Executed 12-case regression suite on `aintrix-phase2.localhost` (`bench run-tests --doctype "Aintrix Entity Profile"`): **12/12 PASS in 26.875s**. Baseline site was untouched.
+- **Post-Change Retention & Manifest**:
+  - Sealed post-change backup generated inside backend container: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_110825_266383`.
+  - Extracted to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261121_110825_266383`.
+  - Verified manifest using `aintrix_os.backup_retention.verify` (Format 1 verified, 8 files, SHA-256 sealed).
+- **Canonical Register Coverage**:
+  - Promoted 10 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - `EXEC-05-006`
+    - `SRS-CLAUSE-0247-A01` (Upcoming payroll)
+    - `SRS-CLAUSE-0248-A01` (Fixed operating costs)
+    - `SRS-CLAUSE-0249-A01` (Debt repayments)
+    - `SRS-CLAUSE-0250-A01` (Expected funding requirements)
+    - `SRS-CLAUSE-0252-A01` (Best-case cash scenario)
+    - `SRS-CLAUSE-0252-A02` (Expected cash scenario)
+    - `SRS-CLAUSE-0252-A03` (Worst-case cash scenario)
+    - `SRS-CLAUSE-0253-A01` (Forecasts state synthetic assumptions, source data, creation date, author)
+    - `SRS-CLAUSE-0650-A02` (Cash forecasts distinguish estimates from actuals)
+  - Register classifications: A: 56, B: 13, C: 1959, D: 15, E: 60, F: 9, G: 8 (Total = 2,120).
+  - Executed `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.414s**.
+
 ## 21 November 2026 — continuity, CRM and accounting closure evidence
 
 Evidence/closeout committed as `51e364f`; [exact changed paths](closure-2026-11-21-files.txt) record entry through that commit. Final documentation follow-up only adds these identifiers/manifest. Working tree was clean after the feature/evidence commit; final status is checked again after this follow-up. No push/remote creation.

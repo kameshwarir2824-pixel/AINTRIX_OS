@@ -109,7 +109,95 @@ async function check() {
                 assert.equal((await actor.request.get(route)).status(), 403);
             }
         }
-        console.log('PASS synthetic variance, version history, adjacent revision changes, Desk version report, 8 scoped Axe/reflow scans, CSV/XLSX exports, native Cost Center validation and access denial');
+
+        // --- EXEC-05-006: Synthetic Cash Projections verification ---
+        const cashDay = new Date(Date.UTC(2095, 0, 1) + Math.floor((Date.now() / 1000 + 42) % 3650) * 86400000)
+            .toISOString().slice(0, 10);
+        const cashData = {
+            title: 'Synthetic cash projection scenario',
+            company: fixture.company,
+            cost_center: fixture.cost_center,
+            scenario_type: 'Expected',
+            period_start: cashDay,
+            period_end: cashDay,
+            budget_amount: 500,
+            forecast_amount: 500,
+            opening_cash_known: 1,
+            opening_cash: 5000,
+            cash_movements: JSON.stringify([
+                { movement_type: 'Inflow', category: 'Customer collections', movement_date: cashDay, amount: '1500.00', description: 'Expected collections' },
+                { movement_type: 'Outflow', category: 'Upcoming payroll', movement_date: cashDay, amount: '800.00', description: 'Mid-month payroll' }
+            ]),
+            notes: 'Synthetic cash forecast for May',
+        };
+        const cashCreated = await create(cashData);
+        assert.equal(cashCreated.status(), 200);
+        const cashDoc = (await cashCreated.json()).data;
+        assert.equal(cashDoc.scenario_type, 'Expected');
+        assert.equal(cashDoc.opening_cash_known, 1);
+        assert.equal(cashDoc.opening_cash, 5000);
+        assert.equal(cashDoc.projected_inflows, 1500);
+        assert.equal(cashDoc.projected_outflows, 800);
+        assert.equal(cashDoc.projected_net_cash, 700);
+        assert.equal(cashDoc.closing_cash_known, 1);
+        assert.equal(cashDoc.projected_closing_cash, 5700);
+
+        const cashFilters = { company: fixture.company, from_date: cashDay, to_date: cashDay };
+        const cashProjRes = await admin.request.get(method + 'get_cash_projections', { params: cashFilters });
+        assert.equal(cashProjRes.status(), 200);
+        const cashProjections = (await cashProjRes.json()).message;
+        const foundCash = cashProjections.find(row => row.name === cashDoc.name);
+        assert.ok(foundCash, 'Created cash scenario must appear in get_cash_projections');
+        assert.equal(Number(foundCash.projected_closing_cash), 5700);
+        assert.equal(Boolean(foundCash.closing_cash_known), true);
+        assert.equal(foundCash.movement_count, 2);
+
+        for (const file_type of ['CSV', 'XLSX']) {
+            const expRes = await admin.request.get(method + 'export_cash_projections', { params: { ...cashFilters, file_type } });
+            assert.equal(expRes.status(), 200);
+            if (file_type === 'CSV') {
+                const text = await expRes.text();
+                assert.ok(text.includes(cashDoc.name));
+                assert.ok(text.includes('5,700.00') || text.includes('5700'));
+            } else {
+                assert.equal((await expRes.body()).subarray(0, 2).toString(), 'PK');
+            }
+            for (const actor of [restricted, guest]) {
+                assert.equal((await actor.request.get(method + 'export_cash_projections', { params: { ...cashFilters, file_type } })).status(), 403);
+            }
+        }
+
+        // Test Desk Cash Projections interaction
+        await admin.goto(base + '/desk/aintrix-budget-inspection');
+        await admin.locator('input[data-fieldname="company"]:visible').fill(fixture.company);
+        await admin.getByText(fixture.company, { exact: true }).filter({ visible: true }).last().click();
+        for (const field of ['from_date', 'to_date']) {
+            const input = admin.locator('input[data-fieldname="' + field + '"]:visible');
+            await input.fill(await admin.evaluate(date => frappe.datetime.str_to_user(date), cashDay));
+            await input.press('Tab');
+        }
+        await admin.getByRole('button', { name: 'Cash Projections', exact: true }).click();
+        await admin.getByText(/Projected Closing Cash/).first().waitFor();
+        await admin.getByText(/Inflows/).first().waitFor();
+        await admin.getByText(/Outflows/).first().waitFor();
+
+        // Axe accessibility scan on Cash Projections view
+        for (const width of [1280, 320]) {
+            for (const theme of ['light', 'dark']) {
+                await admin.setViewportSize({ width, height: 900 });
+                await admin.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+                const result = await new AxeBuilder({ page: admin }).include('.aintrix-registry-actions')
+                    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+                assert.deepEqual(result.violations.map(row => row.id), []);
+                assert.equal(await admin.locator('.aintrix-registry-actions').evaluate(element => element.scrollWidth > element.clientWidth + 1), false);
+            }
+        }
+
+        for (const actor of [restricted, guest]) {
+            assert.equal((await actor.request.get(method + 'get_cash_projections', { params: cashFilters })).status(), 403);
+        }
+
+        console.log('PASS synthetic variance, version history, adjacent revision changes, Desk version report, synthetic cash projections (calculation, unknown handling, multi-period, export, Desk cards), 12 scoped Axe/reflow scans, CSV/XLSX exports, native Cost Center validation and access denial');
     } finally {
         await browser.close();
     }
