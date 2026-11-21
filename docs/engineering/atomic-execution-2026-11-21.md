@@ -1,3 +1,5 @@
+> Historical checkpoint report. Current source decomposition, classification and later evidence: [21 November continuation](completion-continuation-2026-11-21.md). The canonical register now uses `summary.incomplete_ids`; earlier counts below are retained history.
+
 # Atomic execution evidence — 21 November 2026
 
 Entry `f256e49`, clean worktree. Overall engineering remains PARTIAL. ADR-0002/0003/0004, owner acceptance and independent security review remain pending. Production promotion remains NO-GO.

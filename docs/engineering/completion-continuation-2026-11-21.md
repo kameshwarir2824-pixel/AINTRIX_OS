@@ -46,6 +46,8 @@ Recovery: retain all archives and volumes. To reverse application code, rebuild 
 
 After the finance milestone, proceed to explicit synthetic cash-projection foundations (`EXEC-05-006`), then resource availability/project rollups and other dependency-ready behavior. Source approval requirements remain disabled. Exact incomplete IDs, source assertions, dependencies and remaining actions are in the canonical register. No background work continues after the session ends.
 
+This paragraph records the initial queue. Resource rollups and exact KPI comparisons were subsequently completed below; cash projection remains the next unclosed independent slice.
+
 ## Phase 14 — recorded Company/project resource rollups
 
 Commit base ff44d4a. Existing Organization report now counts capacity once per person across projects, clips explicit daily allocations inclusively, exposes known/unknown person-days and complete-coverage state, and links effective project/allocation evidence. Corrections remain append-only; current employee departments and recorded historical departments remain distinct. Pooled period totals are counted but never prorated or mixed into person hours. Dates use ordinal sweep boundaries to support date.max. CSV/XLSX inherit Company/Administrator/read/export checks and formula escaping. No DocType/schema migration, policy or stored-report rewrite.
@@ -63,3 +65,62 @@ Base772df7a. Added compare_periods/export_periods to existing KPI Portfolio. Exp
 Goal Measurement Bench2/2 PASS before and after image recreation. New check_kpi_periods.cjs PASS: actual persisted goal/original/corrected-zero/current observations, target version distinction, missing/overlap/Company checks, CSV/XLSX and formula escaping, actual export button download, keyboard drilldown/reload persistence, immutable-source rejection, four scoped1280/320 light/dark Axe scans and restricted/Guest denial. Existing check_integrated_reports.cjs PASS after recreation: corrected trend arrays, accessible SVG values/geometry, original Compare, exports, budget/native GL, operations/access/search and denial. Read-only review found no important issue, no independent acceptance claimed.
 
 Image0c00d7b41ce673349e3fe4ae5758d35dd34dd07ab51522a370511122c5e67a47 matches seven containers and174 app hashes. Recovery impact is code-only: retain all newer observations and rebuild772df7a to roll code back. Finance restore remains a prior sealed checkpoint, not a claim that subsequent synthetic fixtures were in that archive. Current register A46/B13/C1969/D15/E60/F9/G8,2,120 assertions,2.1698% verified on overlapping source/request denominator. EXEC-06-006/009 promoted with fresh exact comparison and existing trend workflow evidence. Next: explicit synthetic cash scenario inputs, isolated from actual ledger cash and expense-accrual forecasts.
+
+## Final batch audit and reproducible continuation
+
+This batch does not complete all authorized engineering. The register identifies2,120 overlapping source assertions/request rows from1,257 retained source units. Classification A46 ENGINEERING VERIFIED (2.1698%); B13 implemented/missing exact verification; C1969 PARTIALLY IMPLEMENTED; D15 known NOT IMPLEMENTED/technically feasible; E60 BLOCKED BY APPROVAL; F9 external dependency; G8 INDEPENDENT REVIEW PENDING. The2,074 incomplete IDs are listed exactly in summary.incomplete_ids and each row preserves its source assertion, required test and remaining action. B/D counts do not imply all C functionality is implemented. Module foundations and structural inventory tests cannot establish full source acceptance. No whole-product completion claim.
+
+| Phase | Current status and material remaining work |
+| --- | --- |
+| 0 | Prior ACCEPTED foundation retained; not newly accepted this batch. |
+| 1 | Prior engineering verified; final independent security acceptance deferred and still pending. |
+| 2 | Prior engineering verified; protected baseline12/12 fresh PASS; owner acceptance pending. |
+| 3 | PARTIALLY IMPLEMENTED: access proposal/review foundations; permanent Company/Group business rights and delegation decisions blocked by ADR-0002/0004. |
+| 4 | PARTIALLY IMPLEMENTED: scoped AURORA/dialog/Organization/KPI accessibility verified; universal screens/manual screen-reader/form/error/reflow coverage incomplete. |
+| 5 | PARTIALLY IMPLEMENTED: bounded import lifecycle, source errors, duplicate candidates and native GL diagnostics verified; complete attempt history, semantic reconciliation and finance adoption/posting remain open. |
+| 6 | PARTIALLY IMPLEMENTED: immutable budget/variance/version reports retained; explicit cash scenarios, broader revenue/forecast methodology and approvals incomplete. |
+| 7 | PARTIALLY IMPLEMENTED: agreement revisions/review/renewal prototypes retained; approved legal templates and publishing authority pending. |
+| 8 | PARTIALLY IMPLEMENTED: mock signing/receipt evidence retained; real provider, signatory authority and legal execution pending. |
+| 9 | PARTIALLY IMPLEMENTED: funding readiness retained; thresholds, approvals, real transfers and native posting disabled pending owner policy. |
+| 10 | PARTIALLY IMPLEMENTED: real-record Command Centre/search/drilldowns retained; full integrations and authorized production Group behavior incomplete. |
+| 11 | PARTIALLY IMPLEMENTED: exact compatible KPI comparisons, corrected trends and exports verified; complete KPI catalog/strategy/portfolio business acceptance incomplete. |
+| 12 | PARTIALLY IMPLEMENTED: native Task/risk/mitigation foundations retained; complete incident/escalation/product scope incomplete. |
+| 13 | PARTIALLY IMPLEMENTED: native CRM/draft procurement retained; full pipeline, supplier and recognition workflows incomplete. |
+| 14 | PARTIALLY IMPLEMENTED: recorded person/Company/project rollups verified; calendars/compliance/meeting/continuity foundations retained; full HR/resource/governance scope incomplete. |
+| 15 | PARTIALLY IMPLEMENTED: scoped regressions/recovery/performance and review preparation; full application/container/dependency audit, independent findings disposition, UAT and release approval pending. |
+
+PRODUCTION NO-GO. ADR-0002/0003/0004 remain pending. No architecture adoption, Company grants, finance/recognition rules, thresholds, signatories, compliance dates or independent acceptance invented. Existing Critical/High security findings remain open under the recorded policy. Chromium/PDFKit protections were not changed; no new whole-renderer/security scan claimed. Built-in MCP disabled and nine-schema preservation assertions passed after the final image. HTTP endpoints remain127.0.0.1:18087/18088; temporary recovery frontend stopped.
+
+Changed files: completion-continuation-files-2026-11-21.txt (implementation scope from78bb357; this report and final documentation inventory added separately). Main UI routes are existing /desk/aintrix-accounting, /desk/aintrix-organization and /desk/aintrix-kpi-portfolio, plus immutable /desk/aintrix-financial-import/<name>. One additive Select status migration on source only; no baseline migration. Source text PDFs and previous acceptance evidence remain retained.
+
+Executed reproduction commands, with Bench invoked in aintrix-phase2-backend-1 at /home/frappe/frappe-bench:
+
+```text
+bench --site aintrix-phase2-workflow.localhost run-tests --module aintrix_os.test_financial_import
+bench --site aintrix-phase2-workflow.localhost run-tests --doctype "Aintrix Goal Measurement"
+bench --site aintrix-phase2.localhost run-tests --doctype "Aintrix Entity Profile"
+python infra/scripts/test_completion_register.py
+node infra/scripts/check_import_completion.cjs
+node infra/scripts/check_financial_import.cjs
+node infra/scripts/check_organization.cjs
+node infra/scripts/check_kpi_periods.cjs
+node infra/scripts/check_integrated_reports.cjs
+```
+
+Piped into Bench env Python from its sites directory: check_organization_bench.py, check_expanded_recovery.py, check_recovered_finance.py, check_lab_boundaries.py, measure_resource_rollups.py and measure_integrated_command.py. Browser runs use private AINTRIX_PHASE2_SECRET_DIR and NODE_PATH documented in the ledger. Recovery checks selected AINTRIX_RECOVERY_SITE=aintrix-import-lifecycle-recovery.localhost and its temporary18089 route. Restore must never be rerun over an existing target. Bench/Python selected cases12import+2resource+2KPI+12baseline=28 unique cases; repeated runs/targeted assertions are not extra unique cases. Four source-register tests pass. Five workflow browser runners pass, plus restored Desk before/after restart; accessibility claims are controlled regions only.
+
+Local milestones: ff44d4a finance/register,772df7a resource reporting,8723653 KPI comparison. No push. Read-only engineering reviewer used for each feature; review is not independent security certification. Limited changed-file secret/private-artifact pattern check passed across28 implementation/evidence paths; it is not a comprehensive secret/dependency audit.
+
+Exact next task: EXEC-05-006, SRS§8 p10 and§28 case12. Add explicitly supplied synthetic cash-case inputs and immutable version evidence to the existing scenario workflow; unknown inputs remain unknown, and expense accrual forecasts must not be treated as cash outflows. Keep estimates separate from native posted cash and from opportunity collections. Inspect approved source before schema changes, seal a fresh backup, source-only migrate, test native persistence/Company/export/unknown/zero/negative/retry boundaries and restore into a new distinct target. Never overwrite the retained nine schemas. Remaining semantic import matching and wider source-to-ledger provenance stay partial rather than adopting unapproved recognition rules. This session leaves no background work running.
+
+### Integrated performance and final preservation
+
+Fresh measure_integrated_command.py completed with45 persisted Company risk rows and70 person-allocation history rows. In-process Python tracemalloc and MariaDB Questions instrumentation;100 samples per warm scenario, no concurrent workflow tests. First-process call611.8ms/47SQL/6.81MiB traced peak. These local timings do not establish full browser latency, production SLA or an improvement over older fixtures.
+
+| Scenario | p50 / p95 / p99 ms | SQL | Response bytes | Traced peak / RSS high-water MiB |
+| --- | --- | --- | --- | --- |
+| Warm Company |200.8 /272.3 /315.8 |45 |5145 |6.64 /86.39 |
+| Warm Group/date window |268.9 /375.5 /403.2 |45 |9133 |6.65 /86.39 |
+| Company plus120 rollback-only risks |279.0 /682.6 /1440.4 |45 |5146 |17.93 /110.92 |
+
+The120 added risks rolled back: final persisted count45. Source scheduler enabled, built-in MCP disabled, GL and Email Queue empty after the benchmark. Final register tests4/4 PASS; selected changed-file checks exclude secret-like key/token patterns and private archive artifacts, with limited scope stated above. Three feature commits and this final evidence commit remain local. Protected external backups, all nine schemas and prior image/recovery evidence are retained.

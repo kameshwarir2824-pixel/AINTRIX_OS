@@ -469,3 +469,7 @@ Company/project capacity now reports explicit effective person windows with know
 ### Exact KPI comparison
 
 Explicit selected periods, effective correction provenance, compatible units/directions/durations, unknown observations and retained target snapshots now have read-only comparison/exports and Desk controls. Goal Measurement Bench2/2 before/after image and new persisted KPI browser/four Axe/negative workflow PASS; existing integrated reports PASS. No schema migration. EXEC-06-006/009 verified. Evidence and image identity in continuation report.
+
+### Final batch audit
+
+Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs retained. Phase0–15 statuses, migrations/recovery limits, executed commands, file inventory, local commits and exact next cash-case task documented in continuation report. Final image0c00d7b41ce673349e3fe4ae5758d35dd34dd07ab51522a370511122c5e67a47 matches seven containers/174 app hashes. New integrated benchmark100 samples/scenario completed; rollback-only120 risks removed by rollback, source count45 confirmed. No background execution, push, owner acceptance, independent certification or production promotion.

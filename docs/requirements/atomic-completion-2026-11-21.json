@@ -89147,16 +89147,16 @@
   },
   "dependency_ready_queue": [
     {
+      "requirement_id": "EXEC-05-006",
+      "action": "Explicit immutable synthetic cash-case inputs with opening/collection/outflow provenance; unknown stays unknown, estimates separate from native actuals; never derive cash outflow from expense accrual forecast."
+    },
+    {
       "requirement_id": "EXEC-04-014",
-      "action": "Retain rejected-source validation evidence without posting or weakening File authorization."
+      "action": "Extend retained bounded source evidence to per-request retry/failure attempts, including safely bounded oversized-source metadata; preserve authorization and never invent full-byte hashes."
     },
     {
       "requirement_id": "EXEC-04-009",
-      "action": "Bounded normalized cross-file duplicate-candidate diagnostics and authorized export."
-    },
-    {
-      "requirement_id": "EXEC-05-006",
-      "action": "Explicit synthetic cash forecast inputs, provenance and actual/estimate separation."
+      "action": "Exact-normalized cross-file diagnostics implemented; inspect source/owner-approved matching rules before broader semantic reconciliation; do not recreate existing candidates/export."
     }
   ],
   "previous_runtime_evidence": {
@@ -89172,5 +89172,22 @@
     "distinct_schemas_verified": 8
   },
   "production_promotion": "NO-GO",
-  "independent_review": "PENDING"
+  "independent_review": "PENDING",
+  "runtime_evidence": {
+    "image": "sha256:0c00d7b41ce673349e3fe4ae5758d35dd34dd07ab51522a370511122c5e67a47",
+    "app_source_hashes_matched": 174,
+    "application_container_images_matched": 7,
+    "selected_bench_python_unique_cases_passed": 28,
+    "register_tests_passed": 4,
+    "workflow_browser_runners_passed": 5,
+    "validator_version": "synthetic-v3",
+    "recovery_point": "aintrix-phase2-workflow.localhost-20261121_093829_173429",
+    "recovery_target": "aintrix-import-lifecycle-recovery.localhost",
+    "restored_tables": 35,
+    "restored_file_hashes": 61,
+    "additional_native_tables": 7,
+    "distinct_schemas_verified": 9,
+    "recovery_scope": "Finance schema/file milestone. Later resource/KPI synthetic fixtures postdate the archive; code-only changes required no migration.",
+    "evidence_path": "docs/engineering/completion-continuation-2026-11-21.md"
+  }
 }
