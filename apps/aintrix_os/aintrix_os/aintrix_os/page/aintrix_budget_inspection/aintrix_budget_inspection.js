@@ -111,7 +111,9 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
                 pNet.textContent = __('Projected Net Cash Flow: {0} {1}', [row.currency, row.projected_net_cash || 0]);
                 const pClosing = document.createElement('p');
                 pClosing.textContent = __('Projected Closing Cash: {0}', [closingText]);
-                summaryBox.append(pOpening, pInflows, pOutflows, pNet, pClosing);
+                const pRunway = document.createElement('p');
+                pRunway.textContent = __('Cash Runway Indicator: {0}', [row.cash_runway_status || __('UNKNOWN')]);
+                summaryBox.append(pOpening, pInflows, pOutflows, pNet, pClosing, pRunway);
 
                 const breakdown = document.createElement('div');
                 const catKeys = Object.keys(row.categories || {});

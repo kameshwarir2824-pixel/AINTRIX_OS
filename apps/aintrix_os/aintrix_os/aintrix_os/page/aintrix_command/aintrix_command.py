@@ -119,3 +119,51 @@ def verify_summary(name):
     canonical = json.dumps(snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return {"audit": record.name, "matches_snapshot": bool(valid),
             "snapshot_sha256": sha256(canonical.encode()).hexdigest(), "recorded_at": record.creation}
+
+
+@frappe.whitelist(methods=["GET"])
+def get_cash_runway(company=None, scope="Company"):
+    """Command Centre Cash runway indicator across latest budget scenarios."""
+    companies = company_scope(company, scope)
+    frappe.has_permission("Aintrix Budget Scenario", "read", throw=True)
+    scenarios = frappe.get_list(
+        "Aintrix Budget Scenario",
+        filters={"company": ["in", companies]},
+        fields=[
+            "name",
+            "company",
+            "title",
+            "scenario_type",
+            "period_start",
+            "period_end",
+            "currency",
+            "projected_closing_cash",
+            "closing_cash_known",
+            "cash_runway_status",
+            "cash_runway_months",
+            "previous_scenario",
+        ],
+        order_by="period_end desc, version_number desc",
+        limit=1001,
+    )
+    superseded = {s.previous_scenario for s in scenarios if s.previous_scenario}
+    latest = [s for s in scenarios if s.name not in superseded]
+    return {
+        "count": len(latest),
+        "scenarios": [
+            {
+                "name": s.name,
+                "company": s.company,
+                "title": s.title,
+                "scenario_type": s.scenario_type,
+                "period_start": str(s.period_start),
+                "period_end": str(s.period_end),
+                "currency": s.currency,
+                "closing_cash": s.projected_closing_cash if s.closing_cash_known else None,
+                "closing_cash_known": bool(s.closing_cash_known),
+                "cash_runway_status": s.cash_runway_status or ("Cash flow positive / Non-depleting" if s.closing_cash_known else "UNKNOWN (Closing cash unknown)"),
+                "cash_runway_months": s.cash_runway_months,
+            }
+            for s in latest
+        ],
+    }

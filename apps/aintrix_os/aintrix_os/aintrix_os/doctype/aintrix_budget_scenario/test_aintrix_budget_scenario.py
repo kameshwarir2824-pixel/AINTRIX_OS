@@ -554,3 +554,92 @@ class TestAintrixBudgetScenario(IntegrationTestCase):
             with self.assertRaises(frappe.PermissionError):
                 export_comparison(company, "2096-03-01", "2096-03-31", file_type="CSV")
         frappe.set_user("Administrator")
+
+    def test_cash_runway_indicators_and_expected_collections(self):
+        """SRS-CLAUSE-0074-A01, 0246-A01, 0251-A01, V2-P19-B13-A01, A02, A03: Expected monthly collections, runway calculations, and Command Centre integration."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        cost_center = "Main - WTV"
+        from aintrix_os.aintrix_os.page.aintrix_command.aintrix_command import get_cash_runway
+
+        # 1. Expected monthly collections (SRS-CLAUSE-0246-A01) with net burn and cash runway (SRS-CLAUSE-0251-A01, V2-P19-B13-A03)
+        # Opening cash 10,000; Expected monthly collections 2,000; Fixed operating costs 4,000 -> Net cash -2,000, Closing 8,000 -> Runway 8000 / 2000 = 4.0 months
+        sc = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Runway Test Scenario",
+            company=company,
+            cost_center=cost_center,
+            scenario_type="Expected",
+            period_start="2094-11-01",
+            period_end="2094-11-30",
+            budget_amount=0,
+            forecast_amount=0,
+            opening_cash_known=1,
+            opening_cash=10000.00,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Expected monthly collections", "movement_date": "2094-11-10", "amount": "2000.00", "description": "Collections"},
+                {"movement_type": "Outflow", "category": "Fixed operating costs", "movement_date": "2094-11-15", "amount": "4000.00", "description": "Rent/Ops"},
+            ]),
+            notes="Cash runway test with expected monthly collections",
+        ).insert()
+
+        self.assertEqual(float(sc.projected_net_cash), -2000.00)
+        self.assertEqual(float(sc.projected_closing_cash), 8000.00)
+        self.assertEqual(float(sc.cash_runway_months), 4.0)
+        self.assertEqual(sc.cash_runway_status, "4.0 months")
+
+        # 2. Command Centre get_cash_runway returns runway indicator (SRS-CLAUSE-0074-A01)
+        runway_summary = get_cash_runway(company)
+        matched_sc = next(s for s in runway_summary["scenarios"] if s["name"] == sc.name)
+        self.assertEqual(matched_sc["cash_runway_status"], "4.0 months")
+        self.assertEqual(float(matched_sc["cash_runway_months"]), 4.0)
+        self.assertEqual(float(matched_sc["closing_cash"]), 8000.00)
+
+        # 3. Non-depleting / cash-flow positive runway
+        pos = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Positive Cash Flow",
+            company=company,
+            cost_center=cost_center,
+            scenario_type="Best-case",
+            period_start="2094-11-01",
+            period_end="2094-11-30",
+            budget_amount=0,
+            forecast_amount=0,
+            opening_cash_known=1,
+            opening_cash=5000.00,
+            cash_movements=json.dumps([
+                {"movement_type": "Inflow", "category": "Expected monthly collections", "movement_date": "2094-11-10", "amount": "6000.00", "description": "High collections"},
+                {"movement_type": "Outflow", "category": "Fixed operating costs", "movement_date": "2094-11-15", "amount": "4000.00", "description": "Rent/Ops"},
+            ]),
+            notes="Net cash positive",
+        ).insert()
+        self.assertEqual(pos.cash_runway_status, "Cash flow positive / Non-depleting")
+        self.assertIsNone(pos.cash_runway_months)
+
+        # 4. Unknown opening cash keeps runway status UNKNOWN
+        unk = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Unknown Cash Flow",
+            company=company,
+            cost_center=cost_center,
+            scenario_type="Worst-case",
+            period_start="2094-11-01",
+            period_end="2094-11-30",
+            budget_amount=0,
+            forecast_amount=0,
+            opening_cash_known=0,
+            opening_cash=None,
+            cash_movements=json.dumps([
+                {"movement_type": "Outflow", "category": "Fixed operating costs", "movement_date": "2094-11-15", "amount": "4000.00", "description": "Rent/Ops"},
+            ]),
+            notes="Unknown opening balance",
+        ).insert()
+        self.assertEqual(unk.cash_runway_status, "UNKNOWN (Closing cash unknown)")
+
+        # 5. Access denial for non-admin on get_cash_runway
+        for user in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(user)
+            with self.assertRaises(frappe.PermissionError):
+                get_cash_runway(company)
+        frappe.set_user("Administrator")

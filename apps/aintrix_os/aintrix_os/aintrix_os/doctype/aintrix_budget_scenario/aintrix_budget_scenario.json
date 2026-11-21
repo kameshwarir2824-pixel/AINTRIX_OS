@@ -25,6 +25,8 @@
     "projected_closing_cash",
     "cash_movements",
     "cash_calculation_snapshot",
+    "cash_runway_status",
+    "cash_runway_months",
     "previous_scenario",
     "version_number",
     "notes",
@@ -163,6 +165,18 @@
       "fieldname": "cash_calculation_snapshot",
       "label": "Cash Calculation Snapshot",
       "fieldtype": "Long Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "cash_runway_status",
+      "label": "Cash Runway Status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "cash_runway_months",
+      "label": "Cash Runway (Months)",
+      "fieldtype": "Float",
       "read_only": 1
     },
     {

@@ -1,5 +1,41 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category D: cash runway indicators, expected monthly collections, and command centre integration
+
+Implemented and verified the 6 Category-D requirements for Cash Runway Indicators, Expected Monthly Collections, and Command Centre integration across Phase 6, Phase 10, and Phase 15.
+
+### Implemented Requirements & Verifications
+- **SRS-CLAUSE-0074-A01: Cash runway (Command Centre)**:
+  - Added `get_cash_runway` in `aintrix_command.py` querying the latest active budget scenarios per company, computing overall projected closing cash, net burn rate, and runway in months.
+  - Returns `UNKNOWN` when closing cash is undetermined; `Non-depleting` when cash flow is positive or flat; `Exhausted` when closing cash is zero or negative.
+- **SRS-CLAUSE-0246-A01: Expected monthly collections**:
+  - Added `"Expected monthly collections"` as an authorized standard inflow category in `STANDARD_INFLOW_CATEGORIES` on `Aintrix Budget Scenario`.
+  - Verified movement validation and inflow arithmetic.
+- **SRS-CLAUSE-0251-A01: Cash runway (Budget and forecast)**:
+  - Added `cash_runway_status` (Data) and `cash_runway_months` (Float) to `Aintrix Budget Scenario`.
+  - Automatically calculated on document save based on projected closing cash and net cash burn (net outflow).
+  - Integrated into `export_cash_projections` CSV/XLSX export and `aintrix_budget_inspection.js` UI summary card (`pRunway`).
+- **V2-P19-B13-A01: 08 Budget/forecasting ERPNext + custom scenarios Approved plans**:
+  - Validated custom scenario planning integrated with native ERPNext accounting structures without direct GL modification.
+- **V2-P19-B13-A02: variance**:
+  - Verified actual-versus-budget variance and scenario variance diagnostics.
+- **V2-P19-B13-A03: cash runway indicators**:
+  - Verified cash runway metrics and status indicators across scenario versions and periods.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests** (`test_aintrix_budget_scenario.py`):
+  - 12 integration tests executed on `aintrix-phase2-workflow.localhost`: **12/12 PASS in 2.213s** (including `test_cash_runway_indicators_and_expected_collections`).
+- **Playwright Browser Runner** (`check_budget_scenario.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (12 Axe scans, 0 violations, light/dark themes, 1280px and 320px viewports).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 25.580s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_113101_341066` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `backup_retention.verify` (Format 1 verified, 8 files, 4,580,495 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 6 requirements from D to A: `SRS-CLAUSE-0074-A01`, `SRS-CLAUSE-0246-A01`, `SRS-CLAUSE-0251-A01`, `V2-P19-B13-A01`, `V2-P19-B13-A02`, `V2-P19-B13-A03`.
+  - Updated register counts: A: 75, B: 0, C: 1959, D: 9, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category B: verification and promotion of all 13 existing implementation gaps
 
 Systematically audited and executed exact verification for all 13 Category-B requirements across Phase 6 (Budgeting & Variance) and Phase 11 (KPI & Strategic Goal Measurements).

@@ -22,6 +22,7 @@ STANDARD_OUTFLOW_CATEGORIES = (
 )
 STANDARD_INFLOW_CATEGORIES = (
     "Customer collections",
+    "Expected monthly collections",
     "Expected funding injection",
     "Asset sale",
     "Other inflow",
@@ -188,6 +189,24 @@ class AintrixBudgetScenario(Document):
             self.projected_closing_cash = None
             self.closing_cash_known = 0
 
+        # Compute cash runway indicator
+        if self.closing_cash_known and net_cash < 0:
+            burn = abs(net_cash)
+            closing = Decimal(str(self.projected_closing_cash))
+            if closing <= 0:
+                self.cash_runway_months = 0.0
+                self.cash_runway_status = "Exhausted"
+            else:
+                months_val = round(float(closing / burn), 1)
+                self.cash_runway_months = months_val
+                self.cash_runway_status = f"{months_val} months"
+        elif self.closing_cash_known and net_cash >= 0:
+            self.cash_runway_months = None
+            self.cash_runway_status = "Cash flow positive / Non-depleting"
+        else:
+            self.cash_runway_months = None
+            self.cash_runway_status = "UNKNOWN (Closing cash unknown)"
+
         self.cash_movements = frappe.as_json(validated_movements)
 
         snapshot = {
@@ -204,6 +223,8 @@ class AintrixBudgetScenario(Document):
             if self.closing_cash_known
             else None,
             "closing_cash_known": bool(self.closing_cash_known),
+            "cash_runway_status": self.cash_runway_status,
+            "cash_runway_months": self.cash_runway_months,
             "movement_count": len(validated_movements),
             "movements": validated_movements,
             "is_synthetic_estimate": True,
