@@ -9,6 +9,18 @@ IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Currency"]
 
 
 class TestAintrixFundingRequest(IntegrationTestCase):
+    def test_read_only_reconciliation_empty_is_not_balanced_proof(self):
+        from aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting import get_reconciliation
+        frappe.set_user("Administrator")
+        result = get_reconciliation("Workflow Test Venture", "2026-11-17", "2026-11-18")
+        self.assertEqual(result["entry_count"], 0)
+        self.assertIsNone(result["period_balanced"])
+        self.assertIsNone(result["bank_reconciled"])
+        for actor in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(actor)
+            with self.assertRaises(frappe.PermissionError):
+                get_reconciliation("Workflow Test Venture", "2026-11-17", "2026-11-18")
+
     def test_review_ready_evidence_and_no_gl_write(self):
         frappe.set_user("Administrator")
         company = "Workflow Test Venture"

@@ -96,6 +96,36 @@ async function check() {
         await setDates(admin, glParams.from_date, glParams.to_date);
         await admin.getByRole('button', { name: 'Inspect GL', exact: true }).click();
         await admin.getByText('NO NATIVE GL DATA in the selected period.', { exact: true }).waitFor();
+        await admin.getByRole('button', { name: 'Reconciliation Diagnostics', exact: true }).click();
+        await admin.getByText('NO NATIVE GL DATA; reconciliation is not established.', { exact: true }).waitFor();
+        const reconciliationMethod = 'aintrix_accounting.aintrix_accounting.get_reconciliation';
+        const referenceDiagnostics = await query(reconciliationMethod, glParams);
+        assert.equal(referenceDiagnostics.period_balanced, null);
+        assert.equal(referenceDiagnostics.bank_reconciled, null);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const url = api('aintrix_accounting.aintrix_accounting.export_reconciliation') + '?' + new URLSearchParams({ ...glParams, file_type });
+            const diagnosticExport = await admin.request.get(url);
+            assert.equal(diagnosticExport.status(), 200);
+            if (file_type === 'CSV') assert.ok((await diagnosticExport.text()).includes('Reference checks'));
+            else assert.equal((await diagnosticExport.body()).subarray(0, 2).toString(), 'PK');
+            for (const actor of [restricted, guest]) {
+                assert.equal((await actor.request.get(url)).status(), 403);
+                assert.equal((await actor.request.get(api(reconciliationMethod), { params: glParams })).status(), 403);
+            }
+        }
+        await setDates(admin, '2026-11-17', '2026-11-18');
+        const trialBalanceResult = admin.waitForResponse(response => response.url().includes('frappe.desk.query_report.run'));
+        await admin.getByRole('button', { name: 'Native Trial Balance', exact: true }).click();
+        await admin.waitForURL(/query-report\/Trial%20Balance|query-report\/Trial Balance/);
+        await admin.waitForFunction(() => window.frappe?.query_report?.report_name === 'Trial Balance');
+        const nativeReport = await trialBalanceResult;
+        assert.equal(nativeReport.status(), 200);
+        assert.ok(Array.isArray((await nativeReport.json()).message.result));
+        for (const actor of [restricted, guest]) {
+            assert.equal((await actor.request.get(base + '/api/method/frappe.desk.query_report.run', { params: {
+                report_name: 'Trial Balance', filters: JSON.stringify({ company, fiscal_year: '2026-2027', from_date: '2026-11-17', to_date: '2026-11-18' }),
+            } })).status(), 403);
+        }
         for (const actor of [restricted, guest]) assert.equal((await actor.request.get(api(glMethod), { params: glParams })).status(), 403);
         for (const file_type of ['CSV', 'XLSX']) {
             const route = api('aintrix_accounting.aintrix_accounting.export_ledger') + '?' + new URLSearchParams({ ...glParams, file_type });

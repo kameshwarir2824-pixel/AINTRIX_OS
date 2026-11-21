@@ -48,10 +48,36 @@ try:
     assert Decimal(str(positive.amount)) == Decimal("100.10") and positive.entries == 1
     balances = frappe.db.sql("select sum(debit), sum(credit) from `tabGL Entry` where company=%s", company.name)[0]
     assert Decimal(str(balances[0])) == Decimal(str(balances[1])) == Decimal("125.15")
+    from aintrix_os.ledger_reconciliation import inspect_rows
+    native_rows = frappe.get_list("GL Entry", filters={"company": company.name, "posting_date": ["between", ["2026-11-17", "2026-11-18"]]},
+        fields=["name", "company", "account", "cost_center", "debit", "credit", "voucher_type", "voucher_no"], limit=0)
+    inspected = inspect_rows(company.name, native_rows)
+    assert inspected["entry_count"] == 4 and inspected["review_count"] == 0
+    assert inspected["period_balanced"] and inspected["debit"] == inspected["credit"] == Decimal("120.15")
+    assert not inspected["bank_reconciled"] and not inspected["accounting_policy_evaluated"]
+    from erpnext.accounts.report.trial_balance.trial_balance import execute as native_trial_balance
+    from erpnext.accounts.utils import get_fiscal_year
+    fiscal_year = get_fiscal_year("2026-11-17", company=company.name)[0]
+    _, native_trial_rows = native_trial_balance(frappe._dict(company=company.name, fiscal_year=fiscal_year,
+        from_date="2026-11-17", to_date="2026-11-18", show_net_values=1, include_default_book_entries=1))
+    expense_row = next(row for row in native_trial_rows if row.get("account") == expense)
+    assert Decimal(str(expense_row["debit"])) == Decimal("100.10")
+    assert Decimal(str(expense_row["credit"])) == Decimal("20.05")
+    assert Decimal(str(expense_row["opening_debit"])) == Decimal("5")
+    assert Decimal(str(expense_row["closing_debit"])) == Decimal("85.05")
+    bad_reference = frappe._dict(dict(native_rows[0], account="AINTRIX-MISSING-SYNTHETIC-ACCOUNT"))
+    assert inspect_rows(company.name, [bad_reference])["review_count"] == 1
+    print("PASS actual native Trial Balance: opening 5 + debit 100.10 - credit 20.05 = closing 85.05; reference diagnostics period totals 120.15 each side")
     missing = expense_totals(company.name, cost_center, "2026-11-19", "2026-11-19")
     assert expense_variance(100, missing.amount, missing.entries)["actual"] is None
     for actor in ("Guest", "phase2-workflow-restricted@example.invalid"):
         frappe.set_user(actor)
+        try:
+            inspect_rows(company.name, native_rows)
+        except frappe.PermissionError:
+            pass
+        else:
+            raise AssertionError("Unauthorized reconciliation must be denied")
         try:
             expense_totals(company.name, cost_center, "2026-11-17", "2026-11-18")
         except frappe.PermissionError:

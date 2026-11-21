@@ -18,6 +18,34 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
     ledgerStatus.setAttribute('role', 'status');
     page.main.append(ledgerStatus, ledger);
     let ledgerSequence = 0;
+    page.add_inner_button(__('Reconciliation Diagnostics'), async () => {
+        const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
+        if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        const request = ++ledgerSequence;
+        const { message } = await frappe.call({ method: 'aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting.get_reconciliation', type: 'GET', args });
+        if (request !== ledgerSequence) return;
+        ledger.replaceChildren();
+        ledgerStatus.textContent = message.entry_count
+            ? __('{0} native GL rows; reference reviews {1}; period debit/credit balanced: {2}. This does not establish bank reconciliation.',
+                [message.entry_count, message.review_count, message.period_balanced ? __('Yes') : __('No')])
+            : __('NO NATIVE GL DATA; reconciliation is not established.');
+        for (const file_type of ['CSV', 'XLSX']) {
+            const link = document.createElement('a'); link.className = 'btn btn-default'; link.textContent = __('Export Diagnostics {0}', [file_type]);
+            link.href = '/api/method/aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting.export_reconciliation?' + new URLSearchParams({ ...args, file_type });
+            ledger.append(link);
+        }
+        for (const row of message.rows) {
+            const detail = document.createElement('p'); detail.textContent = [row.entry, ...row.issues,
+                row.cost_center_unassigned ? __('Cost Center unassigned; policy not evaluated') : ''].filter(Boolean).join(' · ');
+            ledger.append(detail);
+        }
+    });
+    page.add_inner_button(__('Native Trial Balance'), () => {
+        const company = page.fields_dict.company.get_value();
+        if (!company) return frappe.msgprint(__('Select a Company.'));
+        frappe.set_route('query-report', 'Trial Balance', { company,
+            from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() });
+    });
     page.add_inner_button(__('Inspect GL'), async () => {
         const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
         const request = ++ledgerSequence;

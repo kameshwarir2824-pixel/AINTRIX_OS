@@ -57,7 +57,7 @@ def get_ledger(company, from_date, to_date, account=None, cost_center=None):
             if record.company != company:
                 frappe.throw("Account and Cost Center filters must belong to the selected Company.")
             filters[field] = value
-    rows = frappe.get_list("GL Entry", filters=filters, fields=["name", "posting_date", "account", "cost_center", "debit", "credit", "voucher_type", "voucher_no"],
+    rows = frappe.get_list("GL Entry", filters=filters, fields=["name", "company", "posting_date", "account", "cost_center", "debit", "credit", "voucher_type", "voucher_no"],
                            order_by="posting_date asc, name asc", limit=1001)
     if len(rows) > 1000:
         frappe.throw("Narrow the period or account filters to at most 1,000 GL rows.")
@@ -76,3 +76,20 @@ def export_ledger(company, from_date, to_date, account=None, cost_center=None, f
     frappe.permissions.can_export("GL Entry", raise_exception=True)
     download_report("Native General Ledger", ["GL Entry", "Posting date", "Account", "Cost Center", "Debit (Company currency)", "Credit (Company currency)", "Voucher type", "Voucher"],
                     [[row.name, row.posting_date, row.account, row.cost_center, row.debit, row.credit, row.voucher_type, row.voucher_no] for row in result["rows"]], file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_reconciliation(company, from_date, to_date):
+    ledger = get_ledger(company, from_date, to_date)
+    from aintrix_os.ledger_reconciliation import inspect_rows
+    return {"company": company, "currency": ledger["currency"], "from_date": ledger["from_date"],
+            "to_date": ledger["to_date"], **inspect_rows(company, ledger["rows"])}
+
+
+@frappe.whitelist(methods=["GET"])
+def export_reconciliation(company, from_date, to_date, file_type="CSV"):
+    result = get_reconciliation(company, from_date, to_date)
+    frappe.permissions.can_export("GL Entry", raise_exception=True)
+    download_report("Read-only GL Reference Diagnostics", ["GL Entry", "Reference checks", "Cost Center unassigned"],
+        [[row["entry"], "; ".join(row["issues"]) or "References found", row["cost_center_unassigned"]]
+         for row in result["rows"]], file_type)
