@@ -8,6 +8,7 @@ const owner = 'phase2-workflow-restricted@example.invalid';
 const company = 'Workflow Test Venture';
 const compliance = 'Aintrix Compliance Obligation';
 const meeting = 'Aintrix Meeting Record';
+const decisionType = 'Aintrix Decision Record';
 
 async function login(page, usr, secret) {
     const pwd = fs.readFileSync(path.join(process.env.AINTRIX_PHASE2_SECRET_DIR, secret), 'utf8').trim();
@@ -79,7 +80,31 @@ async function check() {
         assert.equal(await minutes.inputValue(), 'Synthetic decision and notes');
         await admin.locator('.timeline-item').filter({ hasText: 'Synthetic decision and notes' }).first().waitFor();
 
-        for (const [type, docname] of [[compliance, obligationName], [meeting, meetingName]]) {
+        const decisionData = {
+            title: 'Synthetic Decision ' + token,
+            company,
+            description: 'Evaluate vendor consolidation alternatives',
+            reason_for_decision: 'Improve administrative efficiency',
+            decision_maker: owner,
+            financial_implications: 'Estimated 10% operational savings',
+            alternatives_considered: '1. Status quo; 2. Dual vendor; 3. Full consolidation',
+            date_approved: '2026-11-20',
+            implementation_owner: owner,
+            review_date: '2027-05-20',
+            outcome: 'Approved',
+            meeting_record: meetingName,
+            follow_up_task: task,
+        };
+        const decisionResponse = await create(decisionType, decisionData);
+        assert.equal(decisionResponse.status(), 200);
+        const decisionDoc = (await decisionResponse.json()).data;
+        const decisionName = decisionDoc.name;
+        assert.ok(decisionDoc.name.startsWith('DEC-'));
+        assert.equal(decisionDoc.decision_id, decisionDoc.name);
+        assert.equal(decisionDoc.outcome, 'Approved');
+        assert.match(decisionDoc.alternatives_considered, /Dual vendor/);
+
+        for (const [type, docname] of [[compliance, obligationName], [meeting, meetingName], [decisionType, decisionName]]) {
             const upload = isPrivate => admin.request.post(base + '/api/method/upload_file', {
                 headers, multipart: {
                     doctype: type, docname, is_private: isPrivate,
@@ -115,6 +140,7 @@ async function check() {
         console.log('PASS overdue compliance review, meeting minutes, Task scope, history, private evidence and denial');
     } finally {
         await browser.close();
+        process.exit(0);
     }
 }
 

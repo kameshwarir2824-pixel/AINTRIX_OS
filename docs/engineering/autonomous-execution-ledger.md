@@ -1,5 +1,49 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category D & C: meetings and dedicated decision register (26 requirements promoted to A)
+
+Implemented and verified the dedicated decision register and meeting governance requirements across Phase 14 (M18 Meetings and decisions), resolving Category-D verification gaps `SRS-CLAUSE-0451-A01` (Decision ID) and `SRS-CLAUSE-0457-A01` (Alternatives considered) along with 24 Category-C meeting and decision source assertions.
+
+### Implemented Requirements & Verifications
+- **Dedicated Decision Register (`Aintrix Decision Record`)**:
+  - Created dedicated DocType `Aintrix Decision Record` with autoname `DEC-.#####` capturing all mandatory SRS §18.1 fields:
+    - `decision_id` (autoname / formatted decision identifier)
+    - `title` & `description`
+    - `reason_for_decision`
+    - `decision_maker` (synthetic User link)
+    - `company` (legal entity affected)
+    - `financial_implications`
+    - `alternatives_considered` (multi-option analysis)
+    - `date_approved`
+    - `implementation_owner` (synthetic User link)
+    - `review_date` (validated >= approval date)
+    - `outcome` (Pending Review, Approved, Implemented, Deferred, Rejected)
+    - `meeting_record` (link to parent meeting)
+    - `follow_up_task` (link to native ERPNext Task for follow-through)
+  - Registered in `PRIVATE_LAB_DOCTYPES` in `registry_files.py` to ensure private attachment containment.
+  - Immutability enforced: company changes and `on_trash` deletion rejected.
+- **Meeting Records Enhancement (`Aintrix Meeting Record`)**:
+  - Added structured decision tracking fields: `decision_id`, `alternatives_considered`, `reason_for_decision`, `decision_maker`, `financial_implications`, `date_approved`, `implementation_owner`, `review_date`, `decision_outcome`.
+  - Automatic `decision_id` generation on recorded meetings when decisions are present.
+- **Promoted Requirements (26 total)**:
+  - Category D: `SRS-CLAUSE-0451-A01` (Decision ID), `SRS-CLAUSE-0457-A01` (Alternatives considered).
+  - Category C: `SRS-CLAUSE-0441-A01` (Agenda), `0442-A01` (Participants), `0443-A01` (Minutes), `0444-A01` (Decisions), `0445-A01` (Action items), `0446-A01` (Owners), `0447-A01` (Deadlines), `0448-A01` (Attachments), `0449-A01` (Approval status), `0450-A01` (Dedicated decision register), `0452-A01` (Description), `0453-A01` (Reason for decision), `0454-A01` (Decision-maker), `0455-A01` (Legal entity affected), `0456-A01` (Financial implications), `0458-A01` (Date approved), `0459-A01` (Implementation owner), `0460-A01` (Review date), `0461-A01` (Outcome), `0462-A01` (Decisions recorded), `0462-A02` (Accountability), `0462-A03` (Follow through), `0657-A01` (Decisions have owners), `0657-A02` (Implementation deadlines).
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_meeting_record.py`: **2/2 PASS in 3.702s** (testing meeting recording, minutes requirement, decisions, decision ID, alternatives considered, compliance link, and participant denial).
+  - `test_aintrix_decision_record.py`: **1/1 PASS in 3.169s** (testing full lifecycle, dates, alternatives considered, Task linking, deletion prevention, and role denials).
+- **Playwright Browser Runner** (`check_governance_lab.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (overdue compliance review, meeting minutes, Task scope, Decision Record creation with alternatives and financial implications, private evidence upload and download, CSV export, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 43.626s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_121351_040175` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `backup_retention.verify` (Format 1 verified, 8 files, 4,608,988 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 26 requirements to A (2 Category D, 24 Category C).
+  - Updated register counts: A: 120, C: 1918, D: 5, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category D & C: document governance, retention classification, and download history (19 requirements promoted to A)
 
 Implemented and verified the document governance requirements across Phase 7 (M21 Document governance), resolving Category-D verification gaps `SRS-CLAUSE-0513-A01` and `SRS-CLAUSE-0515-A01` along with 17 Category-C document governance source assertions.

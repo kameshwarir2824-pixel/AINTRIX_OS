@@ -17,6 +17,7 @@ PRIVATE_LAB_DOCTYPES = {
     "Aintrix Compliance Obligation",
     "Aintrix Compliance Reminder",
     "Aintrix Continuity Record",
+    "Aintrix Decision Record",
     "Aintrix Funding Request",
     "Aintrix Goal Measurement",
     "Aintrix Meeting Record",

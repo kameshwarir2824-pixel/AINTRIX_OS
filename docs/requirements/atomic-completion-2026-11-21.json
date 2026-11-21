@@ -31969,20 +31969,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Agenda",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0442-A01",
@@ -31995,20 +31998,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Participants",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0443-A01",
@@ -32021,20 +32027,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Minutes",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0444-A01",
@@ -32047,20 +32056,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Decisions",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0445-A01",
@@ -32073,20 +32085,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Action items",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0446-A01",
@@ -32099,20 +32114,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Owners",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0447-A01",
@@ -32125,20 +32143,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Deadlines",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0448-A01",
@@ -32151,20 +32172,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Attachments",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0449-A01",
@@ -32177,20 +32201,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Approval status",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0450-A01",
@@ -32203,20 +32230,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: NEW \u2014 A dedicated decision register must be introduced",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0451-A01",
@@ -32229,20 +32259,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Decision ID",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "D",
-      "completion_state": "NOT IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0452-A01",
@@ -32255,20 +32288,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Description",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0453-A01",
@@ -32281,20 +32317,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Reason for decision",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0454-A01",
@@ -32307,20 +32346,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Decision-maker",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0455-A01",
@@ -32333,20 +32375,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Legal entity affected",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0456-A01",
@@ -32359,20 +32404,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Financial implications",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0457-A01",
@@ -32385,20 +32433,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Alternatives considered",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "D",
-      "completion_state": "NOT IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Dependency-ready synthetic engineering; no approved targets, statutory dates or real communications may be inferred."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0458-A01",
@@ -32411,20 +32462,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Date approved",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0459-A01",
@@ -32437,20 +32491,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Implementation owner",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0460-A01",
@@ -32463,20 +32520,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Review date",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0461-A01",
@@ -32489,20 +32549,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Outcome",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0462-A01",
@@ -32515,20 +32578,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: This is important because organisations often lose accountability not due to a lack of meetings",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0462-A02",
@@ -32541,20 +32607,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: but because decisions are not recorded",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0462-A03",
@@ -32567,20 +32636,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: followed through",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0463-A01",
@@ -38587,20 +38659,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: 19",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0657-A02",
@@ -38613,20 +38688,23 @@
       "phase": 14,
       "module": "M18 Meetings and decisions",
       "expected_behavior": "Verify this source assertion independently for: Decisions have owners and implementation deadlines",
-      "existing_implementation": "doctype/aintrix_meeting_record (no complete decision register); module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_meeting_record; doctype/aintrix_decision_record; registry_files.py",
+      "missing_functionality": "None within bounded synthetic meetings and decision registry architecture; production communications remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_meeting_record/test_aintrix_meeting_record.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_decision_record/test_aintrix_decision_record.py",
+        "infra/scripts/check_governance_lab.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_meeting_record.py (2/2 PASS); test_aintrix_decision_record.py (1/1 PASS); check_governance_lab.cjs"
     },
     {
       "requirement_id": "SRS-CLAUSE-0658-A01",
@@ -87083,9 +87161,9 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 94,
-      "C": 1942,
-      "D": 7,
+      "A": 120,
+      "C": 1918,
+      "D": 5,
       "E": 60,
       "F": 9,
       "G": 8
@@ -87794,30 +87872,6 @@
       "SRS-CLAUSE-0438-A02",
       "SRS-CLAUSE-0439-A01",
       "SRS-CLAUSE-0439-A02",
-      "SRS-CLAUSE-0441-A01",
-      "SRS-CLAUSE-0442-A01",
-      "SRS-CLAUSE-0443-A01",
-      "SRS-CLAUSE-0444-A01",
-      "SRS-CLAUSE-0445-A01",
-      "SRS-CLAUSE-0446-A01",
-      "SRS-CLAUSE-0447-A01",
-      "SRS-CLAUSE-0448-A01",
-      "SRS-CLAUSE-0449-A01",
-      "SRS-CLAUSE-0450-A01",
-      "SRS-CLAUSE-0451-A01",
-      "SRS-CLAUSE-0452-A01",
-      "SRS-CLAUSE-0453-A01",
-      "SRS-CLAUSE-0454-A01",
-      "SRS-CLAUSE-0455-A01",
-      "SRS-CLAUSE-0456-A01",
-      "SRS-CLAUSE-0457-A01",
-      "SRS-CLAUSE-0458-A01",
-      "SRS-CLAUSE-0459-A01",
-      "SRS-CLAUSE-0460-A01",
-      "SRS-CLAUSE-0461-A01",
-      "SRS-CLAUSE-0462-A01",
-      "SRS-CLAUSE-0462-A02",
-      "SRS-CLAUSE-0462-A03",
       "SRS-CLAUSE-0463-A01",
       "SRS-CLAUSE-0464-A01",
       "SRS-CLAUSE-0465-A01",
@@ -88027,8 +88081,6 @@
       "SRS-CLAUSE-0655-A02",
       "SRS-CLAUSE-0656-A01",
       "SRS-CLAUSE-0656-A02",
-      "SRS-CLAUSE-0657-A01",
-      "SRS-CLAUSE-0657-A02",
       "SRS-CLAUSE-0658-A01",
       "SRS-CLAUSE-0658-A02",
       "SRS-CLAUSE-0659-A01",

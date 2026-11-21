@@ -15,6 +15,15 @@
     "agenda",
     "minutes",
     "decisions",
+    "decision_id",
+    "reason_for_decision",
+    "decision_maker",
+    "financial_implications",
+    "alternatives_considered",
+    "date_approved",
+    "implementation_owner",
+    "review_date",
+    "decision_outcome",
     "compliance_obligation",
     "follow_up_task",
     "status"
@@ -72,6 +81,58 @@
       "fieldname": "decisions",
       "label": "Decisions",
       "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "decision_id",
+      "label": "Decision ID",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "reason_for_decision",
+      "label": "Reason for Decision",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "decision_maker",
+      "label": "Decision-Maker",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "financial_implications",
+      "label": "Financial Implications",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "alternatives_considered",
+      "label": "Alternatives Considered",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "date_approved",
+      "label": "Date Approved",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "implementation_owner",
+      "label": "Implementation Owner",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "review_date",
+      "label": "Review Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "decision_outcome",
+      "label": "Decision Outcome",
+      "fieldtype": "Select",
+      "options": "Pending Review\nApproved\nImplemented\nDeferred\nRejected",
+      "default": "Approved"
     },
     {
       "fieldname": "compliance_obligation",

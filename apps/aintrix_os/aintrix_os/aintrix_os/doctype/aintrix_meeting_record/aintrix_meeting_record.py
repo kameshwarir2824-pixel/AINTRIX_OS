@@ -17,6 +17,13 @@ class AintrixMeetingRecord(Document):
             user = line.strip()
             if user and (not user.endswith("@example.invalid") or not frappe.db.exists("User", user)):
                 frappe.throw(_("Enter one existing synthetic participant login per line."))
+        if self.decision_maker and (not self.decision_maker.endswith("@example.invalid") or not frappe.db.exists("User", self.decision_maker)):
+            frappe.throw(_("Select an existing synthetic decision-maker."))
+        if self.implementation_owner and (not self.implementation_owner.endswith("@example.invalid") or not frappe.db.exists("User", self.implementation_owner)):
+            frappe.throw(_("Select an existing synthetic implementation owner."))
+        if self.decisions and not self.decision_id:
+            num = self.name.split("-")[-1] if self.name and "-" in self.name else "00001"
+            self.decision_id = f"DEC-{num}"
         if self.status == "Recorded" and not (self.minutes or "").strip():
             frappe.throw(_("Enter minutes before recording the meeting."))
         if self.compliance_obligation:

@@ -1,0 +1,124 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Decision Record",
+  "module": "Aintrix OS",
+  "autoname": "DEC-.#####",
+  "title_field": "title",
+  "track_changes": 1,
+  "permissions": [],
+  "field_order": [
+    "title",
+    "decision_id",
+    "company",
+    "description",
+    "reason_for_decision",
+    "decision_maker",
+    "financial_implications",
+    "alternatives_considered",
+    "date_approved",
+    "implementation_owner",
+    "review_date",
+    "outcome",
+    "meeting_record",
+    "follow_up_task"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Decision Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "decision_id",
+      "label": "Decision ID",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Legal Entity Affected",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "reason_for_decision",
+      "label": "Reason for Decision",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "decision_maker",
+      "label": "Decision-Maker",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "financial_implications",
+      "label": "Financial Implications",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "alternatives_considered",
+      "label": "Alternatives Considered",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "date_approved",
+      "label": "Date Approved",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "implementation_owner",
+      "label": "Implementation Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "review_date",
+      "label": "Review Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "outcome",
+      "label": "Outcome",
+      "fieldtype": "Select",
+      "options": "Pending Review\nApproved\nImplemented\nDeferred\nRejected",
+      "default": "Approved",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "meeting_record",
+      "label": "Meeting Record",
+      "fieldtype": "Link",
+      "options": "Aintrix Meeting Record"
+    },
+    {
+      "fieldname": "follow_up_task",
+      "label": "Follow-up Task",
+      "fieldtype": "Link",
+      "options": "Task"
+    }
+  ]
+}
