@@ -3,7 +3,7 @@ import frappe
 
 sites = ("aintrix-phase2.localhost", "aintrix-phase2-workflow.localhost",
          "aintrix-capacity-calendar-recovery.localhost", "aintrix-native-gl-test.localhost", "aintrix-closure-recovery.localhost",
-         "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost")
+         "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost")
 databases = set()
 for site in sites:
     frappe.init(site, sites_path=".")
@@ -31,7 +31,7 @@ for site in sites:
             assert frappe.db.count("User Permission", {"allow": "Company"}) == 0
             for doctype in ("Material Request", "Supplier Quotation"):
                 assert frappe.db.count(doctype, {"docstatus": 1}) == 0
-        if site in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost"):
+        if site in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost"):
             assert frappe.get_meta("Lead").track_changes
             assert not frappe.db.get_single_value("System Settings", "enable_scheduler")
         print(f"PASS {site}: connected identity, MCP and applicable preservation/side-effect assertions")

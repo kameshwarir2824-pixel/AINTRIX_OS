@@ -114,7 +114,7 @@ const endpoint = method => base + '/api/method/aintrix_os.financial_import.' + m
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
             const scan = await new AxeBuilder({ page }).include('[data-aintrix-import-dialog]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-            if (scan.violations.length) console.log(JSON.stringify(scan.violations.map(row => ({ id: row.id, nodes: row.nodes.map(node => node.html) }))));
+            if (scan.violations.length) console.log(JSON.stringify(scan.violations.map(row => ({ id: row.id, nodes: row.nodes.map(node => ({ html: node.html, reason: node.failureSummary })) }))));
             assert.deepEqual(scan.violations.map(row => ({ id: row.id, targets: row.nodes.map(node => node.target) })), []);
             assert.equal(await dialog.evaluate(element => element.scrollWidth > element.clientWidth + 1), false);
         }

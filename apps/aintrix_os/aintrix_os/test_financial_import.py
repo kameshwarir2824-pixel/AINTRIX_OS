@@ -12,6 +12,12 @@ from aintrix_os.financial_import import HEADERS, MAX_BYTES, match_rows, preview,
 
 
 class TestFinancialImport(IntegrationTestCase):
+    def write_context(self):
+        from aintrix_os.lab_reporting import environment_identity
+        frappe.set_user("Administrator")
+        environment_identity()
+        return "Workflow Test Venture"
+
     def source(self, **changes):
         row = dict(zip(HEADERS, ["synthetic-1", "Workflow Test Venture", "2099-06-01", "Expense", "Main", "INR", "100.10", "0"]))
         return {**row, **changes}
@@ -206,3 +212,99 @@ class TestFinancialImport(IntegrationTestCase):
                 get_history(company, "2099-06-01", "2099-06-30")
         frappe.set_user("Administrator")
         self.assertEqual(before, {dt: frappe.db.count(dt) for dt in before})
+
+    def test_rejected_sources_have_immutable_failure_evidence(self):
+        from aintrix_os.financial_import import stage, export_errors, compare_ledger
+        from frappe.utils.file_manager import save_file
+        from hashlib import sha256
+        company=self.write_context()
+        counts={dt:frappe.db.count(dt) for dt in ("GL Entry","Journal Entry","Data Import")}
+        for filename,content in [("rejected-headers.csv",b"wrong,headers\n1,2\n"), ("rejected-workbook.xlsx",b"not an XLSX archive"), ("rejected-encoding.csv",b"\xff\x00")]:
+            source=save_file(filename,content,"Company",company,is_private=1)
+            # Native File may transcode unsupported text encodings. The audit
+            # checksum describes the actual managed source bytes, not a guessed
+            # reconstruction of the upload transport.
+            with open(source.get_full_path(),"rb") as stream:managed_content=stream.read()
+            result=preview(company,source.name,"2099-06-01","2099-06-30")
+            self.assertEqual(result["status"],"REJECTED_SOURCE")
+            self.assertFalse(result["parser_completed"])
+            self.assertIsNone(result["row_count"])
+            self.assertEqual(result["source_sha256"],sha256(managed_content).hexdigest())
+            saved=stage(company,source.name,"2099-06-01","2099-06-30")
+            self.assertEqual(saved["status"],"REJECTED_SOURCE")
+            self.assertEqual(stage(company,source.name,"2099-06-01","2099-06-30")["name"],saved["name"])
+            retained=frappe.get_doc("Aintrix Financial Import",saved["name"])
+            self.assertEqual(retained.owner,"Administrator")
+            self.assertTrue(retained.creation)
+            self.assertEqual(str(retained.period_start),"2099-06-01")
+            self.assertEqual(str(retained.period_end),"2099-06-30")
+            snapshot=frappe.parse_json(retained.validation_snapshot)
+            self.assertTrue(snapshot["source_errors"])
+            self.assertFalse(snapshot["posted"])
+            self.assertFalse(compare_ledger(company,source.name,"2099-06-01","2099-06-30")["comparison_available"])
+            for file_type in ("CSV","XLSX"):
+                export_errors(company,source.name,"2099-06-01","2099-06-30",file_type)
+                self.assertTrue(frappe.local.response.filecontent)
+            with self.assertRaises(frappe.ValidationError):source.delete()
+        self.assertEqual(counts,{dt:frappe.db.count(dt) for dt in counts})
+
+    def test_file_format_is_part_of_validation_identity(self):
+        from aintrix_os.financial_import import stage
+        from frappe.utils.file_manager import save_file
+        company=self.write_context()
+        source=save_file("same-bytes.csv",self.csv([self.source(reference="format-identity")]),"Company",company,is_private=1)
+        csv_stage=stage(company,source.name,"2099-06-01","2099-06-30")
+        alias=frappe.get_doc(doctype="File",file_name="same-bytes.xlsx",file_url=source.file_url,is_private=1,attached_to_doctype="Company",attached_to_name=company).insert()
+        xlsx_stage=stage(company,alias.name,"2099-06-01","2099-06-30")
+        self.assertNotEqual(csv_stage["name"],xlsx_stage["name"])
+        self.assertEqual(xlsx_stage["status"],"REJECTED_SOURCE")
+
+    def test_normalized_cross_file_candidates_preserve_distinctions(self):
+        from aintrix_os.financial_duplicates import find_candidates
+        def evidence(name,checksum,**changes):
+            values=self.source(**changes)
+            return frappe._dict(name=name,company=values["company"],source_file="file-"+name,source_sha256=checksum,
+                validation_snapshot=frappe.as_json(dict(company=values["company"],source_sha256=checksum,status="VALIDATED_ONLY",
+                    rows=[dict(source_row=2,valid=True,values=values)])))
+        first=evidence("newest","a"*64)
+        older=evidence("older","a"*64)
+        second=evidence("second","b"*64,debit="100.1000")
+        result=find_candidates([first,second,older])
+        self.assertEqual(result["candidate_group_count"],1)
+        self.assertEqual(len(result["candidates"][0]["occurrences"]),2)
+        self.assertNotIn("older",[r["import_name"] for r in result["candidates"][0]["occurrences"]])
+        self.assertFalse(result["duplicate_policy_applied"])
+        self.assertFalse(result["records_merged"])
+        newest_invalid=evidence("invalid","a"*64)
+        invalid_snapshot=frappe.parse_json(newest_invalid.validation_snapshot)
+        invalid_snapshot["rows"][0]["valid"]=False
+        newest_invalid.validation_snapshot=frappe.as_json(invalid_snapshot)
+        self.assertEqual(find_candidates([newest_invalid,second,older])["candidate_group_count"],0)
+        invalid_snapshot["status"]="REJECTED_SOURCE"
+        invalid_snapshot["rows"]=[]
+        newest_invalid.validation_snapshot=frappe.as_json(invalid_snapshot)
+        self.assertEqual(find_candidates([newest_invalid,second,older])["candidate_group_count"],0)
+        # A rejected reinterpretation as XLSX does not invalidate a distinct CSV
+        # validation identity with the same raw bytes.
+        newest_invalid.source_format=".xlsx"
+        older.source_format=".csv"
+        self.assertEqual(find_candidates([newest_invalid,second,older])["candidate_group_count"],1)
+        for changes in (dict(reference="different"),dict(currency="USD"),dict(company="Other"),dict(debit="101")):
+            self.assertEqual(find_candidates([first,evidence("other","c"*64,**changes)])["candidate_group_count"],0)
+        for user in ("Guest","phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(user)
+            from aintrix_os.financial_duplicates import get_candidates
+            with self.assertRaises(frappe.PermissionError):get_candidates("Workflow Test Venture","2099-06-01","2099-06-30")
+        frappe.set_user("Administrator")
+
+    def test_actual_oversize_source_never_gets_partial_checksum_evidence(self):
+        from aintrix_os.financial_import import stage
+        from frappe.utils.file_manager import save_file
+        company=self.write_context()
+        source=save_file("synthetic-oversize.csv",b"x"*(MAX_BYTES+1),"Company",company,is_private=1)
+        source.file_size=1
+        source.save()
+        before=frappe.db.count("Aintrix Financial Import")
+        with self.assertRaises(frappe.ValidationError):stage(company,source.name,"2099-06-01","2099-06-30")
+        self.assertEqual(frappe.db.count("Aintrix Financial Import"),before)
+        source.delete()

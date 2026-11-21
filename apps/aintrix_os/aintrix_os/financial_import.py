@@ -19,6 +19,7 @@ from aintrix_os.report_exports import download_report
 HEADERS = ("reference", "company", "posting_date", "account", "cost_center", "currency", "debit", "credit")
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 1000
+VALIDATOR_VERSION = "synthetic-v3"
 
 
 def check_worksheet(content):
@@ -74,6 +75,7 @@ def read_source(filename, content):
         except (UnicodeError, csv.Error) as exc:
             raise ValueError("Use a valid UTF-8 CSV file.") from exc
     elif suffix == ".xlsx":
+        from openpyxl.utils.exceptions import InvalidFileException
         try:
             with ZipFile(BytesIO(content)) as archive:
                 members = archive.infolist()
@@ -105,7 +107,7 @@ def read_source(filename, content):
                     table.append([cell.value if cell.value is not None else "" for cell in cells])
             finally:
                 book.close()
-        except (BadZipFile, OSError, KeyError) as exc:
+        except (BadZipFile, OSError, KeyError, InvalidFileException, SyntaxError) as exc:
             raise ValueError("Use a valid XLSX workbook.") from exc
     else:
         raise ValueError("Only CSV and XLSX are supported.")
@@ -187,7 +189,8 @@ def validate_rows(rows, company, currency, start, end, accounts, centers, fiscal
             "row_count": len(result), "invalid_row_count": invalid, "valid_row_count": len(result) - invalid,
             "valid_row_debit": format(totals["debit"], "f"), "valid_row_credit": format(totals["credit"], "f"),
             "valid_rows_balanced": totals["debit"] == totals["credit"] if not invalid else None,
-            "posting_enabled": False, "posted": False, "approved": False, "validator_version": "synthetic-v2",
+            "posting_enabled": False, "posted": False, "approved": False, "validator_version": VALIDATOR_VERSION,
+            "parser_completed": True, "source_errors": [],
             "native_accounting_validation_executed": False, "duplicate_scope": "within this source file only",
             "limitations": "Synthetic validation template; not an approved import standard. Preview is not persisted until explicitly staged. Duplicate row checks cover this file only. No approval or posting."}
 
@@ -201,12 +204,14 @@ def preview(company, source_file, from_date, to_date):
     if (not document.is_private or document.is_folder or document.attached_to_doctype != "Company"
             or document.attached_to_name != company or not (document.file_url or "").startswith("/private/files/")):
         frappe.throw("Select a private local source attached to the selected Company.", frappe.PermissionError)
-    if not document.file_size or document.file_size > MAX_BYTES:
+    if document.file_size is None or document.file_size > MAX_BYTES:
         frappe.throw("Source must contain 1 byte to 2 MiB.")
     # Read exact bytes: File.get_content may decode text and change checksum semantics.
     document.validate_file_path()
     with open(document.get_full_path(), "rb") as stream:
         content = stream.read(MAX_BYTES + 1)
+    if len(content) > MAX_BYTES:
+        frappe.throw("Source exceeds 2 MiB; no partial checksum will be retained.")
     for doctype in ("Account", "Cost Center", "Fiscal Year"):
         frappe.has_permission(doctype, "read", throw=True)
     accounts = {row.name: row for row in frappe.get_list("Account", filters={"company": company},
@@ -220,17 +225,24 @@ def preview(company, source_file, from_date, to_date):
         rows = read_source(document.file_name, content)
         result = validate_rows(rows, company, frappe.db.get_value("Company", company, "default_currency"), start, end, accounts, centers, periods)
     except ValueError as exc:
-        frappe.throw(str(exc))
+        result = {"status": "REJECTED_SOURCE", "rows": [], "row_count": None,
+            "valid_row_count": None, "invalid_row_count": None, "valid_row_debit": None, "valid_row_credit": None,
+            "valid_rows_balanced": None, "parser_completed": False, "source_errors": [str(exc)],
+            "validator_version": VALIDATOR_VERSION, "posting_enabled": False, "posted": False, "approved": False,
+            "native_accounting_validation_executed": False, "duplicate_scope": "not evaluated: source could not be parsed",
+            "limitations": "Rejected source; no row counts, accounting validity, approval or posting are established."}
     return {**result, "source_file": document.name, "source_sha256": sha256(content).hexdigest(),
-            "company": company, "from_date": start, "to_date": end}
+            "source_size_bytes": len(content), "source_size_metadata_consistent": document.file_size == len(content),
+            "source_format": PurePosixPath(document.file_name).suffix.lower(), "company": company, "from_date": start, "to_date": end}
 
 
 @frappe.whitelist(methods=["POST"])
 def export_errors(company, source_file, from_date, to_date, file_type="CSV"):
     result = preview(company, source_file, from_date, to_date)
     frappe.permissions.can_export("File", raise_exception=True)
-    download_report("Synthetic Import Errors", ["Source SHA256", "Source row", "Errors"],
-        [[result["source_sha256"], row["source_row"], "; ".join(row["errors"])] for row in result["rows"] if row["errors"]], file_type)
+    errors = [[result["source_sha256"], row["source_row"], "; ".join(row["errors"])] for row in result["rows"] if row["errors"]]
+    errors += [[result["source_sha256"], "File", error] for error in result["source_errors"]]
+    download_report("Synthetic Import Errors", ["Source SHA256", "Source row", "Errors"], errors, file_type)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -273,6 +285,9 @@ def match_rows(validation, ledger_rows):
 @frappe.whitelist(methods=["POST"])
 def compare_ledger(company, source_file, from_date, to_date):
     validation = preview(company, source_file, from_date, to_date)
+    if not validation["parser_completed"]:
+        return {"company": company, "source_sha256": validation["source_sha256"], "comparison_available": False,
+                "reason": "Source could not be parsed", "rows": [], "counts": {}, "reconciliation_established": False}
     from aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting import get_ledger
     ledger = get_ledger(company, from_date, to_date)
     return {"company": company, "currency": ledger["currency"], "source_sha256": validation["source_sha256"],
@@ -287,7 +302,7 @@ def stage(company, source_file, from_date, to_date):
     frappe.get_doc("Company", company, for_update=True).check_permission("read")
     frappe.get_doc("File", source_file, for_update=True).check_permission("read")
     result = preview(company, source_file, from_date, to_date)
-    key = sha256(frappe.as_json([result["validator_version"], company, result["source_sha256"], str(result["from_date"]), str(result["to_date"])]).encode()).hexdigest()
+    key = sha256(frappe.as_json([result["validator_version"], result["source_format"], company, result["source_sha256"], str(result["from_date"]), str(result["to_date"])]).encode()).hexdigest()
     existing = frappe.db.get_value("Aintrix Financial Import", key, "name", for_update=True)
     if existing:
         record = frappe.get_doc("Aintrix Financial Import", existing, for_update=True)

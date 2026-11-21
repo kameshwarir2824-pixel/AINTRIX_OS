@@ -43,7 +43,9 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
                 try {
                     const args = { company, from_date, to_date, source_file: values.source_file };
                     const { message } = await frappe.call({ method: 'aintrix_os.financial_import.preview', type: 'POST', args });
-                    resultStatus.textContent = __('{0}: {1} valid rows; {2} invalid rows. Not approved or posted.', [message.status, message.valid_row_count, message.invalid_row_count]);
+                    resultStatus.textContent = message.parser_completed === false
+                        ? __('REJECTED_SOURCE: the file could not be parsed. Row counts are unknown. Not approved or posted.')
+                        : __('{0}: {1} valid rows; {2} invalid rows. Not approved or posted.', [message.status, message.valid_row_count, message.invalid_row_count]);
                     const checksum = document.createElement('p');
                     checksum.textContent = __('Source SHA256: {0}', [message.source_sha256]);
                     checksum.style.overflowWrap = 'anywhere';
@@ -71,6 +73,7 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
                     const compare = document.createElement('button');
                     compare.type = 'button'; compare.className = 'btn btn-default';
                     compare.textContent = __('Compare Source with Native GL');
+                    compare.disabled = message.parser_completed === false;
                     const matching = document.createElement('p'); matching.setAttribute('role', 'status');
                     compare.addEventListener('click', async () => {
                         compare.disabled = true;
@@ -105,6 +108,9 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
                         target.append(download);
                     }
                     const list = document.createElement('ul');
+                    for (const error of message.source_errors || []) {
+                        const item = document.createElement('li'); item.textContent = error; list.append(item);
+                    }
                     for (const row of message.rows) {
                         const item = document.createElement('li');
                         item.textContent = __('Row {0}: {1}', [row.source_row, row.errors.length ? row.errors.join('; ') : __('Valid for preview only')]);
@@ -119,6 +125,19 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
         });
         dialog.show();
         dialog.fields_dict.source_file.$input.attr('aria-label', __('Private source File'));
+        // A collapsed combobox must not retain a dangling ownership reference
+        // when native Link asynchronously replaces its suggestion list.
+        const syncSourcePopup = () => {
+            const field = dialog.fields_dict.source_file;
+            const input = field.$input[0];
+            const popup = field.awesomplete?.ul;
+            input.removeAttribute('aria-owns');
+            if (input.getAttribute('aria-expanded') === 'true' && popup?.isConnected && popup.id) {
+                input.setAttribute('aria-controls', popup.id);
+            } else input.removeAttribute('aria-controls');
+        };
+        dialog.fields_dict.source_file.$input.on('awesomplete-open awesomplete-close blur', syncSourcePopup);
+        syncSourcePopup();
         dialog.$wrapper.on('keydown.aintrix-import', event => {
             if (event.key !== 'Tab') return;
             const controls = [...dialog.$wrapper[0].querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
@@ -154,6 +173,36 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
             link.href = '/desk/aintrix-financial-import/' + encodeURIComponent(row.name);
             link.textContent = [row.status, row.period_start, row.period_end, row.owner, row.creation].join(' · ');
             ledger.append(link);
+        }
+    });
+    page.add_inner_button(__('Review Cross-file Duplicates'), async () => {
+        const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
+        if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        const request = ++ledgerSequence;
+        ledger.replaceChildren(); ledgerStatus.textContent = __('Loading bounded duplicate candidates…');
+        try {
+            const { message } = await frappe.call({ method: 'aintrix_os.financial_duplicates.get_candidates', type: 'GET', args });
+            if (request !== ledgerSequence) return;
+            ledgerStatus.textContent = __('{0} potential duplicate groups from {1} retained imports. Review required; no merge or posting.', [message.candidate_group_count, message.source_import_count]);
+            const limitation = document.createElement('p'); limitation.textContent = message.limitations; ledger.append(limitation);
+            for (const file_type of ['CSV', 'XLSX']) {
+                const link = document.createElement('a'); link.className = 'btn btn-default';
+                link.textContent = __('Export Duplicate Candidates {0}', [file_type]);
+                link.href = '/api/method/aintrix_os.financial_duplicates.export_candidates?' + new URLSearchParams({ ...args, file_type }); ledger.append(link);
+            }
+            for (const row of message.candidates) {
+                const detail = document.createElement('p');
+                detail.textContent = [row.reference, row.posting_date, row.account, row.cost_center, row.currency, row.debit, row.credit].join(' · ');
+                detail.style.overflowWrap = 'anywhere'; ledger.append(detail);
+                for (const source of row.occurrences) {
+                    const link = document.createElement('a');
+                    link.href = '/desk/aintrix-financial-import/' + encodeURIComponent(source.import_name);
+                    link.textContent = __('Evidence {0} · source row {1}', [source.import_name, source.source_row]);
+                    link.style.overflowWrap = 'anywhere'; ledger.append(link);
+                }
+            }
+        } catch {
+            if (request === ledgerSequence) ledgerStatus.textContent = __('Duplicate candidates unavailable. Check access and narrow the Company/date range; no zero-result assumption was made.');
         }
     });
     page.add_inner_button(__('Reconciliation Diagnostics'), async () => {
