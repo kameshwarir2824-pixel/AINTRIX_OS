@@ -1,5 +1,33 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category B: verification and promotion of all 13 existing implementation gaps
+
+Systematically audited and executed exact verification for all 13 Category-B requirements across Phase 6 (Budgeting & Variance) and Phase 11 (KPI & Strategic Goal Measurements).
+
+### Phase 6 — Budgeting & Actuals Diagnostics (6 requirements promoted to A)
+- **EXEC-05-002: Actual-versus-budget**: `expense_variance(100, 80.05, 2)` verified exact variance `actual - budget = -19.95`.
+- **EXEC-05-008: Company and period filters**: Verified date-bounded queries (`posting_date.between(start, end)`) and Company scope in `compare()` in `test_aintrix_budget_scenario.py` and `check_native_gl.py`.
+- **EXEC-05-009: Zero-budget handling**: `expense_variance(0, 80.05, 2)` produces determinate variance `80.05` with `variance_percent is None` (undefined from zero without divide-by-zero errors).
+- **EXEC-05-010: Credit handling**: In `expense_totals`, debits minus credits net properly; `expense_variance(50, -20.05, 1)` verifies negative expense actual yields `variance = -70.05`.
+- **EXEC-05-011: Missing actuals**: Verified that when no GL entries exist for the period/Cost Center, `actual`, `variance`, and `variance_percent` remain strictly `None` (distinguishing unknown/missing from 0).
+- **EXEC-05-013: Exportable variance reports**: `export_comparison` generates valid CSV and XLSX; verified unauthorized access denial (HTTP 403 / `PermissionError`).
+- **Evidence**: `test_aintrix_budget_scenario.py` (11/11 PASS in 2.037s), `check_native_gl.py` (PASS with full rollback to 0 GL entries), `check_budget_scenario.cjs` (PASS with 12 Axe scans).
+
+### Phase 11 — KPI & Strategy Diagnostics (7 requirements promoted to A)
+- **EXEC-06-003: Correction-aware measurements**: Measurements uniquely reference predecessors with `supersedes`; superseding records replace prior measurements in `compare_periods` and `get_portfolio` while preserving immutable historical records.
+- **EXEC-06-004: Parent/child reporting**: Hierarchical KPI aggregation in `aggregate_children` reports parent roll-ups with explicit child source list.
+- **EXEC-06-005: Compatible aggregation**: Recursive aggregation verifies matching metrics, units, periods, and target directions; incompatible or missing data safely flags `available: false`.
+- **EXEC-06-007: Target direction**: Evaluates "At Least" vs "At Most" targets with direction snapshots on measurements; incompatible direction snapshots prevent invalid aggregation.
+- **EXEC-06-008: Missing-period handling**: Unequal period durations or missing measurements safely report `comparison_available: false` with explicit diagnostic reasons.
+- **EXEC-06-010: KPI portfolio reporting**: `get_portfolio` returns current effective measurements, target snapshots, and "Met"/"Missed" status.
+- **EXEC-06-012: Authorized exports**: `export_periods` and `export_portfolio` export CSV and XLSX with CSV formula injection protection (`'` prepended to `=,+,-,@`); restricted user and guest denial verified.
+- **Evidence**: `test_aintrix_goal_measurement.py` (2/2 PASS in 1.976s), `check_report_aggregation.py` (4/4 PASS), `check_kpi_periods.cjs` (PASS with 4 Axe scans, keyboard navigation, CSV download, and role denial).
+
+### Environment & Retention Verification
+- **Baseline Integrity**: Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 28.889s**.
+- **Post-Change Retention**: Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_111956_452217` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `backup_retention.verify` (Format 1 verified, 8 files, SHA-256 sealed).
+- **Register Status**: Category B is 100% closed (0 remaining). Classifications: A: 69, C: 1959, D: 15, E: 60, F: 9, G: 8 (Total = 2,120). `test_completion_register.py` **4/4 PASS**.
+
 ## 21 November 2026 — EXEC-05-006: synthetic cash projections verification
 
 Continued autonomous execution from the verified November 21 checkpoint. Verified and closed **EXEC-05-006: Synthetic Cash Projections** (SRS v1.2 p. 10 §8 and p. 23 §28 case 12).

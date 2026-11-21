@@ -346,7 +346,7 @@ def get_cash_projections(company, from_date, to_date, scenario_type=None, cost_c
                 if cand.company == row.company
                 and cand.cost_center == row.cost_center
                 and (cand.scenario_type or "Expected") == (row.scenario_type or "Expected")
-                and cand.period_end <= row.period_start
+                and cand.period_end < row.period_start
                 and cand.name != row.name
             ]
             if candidates:

@@ -5,6 +5,7 @@ from frappe.tests import IntegrationTestCase
 
 from aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection import (
     compare,
+    export_comparison,
     get_versions,
     get_cash_projections,
     create_cash_scenario,
@@ -480,4 +481,76 @@ class TestAintrixBudgetScenario(IntegrationTestCase):
                     period_end="2097-01-31",
                     notes="Unauthorized",
                 )
+        frappe.set_user("Administrator")
+
+    def test_actual_versus_budget_variance_and_diagnostics(self):
+        """EXEC-05-002, 008, 009, 010, 011, 013: Budget variance, filters, zero budget, credits, missing actuals, and export."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        cost_center = "Main - WTV"
+        from aintrix_os.finance_diagnostics import expense_variance
+
+        # 1. EXEC-05-002: Actual-versus-budget arithmetic (variance = actual - budget)
+        calc1 = expense_variance(100, 80.05, 2)
+        self.assertEqual(calc1["actual"], Decimal("80.05"))
+        self.assertEqual(calc1["variance"], Decimal("-19.95"))
+        self.assertEqual(round(calc1["variance_percent"], 2), Decimal("-19.95"))
+
+        # 2. EXEC-05-008: Company and period filters
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Variance filter test",
+            company=company,
+            cost_center=cost_center,
+            period_start="2096-03-01",
+            period_end="2096-03-31",
+            budget_amount=500.00,
+            forecast_amount=600.00,
+            notes="Testing filter bounds",
+        ).insert()
+
+        # Query matching period
+        rows_match = compare(company, "2096-03-01", "2096-03-31")
+        self.assertTrue(any(r.name == scenario.name for r in rows_match))
+
+        # Query non-overlapping period
+        rows_outside = compare(company, "2096-04-01", "2096-04-30")
+        self.assertFalse(any(r.name == scenario.name for r in rows_outside))
+
+        # 3. EXEC-05-009: Zero-budget handling
+        calc_zero = expense_variance(0, 80.05, 2)
+        self.assertEqual(calc_zero["actual"], Decimal("80.05"))
+        self.assertEqual(calc_zero["variance"], Decimal("80.05"))
+        self.assertIsNone(calc_zero["variance_percent"])
+
+        # 4. EXEC-05-010: Credit handling (expense credits net against debits)
+        calc_credit = expense_variance(50, -20.05, 1)
+        self.assertEqual(calc_credit["actual"], Decimal("-20.05"))
+        self.assertEqual(calc_credit["variance"], Decimal("-70.05"))
+
+        # 5. EXEC-05-011: Missing actuals (zero entries leaves actual, variance, variance_percent strictly None)
+        calc_missing = expense_variance(100, 0, 0)
+        self.assertIsNone(calc_missing["actual"])
+        self.assertIsNone(calc_missing["variance"])
+        self.assertIsNone(calc_missing["variance_percent"])
+
+        # Compare row in workflow site where no GL entries exist for 2096-03-01
+        sc_row = next(r for r in rows_match if r.name == scenario.name)
+        self.assertEqual(sc_row.expense_entries, 0)
+        self.assertIsNone(sc_row.expense_actual)
+        self.assertIsNone(sc_row.diagnostic_actual_variance)
+
+        # 6. EXEC-05-013: Exportable variance reports (CSV and XLSX)
+        for ftype in ("CSV", "XLSX"):
+            frappe.local.response = frappe._dict({"docs": []})
+            export_comparison(company, "2096-03-01", "2096-03-31", file_type=ftype)
+            self.assertTrue(frappe.response.filecontent)
+
+        # Access denial for restricted users and guest
+        for user in ("Guest", "phase2-workflow-restricted@example.invalid"):
+            frappe.set_user(user)
+            with self.assertRaises(frappe.PermissionError):
+                compare(company, "2096-03-01", "2096-03-31")
+            with self.assertRaises(frappe.PermissionError):
+                export_comparison(company, "2096-03-01", "2096-03-31", file_type="CSV")
         frappe.set_user("Administrator")
