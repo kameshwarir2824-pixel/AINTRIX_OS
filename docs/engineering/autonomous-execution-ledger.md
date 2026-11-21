@@ -1,5 +1,38 @@
 # Autonomous execution ledger
 
+## 21 November 2026 — Category D Complete: two verified legal entities and architecture validation (V2-P17-B19-A01 promoted to A)
+
+Implemented and verified the final Category-D requirement `V2-P17-B19-A01` ("Start small: Two verified legal entities and a few representative finance/operational workflows are sufficient to validate architecture before onboarding every venture") across Phase 15 (M25 QA and acceptance). With this promotion, **all 15 Category-D requirements have reached ENGINEERING VERIFIED (Category D count = 0)**.
+
+### Implemented Requirements & Verifications
+- **Two Verified Legal Entities in Registry**:
+  - Validated exact registration of two active legal entities in `Aintrix Entity Profile`: `WTV` (`Workflow Test Venture`) and `WSC` (`Workflow Setup Company`).
+  - Verified active registry status (`inactive = 0`), unique entity codes, and valid ERPNext Company linkages with configured default currencies.
+- **Representative Finance Workflows**:
+  - Validated synthetic cash projection and cash runway indicator calculation in `Aintrix Budget Scenario` with explicit opening cash, expected monthly collections, and negative cash runway depletion.
+  - Validated strict pre-ledger journal entry posting denial under ADR-0003 enforcement across entities.
+  - Validated funding request intake and approval threshold boundaries under governed execution isolation.
+- **Representative Operational & Governance Workflows**:
+  - Validated draft agreement lifecycle with statutory retention classifications (`Permanent Statutory`) and download audit history.
+  - Validated corporate board meeting records and dedicated decision records with multi-option alternatives analysis, implementation owners, and follow-up Task linkages.
+  - Validated synthetic recruitment pipeline (`Aintrix Candidate Record`) and performance evaluation review lifecycle.
+- **Cross-Entity Boundary Isolation**:
+  - Enforced strict isolation barriers: candidate department assignment across entities rejected; decision follow-up task assignment across entities rejected.
+- **Promoted Requirement**:
+  - `V2-P17-B19-A01` (Two verified legal entities and representative finance/operational workflows). Category D count now reaches **0**.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_two_verified_entities_architecture.py`: **4/4 PASS in 4.755s** (testing two legal entities in registry, representative finance workflows, representative operational workflows, and cross-entity boundary isolation).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 42.558s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261121_124640_121912` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,615,464 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 1 requirement to A (Category D: 1 -> 0).
+  - Updated register counts: A: 135, C: 1908, D: 0, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category D & C: HR recruitment pipeline, interview records, onboarding, and performance reviews (14 requirements promoted to A)
 
 Implemented and verified synthetic HR lifecycle governance requirements across Phase 14 (M15 HR), resolving 4 Category-D verification gaps (`SRS-CLAUSE-0389-A01` Hiring pipeline, `SRS-CLAUSE-0390-A01` Interview records, `SRS-CLAUSE-0392-A01` Onboarding, `SRS-CLAUSE-0393-A01` Performance reviews) along with 10 Category-C HR source assertions (`SRS-CLAUSE-0382-A01` through `0388-A01`, `0391-A01`, `0394-A01`, `0395-A01`).
