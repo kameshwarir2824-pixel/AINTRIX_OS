@@ -18,6 +18,92 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
     ledgerStatus.setAttribute('role', 'status');
     page.main.append(ledgerStatus, ledger);
     let ledgerSequence = 0;
+    page.add_inner_button(__('Validate Financial Source'), () => {
+        const opener = document.activeElement;
+        const company = page.fields_dict.company.get_value();
+        const from_date = page.fields_dict.from_date.get_value();
+        const to_date = page.fields_dict.to_date.get_value();
+        if (!company || !from_date || !to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        const dialog = new frappe.ui.Dialog({
+            title: __('Synthetic Financial Source Validation'),
+            fields: [
+                { fieldtype: 'HTML', fieldname: 'notice', options: '<p>' + __('Validate a private CSV or XLSX attached to the selected Company. Posting and approval remain disabled. Use the synthetic template headers in order.') + '</p>' },
+                { fieldtype: 'Link', fieldname: 'source_file', label: __('Private source File'), options: 'File', reqd: 1,
+                    get_query: () => ({ filters: { attached_to_doctype: 'Company', attached_to_name: company, is_private: 1, is_folder: 0 } }) },
+                { fieldtype: 'HTML', fieldname: 'result' },
+            ],
+            primary_action_label: __('Validate Only'),
+            async primary_action(values) {
+                const target = dialog.fields_dict.result.$wrapper[0];
+                const resultStatus = document.createElement('p');
+                resultStatus.setAttribute('role', 'status');
+                resultStatus.textContent = __('Validating source…');
+                target.replaceChildren(resultStatus);
+                dialog.disable_primary_action();
+                try {
+                    const args = { company, from_date, to_date, source_file: values.source_file };
+                    const { message } = await frappe.call({ method: 'aintrix_os.financial_import.preview', type: 'POST', args });
+                    resultStatus.textContent = __('{0}: {1} valid rows; {2} invalid rows. Not approved or posted.', [message.status, message.valid_row_count, message.invalid_row_count]);
+                    const checksum = document.createElement('p');
+                    checksum.textContent = __('Source SHA256: {0}', [message.source_sha256]);
+                    checksum.style.overflowWrap = 'anywhere';
+                    target.append(checksum);
+                    const limitation = document.createElement('p');
+                    limitation.textContent = message.limitations;
+                    target.append(limitation);
+                    for (const file_type of ['CSV', 'XLSX']) {
+                        const download = document.createElement('button');
+                        download.type = 'button'; download.className = 'btn btn-default';
+                        download.textContent = __('Export Errors {0}', [file_type]);
+                        download.addEventListener('click', async () => {
+                            download.disabled = true;
+                            try {
+                                const response = await fetch('/api/method/aintrix_os.financial_import.export_errors', {
+                                    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': frappe.csrf_token },
+                                    body: new URLSearchParams({ ...args, file_type }),
+                                });
+                                if (!response.ok) throw new Error('Download denied');
+                                const url = URL.createObjectURL(await response.blob());
+                                const link = document.createElement('a'); link.href = url;
+                                link.download = 'Synthetic Import Errors.' + file_type.toLowerCase(); link.click();
+                                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                            } catch { frappe.msgprint(__('Validation errors could not be exported.')); }
+                            finally { download.disabled = false; }
+                        });
+                        target.append(download);
+                    }
+                    const list = document.createElement('ul');
+                    for (const row of message.rows) {
+                        const item = document.createElement('li');
+                        item.textContent = __('Row {0}: {1}', [row.source_row, row.errors.length ? row.errors.join('; ') : __('Valid for preview only')]);
+                        list.append(item);
+                    }
+                    target.append(list);
+                } catch {
+                    resultStatus.setAttribute('role', 'alert');
+                    resultStatus.textContent = __('Source validation failed. Check the file, template and permissions.');
+                } finally { dialog.enable_primary_action(); }
+            },
+        });
+        dialog.show();
+        dialog.fields_dict.source_file.$input.attr('aria-label', __('Private source File'));
+        dialog.$wrapper.on('keydown.aintrix-import', event => {
+            if (event.key !== 'Tab') return;
+            const controls = [...dialog.$wrapper[0].querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
+                .filter(element => element.getClientRects().length && element.tabIndex >= 0);
+            const first = controls[0], last = controls[controls.length - 1];
+            if (first && ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last))) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        });
+        dialog.$wrapper.one('hidden.bs.modal', () => { if (opener?.isConnected) opener.focus(); });
+    });
+    for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Validation Template {0}', [file_type]), () => {
+        const company = page.fields_dict.company.get_value();
+        if (!company) return frappe.msgprint(__('Select a Company.'));
+        window.open('/api/method/aintrix_os.financial_import.template?' + new URLSearchParams({ company, file_type }), '_blank', 'noopener');
+    });
     page.add_inner_button(__('Reconciliation Diagnostics'), async () => {
         const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
         if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));

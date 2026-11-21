@@ -1,0 +1,193 @@
+"""Bounded synthetic financial source validation. Never creates accounting entries."""
+
+import csv
+import re
+from collections import Counter
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+from io import BytesIO, StringIO
+from pathlib import PurePosixPath
+from zipfile import BadZipFile, ZipFile
+
+import frappe
+
+from aintrix_os.lab_reporting import company_scope, reporting_dates
+from aintrix_os.report_exports import download_report
+
+HEADERS = ("reference", "company", "posting_date", "account", "cost_center", "currency", "debit", "credit")
+MAX_BYTES = 2 * 1024 * 1024
+MAX_ROWS = 1000
+
+
+def read_source(filename, content):
+    """Reject executable cells, archive expansion, ambiguous headers and truncation."""
+    if not isinstance(content, bytes) or not content or len(content) > MAX_BYTES:
+        raise ValueError("Source must contain 1 byte to 2 MiB.")
+    suffix = PurePosixPath(filename).suffix.lower()
+    if suffix == ".csv":
+        try:
+            text = content.decode("utf-8-sig")
+            if "\x00" in text:
+                raise ValueError("NUL bytes are not supported.")
+            table = list(csv.reader(StringIO(text, newline=""), strict=True))
+        except (UnicodeError, csv.Error) as exc:
+            raise ValueError("Use a valid UTF-8 CSV file.") from exc
+    elif suffix == ".xlsx":
+        try:
+            with ZipFile(BytesIO(content)) as archive:
+                members = archive.infolist()
+                if (len(members) > 100 or sum(item.file_size for item in members) > 8 * MAX_BYTES
+                        or any(item.flag_bits & 1 for item in members)
+                        or any("externalLinks/" in item.filename or "vbaProject" in item.filename for item in members)):
+                    raise ValueError("Unsupported or oversized workbook archive.")
+            from openpyxl import load_workbook
+            book = load_workbook(BytesIO(content), read_only=True, data_only=False, keep_links=False)
+            try:
+                if len(book.sheetnames) != 1:
+                    raise ValueError("Use exactly one worksheet.")
+                sheet = book.active
+                if sheet.max_row and sheet.max_row > MAX_ROWS + 1 or sheet.max_column and sheet.max_column > len(HEADERS):
+                    raise ValueError("Workbook exceeds row or column limits.")
+                table = []
+                for cells in sheet.iter_rows():
+                    if len(table) > MAX_ROWS:
+                        raise ValueError("Use at most 1,000 source rows.")
+                    if any(cell.data_type in ("f", "e") for cell in cells):
+                        raise ValueError("Formula and error cells are not supported.")
+                    table.append([cell.value if cell.value is not None else "" for cell in cells])
+            finally:
+                book.close()
+        except (BadZipFile, OSError, KeyError) as exc:
+            raise ValueError("Use a valid XLSX workbook.") from exc
+    else:
+        raise ValueError("Only CSV and XLSX are supported.")
+    if not table or tuple(table[0]) != HEADERS:
+        raise ValueError("Headers must exactly match the synthetic template, in order.")
+    if not 1 <= len(table) - 1 <= MAX_ROWS:
+        raise ValueError("Use 1 to 1,000 source rows.")
+    if any(len(row) != len(HEADERS) for row in table[1:]):
+        raise ValueError("Each row must have exactly eight columns.")
+    return [dict(zip(HEADERS, row)) for row in table[1:]]
+
+
+def validate_rows(rows, company, currency, start, end, accounts, centers, fiscal_periods):
+    """Pure calculation using explicitly authorized native master snapshots."""
+    references = Counter(str(row["reference"]).strip() for row in rows)
+    seen = set()
+    result = []
+    totals = {"debit": Decimal(0), "credit": Decimal(0)}
+    for number, source in enumerate(rows, 2):
+        row = {key: str(value).strip() for key, value in source.items()}
+        errors = []
+        reference = row["reference"]
+        if not reference or len(reference) > 140:
+            errors.append("reference: required, maximum 140 characters")
+        if references[reference] > 1:
+            errors.append("reference: duplicate in source")
+        fingerprint = sha256(frappe.as_json(row).encode()).hexdigest()
+        if fingerprint in seen:
+            errors.append("row: duplicate content in source")
+        seen.add(fingerprint)
+        if row["company"] != company:
+            errors.append("company: must match selected Company")
+        if row["currency"] != currency:
+            errors.append("currency: must match Company currency")
+        account = accounts.get(row["account"])
+        if not account or account["is_group"] or account["disabled"]:
+            errors.append("account: select an enabled leaf Account in this Company")
+        elif account["account_currency"] and account["account_currency"] != currency:
+            errors.append("account: account currency is incompatible")
+        if row["cost_center"] not in centers:
+            errors.append("cost_center: select an enabled leaf Cost Center in this Company")
+        try:
+            raw_date = source["posting_date"]
+            if isinstance(raw_date, datetime):
+                if raw_date.time().isoformat() != "00:00:00":
+                    raise ValueError
+                posting_date = raw_date.date()
+            elif isinstance(raw_date, date):
+                posting_date = raw_date
+            else:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["posting_date"]):
+                    raise ValueError
+                posting_date = date.fromisoformat(row["posting_date"])
+            if not start <= posting_date <= end:
+                errors.append("posting_date: outside selected period")
+            if sum(begin <= posting_date <= finish for begin, finish in fiscal_periods) != 1:
+                errors.append("posting_date: requires exactly one enabled Company fiscal year")
+            row["posting_date"] = posting_date.isoformat()
+        except (ValueError, TypeError):
+            errors.append("posting_date: use YYYY-MM-DD or a date cell")
+        amounts = {}
+        for field in ("debit", "credit"):
+            try:
+                amount = Decimal(row[field])
+                if not amount.is_finite() or amount < 0 or amount > Decimal("999999999999.999999") or amount.as_tuple().exponent < -6:
+                    raise ValueError
+                amounts[field] = amount
+                row[field] = format(amount, "f")
+            except (InvalidOperation, ValueError):
+                errors.append(field + ": use a finite nonnegative amount with at most six decimal places")
+        if len(amounts) == 2 and ((amounts["debit"] > 0) == (amounts["credit"] > 0)):
+            errors.append("amount: exactly one of debit or credit must be positive")
+        if not errors:
+            for field in totals:
+                totals[field] += amounts[field]
+        result.append({"source_row": number, "values": row, "errors": errors, "valid": not errors})
+    invalid = sum(not row["valid"] for row in result)
+    return {"status": "INVALID" if invalid else "VALIDATED_ONLY", "rows": result,
+            "row_count": len(result), "invalid_row_count": invalid, "valid_row_count": len(result) - invalid,
+            "valid_row_debit": format(totals["debit"], "f"), "valid_row_credit": format(totals["credit"], "f"),
+            "valid_rows_balanced": totals["debit"] == totals["credit"] if not invalid else None,
+            "posting_enabled": False, "posted": False, "approved": False,
+            "native_accounting_validation_executed": False, "duplicate_scope": "within this source file only",
+            "limitations": "Synthetic validation template; not an approved import standard. No durable staging, cross-import deduplication, approval or posting."}
+
+
+@frappe.whitelist(methods=["POST"])
+def preview(company, source_file, from_date, to_date):
+    company_scope(company)
+    start, end = reporting_dates(from_date, to_date)
+    document = frappe.get_doc("File", source_file)
+    document.check_permission("read")
+    if (not document.is_private or document.is_folder or document.attached_to_doctype != "Company"
+            or document.attached_to_name != company or not (document.file_url or "").startswith("/private/files/")):
+        frappe.throw("Select a private local source attached to the selected Company.", frappe.PermissionError)
+    if not document.file_size or document.file_size > MAX_BYTES:
+        frappe.throw("Source must contain 1 byte to 2 MiB.")
+    # Read exact bytes: File.get_content may decode text and change checksum semantics.
+    document.validate_file_path()
+    with open(document.get_full_path(), "rb") as stream:
+        content = stream.read(MAX_BYTES + 1)
+    for doctype in ("Account", "Cost Center", "Fiscal Year"):
+        frappe.has_permission(doctype, "read", throw=True)
+    accounts = {row.name: row for row in frappe.get_list("Account", filters={"company": company},
+        fields=["name", "is_group", "disabled", "account_currency"], limit=0)}
+    centers = set(frappe.get_list("Cost Center", filters={"company": company, "is_group": 0, "disabled": 0}, pluck="name", limit=0))
+    # Native ERPNext: an empty Fiscal Year Company table means all Companies.
+    from erpnext.accounts.utils import get_fiscal_years
+    years = get_fiscal_years(company=company, verbose=0)
+    periods = [(frappe.utils.getdate(year.year_start_date), frappe.utils.getdate(year.year_end_date)) for year in years]
+    try:
+        rows = read_source(document.file_name, content)
+        result = validate_rows(rows, company, frappe.db.get_value("Company", company, "default_currency"), start, end, accounts, centers, periods)
+    except ValueError as exc:
+        frappe.throw(str(exc))
+    return {**result, "source_file": document.name, "source_sha256": sha256(content).hexdigest(),
+            "company": company, "from_date": start, "to_date": end}
+
+
+@frappe.whitelist(methods=["POST"])
+def export_errors(company, source_file, from_date, to_date, file_type="CSV"):
+    result = preview(company, source_file, from_date, to_date)
+    frappe.permissions.can_export("File", raise_exception=True)
+    download_report("Synthetic Import Errors", ["Source SHA256", "Source row", "Errors"],
+        [[result["source_sha256"], row["source_row"], "; ".join(row["errors"])] for row in result["rows"] if row["errors"]], file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def template(company, file_type="CSV"):
+    company_scope(company)
+    frappe.permissions.can_export("File", raise_exception=True)
+    download_report("Synthetic Validation Template", list(HEADERS), [], file_type)
