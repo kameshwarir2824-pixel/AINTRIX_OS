@@ -51,6 +51,38 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
                     const limitation = document.createElement('p');
                     limitation.textContent = message.limitations;
                     target.append(limitation);
+                    const stage = document.createElement('button');
+                    stage.type = 'button'; stage.className = 'btn btn-default';
+                    stage.textContent = __('Retain Validation Evidence');
+                    const staged = document.createElement('p'); staged.setAttribute('role', 'status');
+                    stage.addEventListener('click', async () => {
+                        stage.disabled = true;
+                        try {
+                            const { message: saved } = await frappe.call({ method: 'aintrix_os.financial_import.stage', type: 'POST', args });
+                            staged.replaceChildren();
+                            const link = document.createElement('a');
+                            link.href = '/desk/aintrix-financial-import/' + encodeURIComponent(saved.name);
+                            link.textContent = __('{0} evidence retained; not approved or posted. Open immutable record.', [saved.status]);
+                            staged.append(link);
+                        } catch { staged.textContent = __('Validation evidence could not be retained.'); }
+                        finally { stage.disabled = false; }
+                    });
+                    target.append(stage, staged);
+                    const compare = document.createElement('button');
+                    compare.type = 'button'; compare.className = 'btn btn-default';
+                    compare.textContent = __('Compare Source with Native GL');
+                    const matching = document.createElement('p'); matching.setAttribute('role', 'status');
+                    compare.addEventListener('click', async () => {
+                        compare.disabled = true;
+                        matching.textContent = __('Comparing exact accounting fields…');
+                        try {
+                            const { message: report } = await frappe.call({ method: 'aintrix_os.financial_import.compare_ledger', type: 'POST', args });
+                            matching.textContent = __('Exact field diagnostics; reconciliation is not established. {0}', [
+                                report.rows.map(row => __('Row {0}: {1}', [row.source_row, row.status])).join('; ')]);
+                        } catch { matching.textContent = __('Source-to-ledger diagnostics could not be loaded.'); }
+                        finally { compare.disabled = false; }
+                    });
+                    target.append(compare, matching);
                     for (const file_type of ['CSV', 'XLSX']) {
                         const download = document.createElement('button');
                         download.type = 'button'; download.className = 'btn btn-default';
@@ -90,11 +122,11 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
         dialog.$wrapper.on('keydown.aintrix-import', event => {
             if (event.key !== 'Tab') return;
             const controls = [...dialog.$wrapper[0].querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
-                .filter(element => element.getClientRects().length && element.tabIndex >= 0);
-            const first = controls[0], last = controls[controls.length - 1];
-            if (first && ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last))) {
+                .filter(element => element.getClientRects().length && element.tabIndex >= 0 && getComputedStyle(element).visibility !== 'hidden');
+            if (controls.length) {
                 event.preventDefault();
-                (event.shiftKey ? last : first).focus();
+                const current = controls.indexOf(document.activeElement);
+                controls[(current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus();
             }
         });
         dialog.$wrapper.one('hidden.bs.modal', () => { if (opener?.isConnected) opener.focus(); });
@@ -103,6 +135,26 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
         const company = page.fields_dict.company.get_value();
         if (!company) return frappe.msgprint(__('Select a Company.'));
         window.open('/api/method/aintrix_os.financial_import.template?' + new URLSearchParams({ company, file_type }), '_blank', 'noopener');
+    });
+    page.add_inner_button(__('Import Validation History'), async () => {
+        const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
+        if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
+        const request = ++ledgerSequence;
+        const { message } = await frappe.call({ method: 'aintrix_os.financial_import.get_history', type: 'GET', args });
+        if (request !== ledgerSequence) return;
+        ledger.replaceChildren();
+        ledgerStatus.textContent = __('{0} retained validation records. No financial posting is established.', [message.length]);
+        for (const file_type of ['CSV', 'XLSX']) {
+            const link = document.createElement('a'); link.className = 'btn btn-default';
+            link.textContent = __('Export Import History {0}', [file_type]);
+            link.href = '/api/method/aintrix_os.financial_import.export_history?' + new URLSearchParams({ ...args, file_type }); ledger.append(link);
+        }
+        for (const row of message) {
+            const link = document.createElement('a');
+            link.href = '/desk/aintrix-financial-import/' + encodeURIComponent(row.name);
+            link.textContent = [row.status, row.period_start, row.period_end, row.owner, row.creation].join(' · ');
+            ledger.append(link);
+        }
     });
     page.add_inner_button(__('Reconciliation Diagnostics'), async () => {
         const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };

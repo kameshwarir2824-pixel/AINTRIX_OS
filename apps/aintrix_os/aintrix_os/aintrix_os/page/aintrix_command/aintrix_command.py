@@ -34,6 +34,7 @@ def get_summary(company=None, scope="Company", from_date=None, to_date=None):
         ("Due compliance reviews", "Aintrix Compliance Obligation", {"status": "Pending", "due_date": ["<=", as_of]}),
         ("Meetings with follow-up Tasks", "Aintrix Meeting Record", {"follow_up_task": ["is", "set"]}),
         ("Native active GL entries", "GL Entry", {"is_cancelled": 0}),
+        ("Retained import validations (not postings)", "Aintrix Financial Import", {}),
         ("Vendor reviews", "Aintrix Vendor Review", {}),
         ("Capacity allocation history events", "Aintrix Capacity Allocation", {}),
         ("Funding intake awaiting review", "Aintrix Funding Request", {"status": "Ready for Review"}),

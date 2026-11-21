@@ -1,0 +1,18 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Financial Import",
+  "module": "Aintrix OS",
+  "autoname": "field:stage_key",
+  "permissions": [],
+  "field_order": ["company", "source_file", "source_sha256", "period_start", "period_end", "status", "validation_snapshot", "stage_key"],
+  "fields": [
+    {"fieldname": "company", "label": "Company", "fieldtype": "Link", "options": "Company", "reqd": 1, "read_only": 1, "in_list_view": 1},
+    {"fieldname": "source_file", "label": "Private Source File", "fieldtype": "Link", "options": "File", "reqd": 1, "read_only": 1, "search_index": 1},
+    {"fieldname": "source_sha256", "label": "Source SHA256", "fieldtype": "Data", "reqd": 1, "read_only": 1},
+    {"fieldname": "period_start", "label": "Period Start", "fieldtype": "Date", "reqd": 1, "read_only": 1},
+    {"fieldname": "period_end", "label": "Period End", "fieldtype": "Date", "reqd": 1, "read_only": 1},
+    {"fieldname": "status", "label": "Validation Status (Not Posting)", "fieldtype": "Select", "options": "INVALID\nVALIDATED_ONLY", "reqd": 1, "read_only": 1, "in_list_view": 1},
+    {"fieldname": "validation_snapshot", "label": "Immutable Validation Snapshot", "fieldtype": "Long Text", "reqd": 1, "read_only": 1},
+    {"fieldname": "stage_key", "label": "Idempotency Key", "fieldtype": "Data", "unique": 1, "reqd": 1, "read_only": 1}
+  ]
+}

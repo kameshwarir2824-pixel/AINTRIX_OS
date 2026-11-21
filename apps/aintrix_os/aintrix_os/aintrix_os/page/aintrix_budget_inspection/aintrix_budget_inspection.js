@@ -12,6 +12,42 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
     page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
 
     let sequence = 0;
+    page.add_inner_button(__('Compare Versions'), async () => {
+        const filters = page.get_form_values();
+        const request = ++sequence;
+        results.replaceChildren();
+        if (!filters.company || !filters.from_date || !filters.to_date) {
+            status.textContent = __('Select a Company and reporting dates.'); return;
+        }
+        status.textContent = __('Loading estimate revision history…');
+        try {
+            const { message } = await frappe.call({ method: 'aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection.get_versions', type: 'GET', args: filters });
+            if (request !== sequence) return;
+            status.textContent = message.length ? __('Synthetic estimate versions; these are not approved budgets or actual ledger values.') : __('No scenario versions within the selected dates.');
+            for (const file_type of ['CSV', 'XLSX']) {
+                const link = document.createElement('a'); link.className = 'btn btn-default';
+                link.textContent = __('Export Versions {0}', [file_type]);
+                link.href = '/api/method/aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection.export_versions?' + new URLSearchParams({ ...filters, file_type });
+                results.append(link);
+            }
+            for (const row of message) {
+                const card = document.createElement('article');
+                const link = document.createElement('a');
+                link.href = '/desk/aintrix-budget-scenario/' + encodeURIComponent(row.name);
+                link.textContent = __('{0} · Version {1} · {2}', [row.cost_center, row.version_number, row.is_latest ? __('Latest estimate') : __('Historical estimate')]);
+                const detail = document.createElement('p');
+                detail.textContent = __('{0} to {1} · {2} · Budget {3} · Forecast {4}', [row.period_start, row.period_end, row.currency, row.budget_amount, row.forecast_amount]);
+                const change = document.createElement('p');
+                change.textContent = row.previous_scenario && row.comparison_available
+                    ? __('Change from {0}: budget {1}; forecast {2}. Percentage change: budget {3}; forecast {4}.', [row.previous_scenario, row.budget_change, row.forecast_change,
+                        row.budget_change_percent === null ? __('Undefined from zero') : row.budget_change_percent + '%',
+                        row.forecast_change_percent === null ? __('Undefined from zero') : row.forecast_change_percent + '%'])
+                    : row.previous_scenario ? __('Predecessor comparison unavailable.') : __('Initial estimate; no predecessor.');
+                const assumptions = document.createElement('p'); assumptions.textContent = row.notes;
+                card.append(link, detail, change, assumptions); results.append(card);
+            }
+        } catch { if (request === sequence) status.textContent = __('Estimate versions could not be loaded.'); }
+    });
     for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
         const filters = page.get_form_values();
         if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));

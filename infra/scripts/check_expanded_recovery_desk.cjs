@@ -27,14 +27,27 @@ async function check() {
         await login(restricted, 'phase2-workflow-restricted@example.invalid', 'restricted');
         const types = ['Aintrix Agreement Revision', 'Aintrix Goal Measurement', 'Opportunity',
             'Aintrix Funding Request', 'Aintrix Meeting Record', 'Aintrix Summary Audit'];
-        if (['aintrix-capacity-calendar-recovery.localhost', 'aintrix-closure-recovery.localhost'].includes(site)) types.push('Aintrix Working Calendar', 'Aintrix Capacity Allocation');
-        if (site === 'aintrix-closure-recovery.localhost') types.push('Aintrix Continuity Record');
+        if (['aintrix-capacity-calendar-recovery.localhost', 'aintrix-closure-recovery.localhost', 'aintrix-atomic-recovery.localhost', 'aintrix-import-recovery.localhost', 'aintrix-final-import-recovery.localhost'].includes(site)) types.push('Aintrix Working Calendar', 'Aintrix Capacity Allocation');
+        if (['aintrix-closure-recovery.localhost', 'aintrix-atomic-recovery.localhost', 'aintrix-import-recovery.localhost', 'aintrix-final-import-recovery.localhost'].includes(site)) types.push('Aintrix Continuity Record');
+        if (['aintrix-import-recovery.localhost', 'aintrix-final-import-recovery.localhost'].includes(site)) types.push('Aintrix Financial Import');
         for (const type of types) {
             const collection = await admin.request.get(resource(type), { params: { limit_page_length: '1' } });
             assert.equal(collection.status(), 200, type);
             const [{ name }] = (await collection.json()).data;
             const response = await admin.request.get(resource(type, name));
             assert.equal(response.status(), 200, type);
+            if (type === 'Aintrix Financial Import') {
+                const record = (await response.json()).data;
+                const snapshot = JSON.parse(record.validation_snapshot);
+                assert.equal(snapshot.posted, false);
+                assert.equal(snapshot.approved, false);
+                const file = (await (await admin.request.get(resource('File', record.source_file))).json()).data;
+                assert.equal(file.is_private, 1);
+                const bytes = await admin.request.get(base + file.file_url);
+                assert.equal(bytes.status(), 200);
+                assert.equal(createHash('sha256').update(await bytes.body()).digest('hex'), record.source_sha256);
+                for (const actor of [restricted, guest]) assert.equal((await actor.request.get(base + file.file_url)).status(), 403);
+            }
             if (type === 'Aintrix Agreement Revision') {
                 const revision = (await response.json()).data;
                 const fileApi = resource('File', revision.document_file);

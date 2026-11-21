@@ -9,8 +9,8 @@ from aintrix_os.report_exports import download_report
 
 class ReportChecks(unittest.TestCase):
     def setUp(self):
-        self.parent = frappe._dict(metric="Count", measurement_unit="units", target_direction="At Least")
-        self.children = [frappe._dict(metric="Count", current=frappe._dict(
+        self.parent = frappe._dict(company="Synthetic", metric="Count", measurement_unit="units", target_direction="At Least")
+        self.children = [frappe._dict(company="Synthetic", metric="Count", current=frappe._dict(company="Synthetic",
             name=str(index), actual=value, unit="units", period_start=date(2026, 1, 1),
             period_end=date(2026, 1, 31), direction_snapshot="At Least")) for index, value in enumerate([1.25, 2.5])]
 
@@ -39,6 +39,14 @@ class ReportChecks(unittest.TestCase):
         self.assertIn("-2", content)
         with self.assertRaises(frappe.ValidationError):
             download_report("Synthetic", [], [], "HTML")
+
+    def test_cross_company_or_unknown_aggregation_denied(self):
+        for company in ("Other synthetic", None):
+            self.children[1].company = company
+            self.assertFalse(aggregate_children(self.parent, self.children, "Synthetic Sum")["available"])
+        self.children[1].company = "Synthetic"
+        self.children[1].current.company = "Other synthetic"
+        self.assertFalse(aggregate_children(self.parent, self.children, "Synthetic Sum")["available"])
 
 
 frappe.init("aintrix-phase2-workflow.localhost", sites_path=".")

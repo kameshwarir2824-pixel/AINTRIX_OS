@@ -9,6 +9,7 @@ from hashlib import sha256
 from io import BytesIO, StringIO
 from pathlib import PurePosixPath
 from zipfile import BadZipFile, ZipFile
+from xml.etree.ElementTree import iterparse, ParseError
 
 import frappe
 
@@ -18,6 +19,45 @@ from aintrix_os.report_exports import download_report
 HEADERS = ("reference", "company", "posting_date", "account", "cost_center", "currency", "debit", "credit")
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 1000
+
+
+def check_worksheet(content):
+    """Validate actual cell coordinates without trusting XLSX dimension metadata."""
+    try:
+        xml = content.decode("utf-8-sig")
+    except UnicodeError as exc:
+        raise ValueError("Use UTF-8 worksheet XML.") from exc
+    if "\x00" in xml or re.search(r"<!\s*(?:DOCTYPE|ENTITY)", xml, re.IGNORECASE):
+        raise ValueError("Worksheet XML declarations/entities are not supported.")
+    coordinates, row_numbers = set(), set()
+    current_row = None
+    last_row, last_column = 0, 0
+    try:
+        for event, element in iterparse(StringIO(xml), events=("start", "end")):
+            tag = element.tag.rsplit("}", 1)[-1]
+            if event == "start" and tag == "row":
+                raw = element.get("r", "")
+                if not re.fullmatch(r"[1-9][0-9]{0,3}", raw) or not last_row < int(raw) <= MAX_ROWS + 1 or raw in row_numbers:
+                    raise ValueError("Worksheet exceeds row limits or has ambiguous row coordinates.")
+                current_row = int(raw)
+                last_row, last_column = current_row, 0
+                row_numbers.add(raw)
+            elif event == "start" and tag == "c":
+                reference = element.get("r", "")
+                match = re.fullmatch(r"[A-H]([1-9][0-9]{0,3})", reference)
+                column = ord(reference[0]) - ord("A") + 1 if match else 0
+                if not match or int(match.group(1)) != current_row or reference in coordinates or column <= last_column:
+                    raise ValueError("Worksheet exceeds eight columns or has ambiguous cell coordinates.")
+                coordinates.add(reference)
+                last_column = column
+            elif event == "start" and tag == "f":
+                raise ValueError("Formula cells are not supported.")
+            elif event == "end":
+                if tag == "row":
+                    current_row = None
+                element.clear()
+    except ParseError as exc:
+        raise ValueError("Use valid worksheet XML.") from exc
 
 
 def read_source(filename, content):
@@ -49,12 +89,19 @@ def read_source(filename, content):
                 sheet = book.active
                 if sheet.max_row and sheet.max_row > MAX_ROWS + 1 or sheet.max_column and sheet.max_column > len(HEADERS):
                     raise ValueError("Workbook exceeds row or column limits.")
+                # Read-only openpyxl uses this physical worksheet part. Inspect
+                # its bounded XML, then discard untrusted declared dimensions.
+                with ZipFile(BytesIO(content)) as archive:
+                    check_worksheet(archive.read(sheet._worksheet_path))
+                sheet.reset_dimensions()
                 table = []
                 for cells in sheet.iter_rows():
                     if len(table) > MAX_ROWS:
                         raise ValueError("Use at most 1,000 source rows.")
                     if any(cell.data_type in ("f", "e") for cell in cells):
                         raise ValueError("Formula and error cells are not supported.")
+                    if len(cells) > len(HEADERS):
+                        raise ValueError("Use exactly eight worksheet columns.")
                     table.append([cell.value if cell.value is not None else "" for cell in cells])
             finally:
                 book.close()
@@ -140,9 +187,9 @@ def validate_rows(rows, company, currency, start, end, accounts, centers, fiscal
             "row_count": len(result), "invalid_row_count": invalid, "valid_row_count": len(result) - invalid,
             "valid_row_debit": format(totals["debit"], "f"), "valid_row_credit": format(totals["credit"], "f"),
             "valid_rows_balanced": totals["debit"] == totals["credit"] if not invalid else None,
-            "posting_enabled": False, "posted": False, "approved": False,
+            "posting_enabled": False, "posted": False, "approved": False, "validator_version": "synthetic-v2",
             "native_accounting_validation_executed": False, "duplicate_scope": "within this source file only",
-            "limitations": "Synthetic validation template; not an approved import standard. No durable staging, cross-import deduplication, approval or posting."}
+            "limitations": "Synthetic validation template; not an approved import standard. Preview is not persisted until explicitly staged. Duplicate row checks cover this file only. No approval or posting."}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -191,3 +238,98 @@ def template(company, file_type="CSV"):
     company_scope(company)
     frappe.permissions.can_export("File", raise_exception=True)
     download_report("Synthetic Validation Template", list(HEADERS), [], file_type)
+
+
+def match_rows(validation, ledger_rows):
+    """Exact accounting-field diagnostics; matching never establishes reconciliation."""
+    from collections import defaultdict
+    candidates = defaultdict(list)
+    def key(row):
+        return (str(row["posting_date"]), row["account"], row.get("cost_center") or "",
+                Decimal(str(row["debit"])), Decimal(str(row["credit"])))
+    for row in ledger_rows:
+        candidates[key(row)].append(row["name"])
+    source_candidates = Counter(key(row["values"]) for row in validation["rows"] if row["valid"])
+    matched, results = set(), []
+    for row in validation["rows"]:
+        names = candidates.get(key(row["values"]), []) if row["valid"] else []
+        if not row["valid"]:
+            status = "INVALID_SOURCE"
+        elif not names:
+            status = "UNMATCHED"
+        elif len(names) != 1 or source_candidates[key(row["values"])] != 1:
+            status = "AMBIGUOUS"
+        else:
+            status = "EXACT_FIELDS_MATCH"
+            matched.update(names)
+        results.append({"source_row": row["source_row"], "status": status, "candidate_entries": names})
+    return {"rows": results, "counts": dict(Counter(row["status"] for row in results)),
+        "ledger_entries_without_unique_match": [row["name"] for row in ledger_rows if row["name"] not in matched],
+        "bank_reconciled": None, "reconciliation_established": False,
+        "matching_fields": ["posting_date", "account", "cost_center", "debit", "credit"],
+        "limitations": "Exact field comparison only; source reference, counterparty, bank evidence, approval and posting authenticity are not established."}
+
+
+@frappe.whitelist(methods=["POST"])
+def compare_ledger(company, source_file, from_date, to_date):
+    validation = preview(company, source_file, from_date, to_date)
+    from aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting import get_ledger
+    ledger = get_ledger(company, from_date, to_date)
+    return {"company": company, "currency": ledger["currency"], "source_sha256": validation["source_sha256"],
+        "from_date": ledger["from_date"], "to_date": ledger["to_date"], **match_rows(validation, ledger["rows"])}
+
+
+@frappe.whitelist(methods=["POST"])
+def stage(company, source_file, from_date, to_date):
+    company_scope(company)
+    # Consistent lock order: Company, source File, import key. Serializes retries
+    # and uses current reads rather than a stale duplicate-check snapshot.
+    frappe.get_doc("Company", company, for_update=True).check_permission("read")
+    frappe.get_doc("File", source_file, for_update=True).check_permission("read")
+    result = preview(company, source_file, from_date, to_date)
+    key = sha256(frappe.as_json([result["validator_version"], company, result["source_sha256"], str(result["from_date"]), str(result["to_date"])]).encode()).hexdigest()
+    existing = frappe.db.get_value("Aintrix Financial Import", key, "name", for_update=True)
+    if existing:
+        record = frappe.get_doc("Aintrix Financial Import", existing, for_update=True)
+        record.check_permission("read")
+        return {"name": record.name, "status": record.status, "reused": True, "posted": False}
+    old_flag = frappe.flags.aintrix_financial_stage
+    try:
+        frappe.flags.aintrix_financial_stage = True
+        record = frappe.get_doc(doctype="Aintrix Financial Import", company=company, source_file=source_file,
+            source_sha256=result["source_sha256"], period_start=result["from_date"], period_end=result["to_date"],
+            status=result["status"], validation_snapshot=frappe.as_json(result), stage_key=key).insert()
+    finally:
+        frappe.flags.aintrix_financial_stage = old_flag
+    return {"name": record.name, "status": record.status, "reused": False, "posted": False}
+
+
+@frappe.whitelist(methods=["GET"])
+def get_history(company, from_date, to_date):
+    company_scope(company)
+    start, end = reporting_dates(from_date, to_date)
+    rows = frappe.get_list("Aintrix Financial Import", filters={"company": company, "period_start": [">=", start], "period_end": ["<=", end]},
+        fields=["name", "company", "source_file", "source_sha256", "period_start", "period_end", "status", "owner", "creation"],
+        order_by="creation desc, name desc", limit=1001)
+    if len(rows) > 1000:
+        frappe.throw("Narrow import history to at most 1,000 records.")
+    return rows
+
+
+@frappe.whitelist(methods=["GET"])
+def export_history(company, from_date, to_date, file_type="CSV"):
+    rows = get_history(company, from_date, to_date)
+    frappe.permissions.can_export("Aintrix Financial Import", raise_exception=True)
+    download_report("Staged Import Validation History", ["Import", "Company", "File", "SHA256", "From", "To", "Validation status (not posting)", "Submitted by", "Recorded at"],
+        [[row.name, row.company, row.source_file, row.source_sha256, row.period_start, row.period_end, row.status, row.owner, row.creation] for row in rows], file_type)
+
+
+def protect_staged_source(doc, deleting=False):
+    """Native File guards run before metadata changes or filesystem removal."""
+    if (doc.is_new() or not frappe.db.exists("DocType", "Aintrix Financial Import")):
+        return
+    frappe.db.get_value("File", doc.name, "name", for_update=True)
+    referenced = frappe.db.get_value("Aintrix Financial Import", {"source_file": doc.name}, "name", for_update=True)
+    if referenced and (deleting or any(doc.has_value_changed(field) for field in
+            ("file_url", "file_name", "is_private", "content_hash", "attached_to_doctype", "attached_to_name"))):
+        frappe.throw("Staged financial source evidence is immutable and must remain private.")

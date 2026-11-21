@@ -1,6 +1,7 @@
 """Compare synthetic estimates with scoped native expense entries, when available."""
 
 import frappe
+from decimal import Decimal
 from frappe.query_builder.functions import Count, Sum
 
 from aintrix_os.lab_reporting import company_scope, reporting_dates
@@ -67,3 +68,55 @@ def export_comparison(company, from_date, to_date, file_type="CSV"):
     download_report("Budget Expense Comparison", ["Scenario", "Cost Center", "From", "To", "Currency", "Budget", "Forecast", "Expense rows", "Expense actual", "Actual variance"],
                     [[row.name, row.cost_center, row.period_start, row.period_end, row.currency, row.budget_amount,
                       row.forecast_amount, row.expense_entries, row.expense_actual, row.diagnostic_actual_variance] for row in rows], file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_versions(company, from_date, to_date, cost_center=None):
+    """Adjacent immutable estimate revisions, without calling an estimate approved."""
+    company_scope(company)
+    start, end = reporting_dates(from_date, to_date)
+    frappe.has_permission("Aintrix Budget Scenario", "read", throw=True)
+    filters = {"company": company, "period_start": [">=", start], "period_end": ["<=", end]}
+    if cost_center:
+        center = frappe.get_doc("Cost Center", cost_center)
+        center.check_permission("read")
+        if center.company != company:
+            frappe.throw("Select a Cost Center in the requested Company.")
+        filters["cost_center"] = cost_center
+    rows = frappe.get_list("Aintrix Budget Scenario", filters=filters,
+        fields=["name", "title", "company", "cost_center", "period_start", "period_end", "currency",
+                "version_number", "previous_scenario", "budget_amount", "forecast_amount", "notes", "creation", "owner"],
+        order_by="period_start asc, cost_center asc, version_number asc, name asc", limit=1001)
+    if len(rows) > 1000:
+        frappe.throw("Narrow version reporting to at most 1,000 scenarios.")
+    indexed = {row.name: row for row in rows}
+    superseded = {row.previous_scenario for row in rows if row.previous_scenario}
+    for row in rows:
+        previous = indexed.get(row.previous_scenario)
+        row.is_latest = row.name not in superseded
+        row.comparison_available = not row.previous_scenario or bool(previous)
+        row.budget_change = row.forecast_change = row.budget_change_percent = row.forecast_change_percent = None
+        row.estimate_only = True
+        if not previous:
+            continue
+        if (previous.company, previous.cost_center, previous.currency, previous.period_start, previous.period_end) != (
+                row.company, row.cost_center, row.currency, row.period_start, row.period_end):
+            row.comparison_available = False
+            continue
+        for field in ("budget", "forecast"):
+            amount = Decimal(str(row[field + "_amount"]))
+            original = Decimal(str(previous[field + "_amount"]))
+            row[field + "_change"] = amount - original
+            row[field + "_change_percent"] = (amount - original) / original * 100 if original else None
+    return rows
+
+
+@frappe.whitelist(methods=["GET"])
+def export_versions(company, from_date, to_date, cost_center=None, file_type="CSV"):
+    rows = get_versions(company, from_date, to_date, cost_center)
+    frappe.permissions.can_export("Aintrix Budget Scenario", raise_exception=True)
+    download_report("Synthetic Budget Versions", ["Scenario", "Predecessor", "Version", "Company", "Cost Center", "From", "To",
+        "Currency", "Budget estimate", "Budget change", "Budget change percent", "Forecast estimate", "Forecast change", "Forecast change percent", "Latest", "Assumptions", "Recorded by", "Recorded at"],
+        [[row.name, row.previous_scenario, row.version_number, row.company, row.cost_center, row.period_start, row.period_end,
+          row.currency, row.budget_amount, row.budget_change, row.budget_change_percent, row.forecast_amount, row.forecast_change,
+          row.forecast_change_percent, row.is_latest, row.notes, row.owner, row.creation] for row in rows], file_type)

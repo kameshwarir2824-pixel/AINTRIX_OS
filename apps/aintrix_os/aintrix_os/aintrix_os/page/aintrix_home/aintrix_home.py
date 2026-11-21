@@ -14,6 +14,7 @@ def get_modules():
         ("Strategic Goals", "Aintrix Strategic Goal"),
         ("Operations Issues", "Aintrix Operations Issue"),
         ("Budget Scenarios", "Aintrix Budget Scenario"),
+        ("Financial Import Evidence", "Aintrix Financial Import"),
         ("Vendor Reviews", "Aintrix Vendor Review"),
         ("Compliance Obligations", "Aintrix Compliance Obligation"),
         ("Meeting Records", "Aintrix Meeting Record"),

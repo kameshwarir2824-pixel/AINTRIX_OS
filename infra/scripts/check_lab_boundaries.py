@@ -2,7 +2,8 @@
 import frappe
 
 sites = ("aintrix-phase2.localhost", "aintrix-phase2-workflow.localhost",
-         "aintrix-capacity-calendar-recovery.localhost", "aintrix-native-gl-test.localhost", "aintrix-closure-recovery.localhost")
+         "aintrix-capacity-calendar-recovery.localhost", "aintrix-native-gl-test.localhost", "aintrix-closure-recovery.localhost",
+         "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost")
 databases = set()
 for site in sites:
     frappe.init(site, sites_path=".")
@@ -17,6 +18,7 @@ for site in sites:
             assert sorted(frappe.get_all("Aintrix Entity Profile", pluck="name")) == ["DMA", "DMB", "DMG"]
             assert not frappe.db.exists("DocType", "Aintrix Working Calendar")
             assert not frappe.db.exists("DocType", "Aintrix Continuity Record")
+            assert not frappe.db.exists("DocType", "Aintrix Financial Import")
             assert not frappe.get_meta("Lead").track_changes
         else:
             assert frappe.conf.mute_emails
@@ -29,11 +31,11 @@ for site in sites:
             assert frappe.db.count("User Permission", {"allow": "Company"}) == 0
             for doctype in ("Material Request", "Supplier Quotation"):
                 assert frappe.db.count(doctype, {"docstatus": 1}) == 0
-        if site == sites[-1]:
+        if site in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost"):
             assert frappe.get_meta("Lead").track_changes
             assert not frappe.db.get_single_value("System Settings", "enable_scheduler")
         print(f"PASS {site}: connected identity, MCP and applicable preservation/side-effect assertions")
     finally:
         frappe.db.rollback()
         frappe.destroy()
-print("PASS five distinct retained schemas; no secrets returned")
+print(f"PASS {len(databases)} distinct retained schemas; no secrets returned")

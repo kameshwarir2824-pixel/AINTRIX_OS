@@ -28,7 +28,8 @@ async function check() {
         const response = await modulesLoaded;
         assert.equal(response.status(), 200);
         const modules = (await response.json()).message;
-        assert.equal(modules.length, 24);
+        assert.equal(modules.length, 25);
+        assert.equal(modules.find(row => row.doctype === 'Aintrix Financial Import').label, 'Financial Import Evidence');
         for (const module of modules) {
             if (module.route) continue;
             assert.ok(Number(module.total) > 0);

@@ -1,10 +1,13 @@
 """Compare stable native accounting/reference tables after closure restoration."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import frappe
 
-sites = ("aintrix-phase2-workflow.localhost", "aintrix-closure-recovery.localhost")
+target = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-closure-recovery.localhost")
+assert target in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost")
+sites = ("aintrix-phase2-workflow.localhost", target)
 tables = ("Account", "Cost Center", "Currency", "Fiscal Year", "GL Entry", "Journal Entry", "Journal Entry Account")
 baseline = json.loads(Path("aintrix-phase2.localhost/site_config.json").read_text())["db_name"]
 databases, snapshots = set(), []

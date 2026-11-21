@@ -7,6 +7,7 @@ from frappe.utils import cint
 
 PRIVATE_LAB_DOCTYPES = {
     "Aintrix Working Calendar",
+    "Aintrix Financial Import",
     "Aintrix Calendar Day",
     "Aintrix Access Proposal",
     "Aintrix Agreement",
@@ -44,6 +45,8 @@ class AgreementFilePrivacy:
         return super().before_insert()
 
     def on_trash(self):
+        from aintrix_os.financial_import import protect_staged_source
+        protect_staged_source(self, deleting=True)
         deny_finalized_agreement_file_change(self)
         return super().on_trash()
 
@@ -85,6 +88,8 @@ def deny_public_lab_file(doctype):
 
 
 def require_private_registry_file(doc, method=None):
+    from aintrix_os.financial_import import protect_staged_source
+    protect_staged_source(doc)
     if doc.attached_to_doctype == "Aintrix Entity Profile" and not cint(doc.is_private):
         frappe.throw(_("Attachments linked to an entity profile must be private."))
     if private_lab_record(doc.attached_to_doctype) and not cint(doc.is_private):

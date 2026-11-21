@@ -70,6 +70,37 @@ try:
     print("PASS actual native Trial Balance: opening 5 + debit 100.10 - credit 20.05 = closing 85.05; reference diagnostics period totals 120.15 each side")
     missing = expense_totals(company.name, cost_center, "2026-11-19", "2026-11-19")
     assert expense_variance(100, missing.amount, missing.entries)["actual"] is None
+    # Supported native cancellation produces retained/reversing evidence. The
+    # read-only diagnostic excludes cancelled entries; no silent GL deletion.
+    cancelled = frappe.get_doc(doctype="Journal Entry", company=company.name, posting_date="2026-11-19",
+        user_remark="Synthetic cancellation integration", accounts=[
+            {"account": expense, "cost_center": cost_center, "debit_in_account_currency": 50.25},
+            {"account": cash, "cost_center": cost_center, "credit_in_account_currency": 50.25},
+        ]).insert()
+    cancelled.submit()
+    assert Decimal(str(expense_totals(company.name, cost_center, "2026-11-19", "2026-11-19").amount)) == Decimal("50.25")
+    cancelled.cancel()
+    assert cancelled.docstatus == 2
+    assert frappe.db.count("GL Entry", {"voucher_no": cancelled.name}) > 0
+    assert expense_totals(company.name, cost_center, "2026-11-19", "2026-11-19").entries == 0
+    parent_center = frappe.db.get_value("Cost Center", {"company": company.name, "is_group": 1}, "name")
+    second_center = frappe.get_doc(doctype="Cost Center", company=company.name,
+        cost_center_name="Synthetic isolated second center", parent_cost_center=parent_center, is_group=0).insert()
+    second = frappe.get_doc(doctype="Journal Entry", company=company.name, posting_date="2026-11-18",
+        user_remark="Synthetic second Cost Center", accounts=[
+            {"account": expense, "cost_center": second_center.name, "debit_in_account_currency": 3.75},
+            {"account": cash, "cost_center": second_center.name, "credit_in_account_currency": 3.75},
+        ]).insert()
+    second.submit()
+    assert Decimal(str(expense_totals(company.name, second_center.name, "2026-11-17", "2026-11-18").amount)) == Decimal("3.75")
+    assert Decimal(str(expense_totals(company.name, cost_center, "2026-11-17", "2026-11-18").amount)) == Decimal("80.05")
+    from aintrix_os.financial_import import match_rows
+    matched_ledger = frappe.get_list("GL Entry", filters={"voucher_no": second.name, "account": expense},
+        fields=["name", "posting_date", "account", "cost_center", "debit", "credit"], limit=0)
+    source_values = dict(posting_date="2026-11-18", account=expense, cost_center=second_center.name, debit="3.75", credit="0")
+    matched = match_rows({"rows": [{"source_row": 2, "valid": True, "values": source_values}]}, matched_ledger)
+    assert matched["rows"][0]["status"] == "EXACT_FIELDS_MATCH" and not matched["reconciliation_established"]
+    print("PASS native cancellation retains GL evidence, excludes cancelled actuals; second Cost Center 3.75 separate from main 80.05; exact source-field diagnostics")
     for actor in ("Guest", "phase2-workflow-restricted@example.invalid"):
         frappe.set_user(actor)
         try:
