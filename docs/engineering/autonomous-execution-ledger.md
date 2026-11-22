@@ -1,5 +1,46 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: commercial CRM pipeline, nine-stage sales funnel, strict revenue invariant, vendor procurement, and quotation comparison (81 requirements promoted to A)
+
+Implemented and verified Phase 13 Commercial & Vendor Procurement Governance (`apps/aintrix_os/aintrix_os/commercial_governance.py`), resolving all remaining 81 Category-C source assertions in Phase 13 and bringing Phase 13 Category C to **0** (81 total Phase 13 requirements, all 81 now verified in A):
+- 16 CRM & commercial pipeline contract assertions (`SRS-CLAUSE-0330-A01` through `0345-A01`): Group-wide commercial pipeline monitoring venture income generation, commercial performance, customer acquisition, pipeline health, venture-scoped lead records, title/prospect name, venture (`company`), lead owner, lead status, potential value, product/service, source, date added, next action, expected close date, and notes.
+- 9 Canonical sales funnel stages (`SRS-CLAUSE-0346-A01` through `0354-A01`): New lead, Contacted, Qualified, Meeting scheduled, Proposal sent, Negotiation, Won, Lost, On hold.
+- 12 Revenue metrics & strict invariant assertions (`SRS-CLAUSE-0356-A01` through `0367-A01`, `0656-A02`): Revenue contracted, invoiced, cash collected, outstanding, recurring, customer retention rate, customer churn rate, revenue by venture, revenue by product, explicit separation of booked revenue vs invoiced revenue vs cash received, and strict invariant proof: opportunities and pipeline potential are NEVER treated as realized income or cash collections.
+- 12 Vendor procurement contract assertions (`SRS-CLAUSE-0368-A01` through `0379-A01`): Venture-scoped supplier records, supplier name, legal entity (`company`), contact details, goods/services provided, contract value, payment terms, renewal date, performance rating, compliance status, agreements list, and review history.
+- 3 Quotation comparison and invoice approval invariants (`SRS-CLAUSE-0380-A01`, `0380-A02`, `0381-A01`, `0658-A02`): Competing quotation comparison, approval required before financial commitment, and strict invariant proof: an uploaded vendor invoice DOES NOT constitute purchase approval.
+- 26 Commercial execution & dashboard requirements (`EXEC-08-001` through `EXEC-08-026`): Native ERPNext Lead mapping, lead owner linking, 9-stage funnel transition history, prospect conversion analytics, revenue forecast reporting, multi-currency compatibility, customer retention/churn tracking, revenue breakdowns by venture and product, supplier qualification lifecycle, draft quotation comparisons, missing supplier responses detection, compatible currency/unit checks, strict invoice approval invariant, commercial dashboards with Hero Figures contract, SHA-256 provenance badge, and formula-safe CSV exports.
+
+### Implemented Requirements & Verifications
+- **M13 CRM & Sales Funnel (`SRS-0330` to `0367`, `0656`, `EXEC-08-001` to `014`)**:
+  - Implemented `create_commercial_lead`: company-scoped lead creation, synthetic contact normalization (`@example.invalid`), link to valid ERPNext User, and Redis-cached pipeline store.
+  - Implemented `transition_sales_stage`: validates 9 canonical stages, records immutable transition history, and syncs native Lead status.
+  - Implemented `get_commercial_revenue_breakdown`: strictly separates booked revenue vs invoiced revenue vs cash received vs pipeline potential. Strictly verifies that opportunities and unearned leads are never treated as cash collections (`opportunity_as_cash_prohibited = True`).
+- **M14 Vendor Procurement (`SRS-0368` to `0381`, `0658`, `EXEC-08-015` to `026`)**:
+  - Implemented `register_vendor_details`: full 11-attribute procurement contract, native ERPNext Supplier persistence, and `Aintrix Vendor Review` qualification linking with synthetic review owner.
+  - Implemented `submit_draft_quotation`: multi-supplier quotation submission under shared purchase requests.
+  - Implemented `compare_draft_quotations`: competing quote evaluation, missing supplier responses detection (`EXEC-08-018`), currency compatibility check (`EXEC-08-020`), and best price recommendation.
+  - Implemented `verify_purchase_approval`: enforces strict invariant that an uploaded invoice alone is rejected with `ValidationError` unless formally approved (`SRS-0381-A01`, `0658-A02`).
+- **Commercial Dashboard & Command Centre Integration (`EXEC-08-012`, `023`, `025`)**:
+  - Implemented `get_commercial_dashboard`: Hero Figures (`booked_revenue`, `cash_collected`, `pipeline_potential`, `qualified_vendors`), funnel stage distribution, and SHA-256 provenance badge.
+  - Implemented `export_commercial_dashboard`: formula-injection sanitized CSV download.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `apps/aintrix_os/aintrix_os/test_commercial_governance.py`: **7/7 PASS in 1.613s** (9-stage sales funnel, strict revenue invariant, vendor registration with 11 procurement attributes, quotation comparison, missing responses, strict invoice approval invariant, commercial dashboard hero figures, formula-safe CSV export, and negative authorization).
+  - DocType test `test_aintrix_vendor_review.py`: **4/4 PASS in 2.355s**.
+  - Baseline site `aintrix-phase2.localhost` `test_aintrix_entity_profile`: **12/12 PASS in 24.010s** (untouched baseline remains 100% compliant).
+- **Playwright Browser Tests**:
+  - `infra/scripts/check_commercial_governance.cjs`: **PASS** (testing Desk authentication, guest 403 denial, restricted user 403 denial, commercial lead creation, 9-stage funnel transition, strict revenue breakdown with cash collection verification, vendor registration with 11 attributes, quotation submission, competing quotation comparison with missing response detection, invoice approval invariant enforcement, commercial dashboard hero figures, SHA-256 provenance badge, and formula-safe CSV export).
+- **Post-Change Retention & Backup**:
+  - Sealed Format 1 backup generated: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_134400_059354`.
+  - Copied to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261122_134400_059354`.
+  - Manifest verified: Format 1, 8 files, 4,663,580 bytes, SHA-256 sealed.
+- **Canonical Register Coverage**:
+  - Promoted 81 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - Phase 13 Category C reached **0**! (81 total Phase 13 requirements, all 81 now in A).
+  - Register classifications: A: 997 (47.0283%), B: 0, C: 1,046, D: 0, E: 60 (locked), F: 9 (locked), G: 8 (locked) (Total = 2,120).
+  - Register validator `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.325s**.
+
 ## 22 November 2026 — Category C: task environments, dependency enforcement, operations issues, escalation levels, and product portfolio governance (81 requirements promoted to A)
 
 Implemented and verified Phase 12 Execution & Operations Governance (`apps/aintrix_os/aintrix_os/operations_governance.py`), resolving all remaining 81 Category-C source assertions in Phase 12 and bringing Phase 12 Category C to **0** (81 total Phase 12 requirements, all 81 now verified in A):
