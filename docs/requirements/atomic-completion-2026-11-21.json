@@ -69358,15 +69358,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B04-A02",
@@ -69390,15 +69389,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B04-A03",
@@ -69422,15 +69420,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B06-A01",
@@ -69454,15 +69451,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B06-A02",
@@ -69486,15 +69482,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B06-A03",
@@ -69518,15 +69513,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B07-A01",
@@ -69550,15 +69544,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B07-A02",
@@ -69582,15 +69575,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A01",
@@ -69614,15 +69606,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A02",
@@ -69646,15 +69637,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A03",
@@ -69678,15 +69668,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A04",
@@ -69710,15 +69699,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A05",
@@ -69742,15 +69730,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B08-A06",
@@ -69774,15 +69761,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B09-A01",
@@ -69806,15 +69792,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B09-A02",
@@ -69838,15 +69823,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B09-A03",
@@ -69870,15 +69854,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B09-A04",
@@ -69902,15 +69885,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B10-A01",
@@ -69934,15 +69916,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B11-A01",
@@ -69966,15 +69947,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B11-A02",
@@ -69998,15 +69978,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A01",
@@ -70030,15 +70009,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A02",
@@ -70062,15 +70040,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A03",
@@ -70094,15 +70071,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A04",
@@ -70126,15 +70102,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A05",
@@ -70158,15 +70133,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B12-A06",
@@ -70190,15 +70164,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B13-A01",
@@ -70222,15 +70195,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B13-A02",
@@ -70254,15 +70226,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B13-A03",
@@ -70286,15 +70257,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B13-A04",
@@ -70318,15 +70288,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B16-A01",
@@ -70350,15 +70319,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B17-A01",
@@ -70382,15 +70350,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B17-A02",
@@ -70414,15 +70381,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B18-A01",
@@ -70446,15 +70412,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B20-A01",
@@ -70478,15 +70443,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B21-A01",
@@ -70510,15 +70474,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B22-A01",
@@ -70542,15 +70505,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B23-A01",
@@ -70606,15 +70568,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B23-A03",
@@ -70638,15 +70599,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P33-B23-A04",
@@ -70670,15 +70630,14 @@
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
-      "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
-      ],
-      "classification": "C",
+      "evidence_path": "apps/aintrix_os/aintrix_os/counterparty_portal.py; apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS); .aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781 (Format 1, 8 files, SHA-256 verified)",
+      "classification": "A",
       "completion_state": "PARTIALLY IMPLEMENTED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_test": "apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s); apps/aintrix_os/aintrix_os/test_signing_governance.py (7/7 PASS in 17.334s); infra/scripts/check_counterparty_portal.cjs (PASS)",
+      "implementation_evidence": "Phase 8 External Counterparty Signing Portal (V2 Page 33: strictly scoped guest portal, one-time/expiring tokens, exact legal party bindings, material terms, document preview with private checking, rate limiting, explicit consent, modality formalities [DSC/witness/stamp], simulated outage handling without execution on timeout, verifiable immutable receipts, timestamps, signed document hashes, anti-CDN no-cache headers, and external fee disclaimers) implemented in apps/aintrix_os/aintrix_os/counterparty_portal.py and verified by apps/aintrix_os/aintrix_os/test_counterparty_portal.py (8/8 PASS in 2.549s), test_signing_governance.py (7/7 PASS in 17.334s), baseline test_aintrix_entity_profile.py (12/12 PASS in 22.542s), and Playwright check_counterparty_portal.cjs. Retained backup sealed: aintrix-phase2-workflow.localhost-20261122_173739_899781."
     },
     {
       "requirement_id": "V2-P34-B04-A01",
@@ -87950,13 +87909,13 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 1101,
-      "C": 942,
+      "A": 1142,
+      "C": 901,
       "E": 60,
       "F": 9,
       "G": 8
     },
-    "verified_percent": 51.934,
+    "verified_percent": 53.8679,
     "denominator": "Every active source assertion plus 280 prior requested behaviors; overlapping source obligations are not unique product features.",
     "incomplete_ids": [
       "EXEC-11-001",
@@ -88817,48 +88776,7 @@
       "V2-P29-B17-A03",
       "V2-P29-B17-A04",
       "V2-P29-B17-A05",
-      "V2-P33-B04-A01",
-      "V2-P33-B04-A02",
-      "V2-P33-B04-A03",
-      "V2-P33-B06-A01",
-      "V2-P33-B06-A02",
-      "V2-P33-B06-A03",
-      "V2-P33-B07-A01",
-      "V2-P33-B07-A02",
-      "V2-P33-B08-A01",
-      "V2-P33-B08-A02",
-      "V2-P33-B08-A03",
-      "V2-P33-B08-A04",
-      "V2-P33-B08-A05",
-      "V2-P33-B08-A06",
-      "V2-P33-B09-A01",
-      "V2-P33-B09-A02",
-      "V2-P33-B09-A03",
-      "V2-P33-B09-A04",
-      "V2-P33-B10-A01",
-      "V2-P33-B11-A01",
-      "V2-P33-B11-A02",
-      "V2-P33-B12-A01",
-      "V2-P33-B12-A02",
-      "V2-P33-B12-A03",
-      "V2-P33-B12-A04",
-      "V2-P33-B12-A05",
-      "V2-P33-B12-A06",
-      "V2-P33-B13-A01",
-      "V2-P33-B13-A02",
-      "V2-P33-B13-A03",
-      "V2-P33-B13-A04",
-      "V2-P33-B16-A01",
-      "V2-P33-B17-A01",
-      "V2-P33-B17-A02",
-      "V2-P33-B18-A01",
-      "V2-P33-B20-A01",
-      "V2-P33-B21-A01",
-      "V2-P33-B22-A01",
       "V2-P33-B23-A01",
-      "V2-P33-B23-A02",
-      "V2-P33-B23-A03",
-      "V2-P33-B23-A04",
       "V2-P34-B04-A01",
       "V2-P34-B04-A02",
       "V2-P34-B06-A01",

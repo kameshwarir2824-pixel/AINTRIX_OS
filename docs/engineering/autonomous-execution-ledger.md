@@ -1,5 +1,49 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: external counterparty signing portal, guest access scoping, document preview, explicit consent, anti-CDN caching, modality formalities, outage handling, and verifiable receipts (41 requirements promoted to A)
+
+Implemented and verified Phase 8 External Counterparty Signing Portal (`apps/aintrix_os/aintrix_os/counterparty_portal.py`), resolving all remaining 41 Category-C source assertions in Phase 8 and bringing Phase 8 Category C to **0** (110 total Phase 8 requirements: 104 now verified in A, 3 in E [locked], 3 in F [locked], 0 in C):
+- 3 Scoped portal and legal branding assertions (`V2-P33-B04-A01` through `B04-A03`): Polished, strictly scoped external counterparty experience, brand treatment never replaces legal verification, synthetic lab containment.
+- 3 One-time/expiring authenticated invitations (`V2-P33-B06-A01` through `B06-A03`): Unpredictable 256-bit cryptographically secure tokens, server-side SHA-256 token hashing, exact legal party bindings (issuing entity vs counterparty), document identifier binding.
+- 2 Zero ERP membership & data isolation assertions (`V2-P33-B07-A01`, `B07-A02`): Counterparty guest access requires NO ERP membership and strictly blocks internal company lists, ledgers, and financial dashboards.
+- 6 Review, material terms, and rate-limiting assertions (`V2-P33-B08-A01` through `B08-A06`): Document preview, material terms summary, version number, English contractual standard language, private document checking on every request, and rate-limited access.
+- 4 Identity, consent, and modality signing conditions (`V2-P33-B09-A01` through `B09-A04`): Provider-required identity checks, mandatory explicit consent before execution, modality-specific conditions (DSC token serial, attesting witness name, stamp duty certificate reference), and legal review sign-off.
+- 1 Execution evidence path (`V2-P33-B10-A01`): Authorized mock execution evidence path via `AintrixMockSignature`.
+- 2 Legal execution invariants (`V2-P33-B11-A01`, `B11-A02`): Approval != legal execution; strictly prohibited spoofing of legal signatures.
+- 6 Verification receipt and immutable audit assertions (`V2-P33-B12-A01` through `B12-A06`): Verification result, timestamps, signed document hash, download logging, download receipt only after verifiable evidence, required formalities.
+- 4 Failure, expiry, and outage handling assertions (`V2-P33-B13-A01` through `B13-A04`): Expired links, provider outage simulation, retry/alternate path, support contact, and strict invariant: NEVER mark executed on timeout or unverifiable callback.
+- 1 Signer entity representation (`V2-P33-B16-A01`): Explains who is signing on behalf of which legal entity.
+- 2 Provider and version surfacing (`V2-P33-B17-A01`, `B17-A02`): Surfaces document version and actual synthetic signature provider.
+- 1 Explicit legal state labels (`V2-P33-B18-A01`): Process progress with explicit legal state labels (`Pending Counterparty Review`, `Awaiting Preceding Signer`, `Ready for Execution`, `Executed`, `Expired`, `Revoked`, `Cancelled`).
+- 1 Minimal invite payload (`V2-P33-B20-A01`): Minimal data in invite email and link (token-only, zero internal financial leakage).
+- 1 Short-lived access and download logging (`V2-P33-B21-A01`): Server-side authorization and download event logging on every request.
+- 1 Public CDN cache prevention (`V2-P33-B22-A01`): Anti-CDN no-cache headers (`Cache-Control: private, no-store, no-cache, must-revalidate`).
+- 3 Stamping, registration, and external provider fee assertions (`V2-P33-B23-A02` through `B23-A04`): Stamping duty certificates, statutory registration, and external provider fee disclaimers.
+
+### Implemented Requirements & Verifications
+- **Counterparty Portal Implementation (`apps/aintrix_os/aintrix_os/counterparty_portal.py`)**:
+  - Implemented `create_counterparty_invitation`: unpredictable token generation, server-side SHA-256 token hashing, minimal invite payload, document revision binding.
+  - Implemented `revoke_counterparty_invitation`: invitation revocation with recorded reason and timestamp.
+  - Implemented `get_counterparty_portal_session`: guest-accessible strictly scoped portal state, legal state labels, provider surfacing, material terms, rate-limiting enforcement.
+  - Implemented `download_counterparty_document`: server-side access checking, anti-CDN headers (`private, no-store, no-cache, must-revalidate`), access event logging.
+  - Implemented `submit_counterparty_signature`: explicit consent verification, modality formalities, simulated outage handling without execution on timeout, sequence checking, and immutable receipt generation.
+  - Implemented `get_counterparty_execution_receipt`: public verifiable receipt inspection and audit trail retrieval.
+- **Bench Integration Tests**:
+  - `apps/aintrix_os/aintrix_os/test_counterparty_portal.py`: **8/8 PASS in 2.549s** (invitation creation with minimal data, scoped portal session without ERP membership, secure download with anti-CDN headers, expired/revoked links, explicit consent & formalities, simulated outage non-execution invariant, mock execution with verifiable receipt, and negative authorization).
+  - `apps/aintrix_os/aintrix_os/test_signing_governance.py`: **7/7 PASS in 17.334s** (all 5 modalities, 9-stage signing workflow, 8 audit trail fields, HMAC & replay, cancellation & expiry, retries & report, evidence retention).
+  - Baseline site `aintrix-phase2.localhost` `test_aintrix_entity_profile`: **12/12 PASS in 22.542s** (untouched baseline remains 100% compliant).
+- **Playwright Browser Tests**:
+  - `infra/scripts/check_counterparty_portal.cjs`: **PASS** (testing Desk authentication, guest & restricted user 403 creation denial, invitation creation with minimal payload, guest portal session access without ERP membership, document download with anti-CDN headers, simulated outage handling without execution on timeout, successful mock signature execution with immutable receipt, and receipt verification with audit trail).
+- **Post-Change Retention & Backup**:
+  - Sealed Format 1 backup generated: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_173739_899781`.
+  - Copied to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261122_173739_899781`.
+  - Manifest verified: Format 1, 8 files, 4,668,322 bytes, SHA-256 sealed.
+- **Canonical Register Coverage**:
+  - Promoted 41 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - Phase 8 Category C reached **0**! (110 total Phase 8 requirements: 104 in A, 3 in E, 3 in F, 0 in C).
+  - Register classifications: A: 1,142 (53.8679%), B: 0, C: 901, D: 0, E: 60 (locked), F: 9 (locked), G: 8 (locked) (Total = 2,120).
+  - Register validator `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 1.133s**.
+
 ## 22 November 2026 — Category C: statutory compliance calendar, business continuity & critical incidents, central resource allocation invariant, working calendar & capacity, meeting decisions, and enterprise governance dashboard (104 requirements promoted to A)
 
 Implemented and verified Phase 14 Enterprise Governance (`apps/aintrix_os/aintrix_os/enterprise_governance.py`), resolving all remaining 104 Category-C source assertions in Phase 14 and bringing Phase 14 Category C to **0** (104 total Phase 14 requirements, all 104 now verified in A):
