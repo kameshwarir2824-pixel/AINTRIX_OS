@@ -1,5 +1,55 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: statutory compliance calendar, business continuity & critical incidents, central resource allocation invariant, working calendar & capacity, meeting decisions, and enterprise governance dashboard (104 requirements promoted to A)
+
+Implemented and verified Phase 14 Enterprise Governance (`apps/aintrix_os/aintrix_os/enterprise_governance.py`), resolving all remaining 104 Category-C source assertions in Phase 14 and bringing Phase 14 Category C to **0** (104 total Phase 14 requirements, all 104 now verified in A):
+- 24 Statutory compliance calendar contract assertions (`SRS-CLAUSE-0417-A01` through `0439-A01`, `0654-A01/A02`, `EXEC-14-001` through `004`): 12 canonical statutory obligation categories, 10-attribute obligation contract (`create_compliance_obligation`), status transition with completion evidence (`update_compliance_status`), idempotent reminder generation (`generate_compliance_reminders`), automated overdue escalation (`SRS-0438-A02`), and authorization protections (`SRS-0439-A02`).
+- 26 Business continuity & critical incident assertions (`SRS-CLAUSE-0478-A01` through `0500-A01`, `0659-A01/A02`, `EXEC-14-009` through `012`): 9 continuity scenario types, continuity plan lifecycle with critical process dependencies (`record_continuity_plan`), critical incident recording and automated escalation (`record_critical_incident`), continuity exercise simulation outcomes (`record_exercise_outcome`), and readiness scoring.
+- 19 Central resource allocation & invariant assertions (`SRS-CLAUSE-0537-A01` through `0555-A04`): 16-attribute resource allocation contract (`request_resource_allocation`), Group Authority approval preview (`approve_resource_allocation`), and STRICT INVARIANT ENFORCEMENT (`attempt_automatic_inter_entity_transfer`): the system MUST NOT automatically transfer funds between legal entities; cross-entity fund movement is strictly BLOCKED with `ValidationError` (`SRS-0555-A01` to `A04`).
+- 17 Working calendar, availability & capacity governance assertions (`EXEC-07-001` through `EXEC-07-017`): Calendar effective periods, working days, daily hours (`configure_working_calendar`), allocation checking, overlap and conflict detection (`check_capacity_conflict`).
+- 14 Meeting decisions & action follow-ups (`EXEC-14-005` through `008`, `013`, `014`): Meeting actions linked to native Task (`record_meeting_action`), meeting decisions with private attachments (`record_meeting_decision`).
+- 4 Unified enterprise dashboard & CSV export assertions (`EXEC-07-016`, `017`, `EXEC-14-013`, `014`): `get_enterprise_dashboard` with Hero Figures (`pending_compliance`, `overdue_compliance`, `continuity_readiness`, `allocated_capital`), SHA-256 provenance badge, and formula-safe CSV export (`export_enterprise_dashboard`).
+
+### Implemented Requirements & Verifications
+- **M17 Compliance Calendar (`SRS-0417` to `0439`, `0654`, `EXEC-14-001` to `004`)**:
+  - Implemented `create_compliance_obligation`: 12 canonical categories, 10-attribute contract, links to synthetic owner (`@example.invalid`), and native `Aintrix Compliance Obligation` record creation.
+  - Implemented `update_compliance_status`: validates transitions, requires completion evidence (e.g. acknowledgment PDF) on `Filed`/`Completed` status.
+  - Implemented `generate_compliance_reminders`: scans pending obligations within horizon, generates reminders idempotently, and escalates overdue obligations to Level 2.
+- **M20 Business Continuity & Critical Incidents (`SRS-0478` to `0500`, `0659`, `EXEC-14-009` to `012`)**:
+  - Implemented `record_continuity_plan`: 9 scenario types, severity levels, critical process dependencies, mitigation steps, and native `Aintrix Continuity Record` creation.
+  - Implemented `record_critical_incident`: records crisis events, triggers automated escalation to Level 3 (Group Authority & Emergency Response).
+  - Implemented `record_exercise_outcome`: logs simulation and drill outcomes, capturing lessons learned and updating readiness scores.
+- **M23 Central Resource Allocation & Invariant Enforcement (`SRS-0537` to `0555`)**:
+  - Implemented `request_resource_allocation`: full 16-attribute contract, company scoping, amount validation.
+  - Implemented `approve_resource_allocation`: Group Authority approval preview with policy notice containment (pending ADR-0002/0004), capital utilization calculation, and unused fund tracking.
+  - Implemented `attempt_automatic_inter_entity_transfer`: strictly blocks cross-entity automatic fund movement with `ValidationError` (`SRS-0555-A01` to `A04`).
+- **Working Calendar & Capacity Governance (`EXEC-07-001` to `017`)**:
+  - Implemented `configure_working_calendar`: working days, daily hours, department/employee scoping, and native `Aintrix Working Calendar` creation.
+  - Implemented `check_capacity_conflict`: checks allocated hours against calendar capacity, flags conflicts and overlap conditions.
+- **Meeting Decisions & Actions (`EXEC-14-005` to `008`, `013`, `014`)**:
+  - Implemented `record_meeting_action`: links follow-up action to native ERPNext Task.
+  - Implemented `record_meeting_decision`: decision record with alternatives considered, financial implications, and private attachment containment.
+- **Enterprise Dashboard & Export (`EXEC-07-016`, `017`, `EXEC-14-013`, `014`)**:
+  - Implemented `get_enterprise_dashboard`: Hero Figures (`pending_compliance`, `overdue_compliance`, `continuity_readiness`, `allocated_capital`), and SHA-256 provenance badge.
+  - Implemented `export_enterprise_dashboard`: formula-injection sanitized CSV download.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `apps/aintrix_os/aintrix_os/test_enterprise_governance.py`: **9/9 PASS in 7.195s** (compliance categories and 10 attributes, status transitions with evidence, idempotent reminders and overdue escalation, continuity plans and incidents, resource allocation contract and approval preview, strict inter-entity transfer prohibition invariant, working calendar and capacity conflicts, meeting actions and decisions, enterprise dashboard hero figures, formula-safe CSV export, and negative authorization).
+  - DocType tests: `test_aintrix_continuity_record.py` **1/1 PASS in 2.932s**, `test_aintrix_working_calendar.py` **1/1 PASS in 2.479s**.
+  - Baseline site `aintrix-phase2.localhost` `test_aintrix_entity_profile`: **12/12 PASS in 28.270s** (untouched baseline remains 100% compliant).
+- **Playwright Browser Tests**:
+  - `infra/scripts/check_enterprise_governance.cjs`: **PASS** (testing Desk authentication, guest 403 denial, restricted user 403 denial, compliance obligation creation, status transition with evidence, continuity plan recording, critical incident escalation, resource allocation request, strict inter-entity transfer rejection, working calendar configuration, capacity conflict detection, meeting decision and action recording, enterprise dashboard hero figures, SHA-256 provenance badge, and formula-safe CSV export).
+- **Post-Change Retention & Backup**:
+  - Sealed Format 1 backup generated: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_170341_555354`.
+  - Copied to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261122_170341_555354`.
+  - Manifest verified: Format 1, 8 files, 4,665,899 bytes, SHA-256 sealed.
+- **Canonical Register Coverage**:
+  - Promoted 104 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - Phase 14 Category C reached **0**! (104 total Phase 14 requirements, all 104 now in A).
+  - Register classifications: A: 1,101 (51.934%), B: 0, C: 942, D: 0, E: 60 (locked), F: 9 (locked), G: 8 (locked) (Total = 2,120).
+  - Register validator `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.507s**.
+
 ## 22 November 2026 — Category C: commercial CRM pipeline, nine-stage sales funnel, strict revenue invariant, vendor procurement, and quotation comparison (81 requirements promoted to A)
 
 Implemented and verified Phase 13 Commercial & Vendor Procurement Governance (`apps/aintrix_os/aintrix_os/commercial_governance.py`), resolving all remaining 81 Category-C source assertions in Phase 13 and bringing Phase 13 Category C to **0** (81 total Phase 13 requirements, all 81 now verified in A):
