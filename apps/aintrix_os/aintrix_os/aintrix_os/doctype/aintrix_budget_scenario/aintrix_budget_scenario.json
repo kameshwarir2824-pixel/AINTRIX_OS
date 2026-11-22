@@ -10,12 +10,18 @@
     "company",
     "cost_center",
     "scenario_type",
+    "expense_category",
+    "budget_scope",
     "period_start",
     "period_end",
     "currency",
     "budget_amount",
     "forecast_amount",
     "forecast_variance",
+    "unplanned_expenses",
+    "remaining_budget",
+    "is_overspending",
+    "additional_approval_required",
     "opening_cash_known",
     "opening_cash",
     "projected_inflows",
@@ -28,6 +34,7 @@
     "cash_runway_status",
     "cash_runway_months",
     "previous_scenario",
+    "revision_authoriser",
     "version_number",
     "notes",
     "chain_slot"
@@ -65,6 +72,22 @@
       "fieldtype": "Select",
       "options": "Expected\nBest-case\nWorst-case",
       "default": "Expected",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "expense_category",
+      "label": "Expense Category",
+      "fieldtype": "Select",
+      "options": "\nPayroll\nRent\nMarketing\nSoftware\nInfrastructure\nOperations\nTravel\nEquipment\nProduct development\nLegal and professional fees\nOther approved expenses",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "budget_scope",
+      "label": "Budget Scope",
+      "fieldtype": "Select",
+      "options": "\nAnnual\nQuarterly\nMonthly\nDepartment\nProject\nProduct development",
       "in_list_view": 1,
       "in_standard_filter": 1
     },
@@ -109,6 +132,35 @@
       "fieldtype": "Currency",
       "options": "currency",
       "read_only": 1
+    },
+    {
+      "fieldname": "unplanned_expenses",
+      "label": "Unplanned Expenses",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "remaining_budget",
+      "label": "Remaining Budget",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_overspending",
+      "label": "Overspending Identified",
+      "fieldtype": "Check",
+      "read_only": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "additional_approval_required",
+      "label": "Additional Approval Required",
+      "fieldtype": "Check",
+      "read_only": 1,
+      "in_standard_filter": 1
     },
     {
       "fieldname": "opening_cash_known",
@@ -184,6 +236,12 @@
       "label": "Previous Scenario Version",
       "fieldtype": "Link",
       "options": "Aintrix Budget Scenario"
+    },
+    {
+      "fieldname": "revision_authoriser",
+      "label": "Revision Authoriser",
+      "fieldtype": "Link",
+      "options": "User"
     },
     {
       "fieldname": "version_number",

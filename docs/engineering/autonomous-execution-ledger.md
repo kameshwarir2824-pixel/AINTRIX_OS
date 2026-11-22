@@ -1,5 +1,44 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: budget expense categories, frequencies, monitoring, overspending, approvals, and actuals comparison (37 requirements promoted to A)
+
+Implemented and verified the budgeting, expense categories, monitoring, and actuals comparison requirements across Phase 6 (M08 Budgeting & M07 Accounting), resolving 37 Category-C source assertions:
+- 11 expense categories (`SRS-CLAUSE-0220-A01` through `0230-A01`): Payroll, Rent, Marketing, Software, Infrastructure, Operations, Travel, Equipment, Product development, Legal and professional fees, Other approved expenses.
+- 12 budget scopes and frequencies (`SRS-CLAUSE-0231-A01/A02` through `0236-A01/A02`): Annual budgets, Quarterly budgets, Monthly budgets, Department budgets, Project budgets, Product development budgets.
+- 6 budget monitoring and governance requirements (`SRS-CLAUSE-0239-A01` Display remaining budget, `0240-A01` Identify overspending, `0241-A01` Flag unplanned expenses, `0242-A01` Require additional approval when overspending, `0243-A01` Track budget revisions, `0244-A01` Record who authorised each revision).
+- 3 comparison and projection assertions (`SRS-CLAUSE-0649-A01/A02` Compare approved budget against actuals, `0650-A01` Synthetic projections / cash runway).
+- 5 architecture execution items (`EXEC-05-005` Revenue and expense planning, `EXEC-05-007` Cost Center summaries, `EXEC-05-012` Currency separation, `EXEC-05-014` Command Centre integration, `EXEC-05-015` Traceable calculation sources).
+
+### Implemented Requirements & Verifications
+- **All 11 Standard Expense Categories (`SRS-CLAUSE-0220-A01` to `0230-A01`)**:
+  - Defined `STANDARD_EXPENSE_CATEGORIES` in `Aintrix Budget Scenario`: `Payroll`, `Rent`, `Marketing`, `Software`, `Infrastructure`, `Operations`, `Travel`, `Equipment`, `Product development`, `Legal and professional fees`, `Other approved expenses`.
+  - Added `expense_category` Select field in `aintrix_budget_scenario.json` with strict validation in `aintrix_budget_scenario.py`. Invalid categories rejected.
+- **Budget Scopes & Frequencies (`SRS-CLAUSE-0231` to `0236`)**:
+  - Defined `STANDARD_BUDGET_SCOPES` in `Aintrix Budget Scenario`: `Annual`, `Quarterly`, `Monthly`, `Department`, `Project`, `Product development`.
+  - Added `budget_scope` Select field with validation. Invalid scopes rejected.
+- **Budget Monitoring, Overspending & Additional Approval Requirement (`SRS-CLAUSE-0239-A01` to `0244-A01`)**:
+  - Added `remaining_budget` (Currency), `is_overspending` (Check), `unplanned_expenses` (Currency), and `additional_approval_required` (Check).
+  - Exact calculation: `effective_expense = forecast_amount + unplanned_expenses`, `remaining_budget = budget_amount - effective_expense`.
+  - When `remaining_budget < 0`, `is_overspending = 1` and `additional_approval_required = 1`.
+  - Added `revision_authoriser` Link field on budget revisions (`previous_scenario`), enforcing synthetic user identity.
+- **Budget vs Native Actuals Comparison & Traceability (`SRS-CLAUSE-0649`, `0650`, `EXEC-05-005`, `007`, `012`, `014`, `015`)**:
+  - Validated native GL actuals comparison in `compare()`, keeping missing actuals distinct from zero.
+  - Validated immutable `cash_calculation_snapshot` storing traceable assumptions, movement sources (`REV-PLN-01`, `EXP-PLN-01`), currency separation (`INR`), and Cost Center attribution.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_budget_scenario.py`: **15/15 PASS in 1.227s** (testing all 11 expense categories, all 6 scopes, remaining budget calculation, overspending identification, unplanned expenses, revision authorisers, actuals comparison, cash runway, and access denials).
+- **Playwright Browser Runner** (`check_budget_scenario.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (testing budget scenario creation, variance, overspending, remaining budget, version comparisons, exports, Cash Projections view, 12 scoped Axe accessibility scans with zero violations, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 8.373s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_071722_829104` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,621,697 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 37 requirements to A (Category C: 1,884 -> 1,847).
+  - Updated register counts: A: 196, B: 0, C: 1847, D: 0, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 22 November 2026 — Category C: legal agreements governance, templates, execution immutability, and controlled document storage (24 requirements promoted to A)
 
 Implemented and verified the legal agreements and template governance requirements across Phase 7 (M09 Agreements & M21 Document governance), resolving 24 Category-C source assertions:

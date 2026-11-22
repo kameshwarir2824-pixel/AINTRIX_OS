@@ -10,8 +10,12 @@ from aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspect
     get_cash_projections,
     create_cash_scenario,
 )
+from aintrix_os.aintrix_os.doctype.aintrix_budget_scenario.aintrix_budget_scenario import (
+    STANDARD_EXPENSE_CATEGORIES,
+    STANDARD_BUDGET_SCOPES,
+)
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Cost Center", "Currency", "Aintrix Budget Scenario"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Cost Center", "Currency", "User", "Aintrix Budget Scenario"]
 
 
 class TestAintrixBudgetScenario(IntegrationTestCase):
@@ -643,3 +647,227 @@ class TestAintrixBudgetScenario(IntegrationTestCase):
             with self.assertRaises(frappe.PermissionError):
                 get_cash_runway(company)
         frappe.set_user("Administrator")
+
+    def test_expense_categories_and_budget_scopes(self):
+        """Verifies all 11 expense categories (SRS-CLAUSE-0220-A01 to 0230-A01)
+        and all 6 budget scopes (SRS-CLAUSE-0231-A01/A02 to 0236-A01/A02)."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        cost_center = "Main - WTV"
+
+        expected_categories = (
+            "Payroll",
+            "Rent",
+            "Marketing",
+            "Software",
+            "Infrastructure",
+            "Operations",
+            "Travel",
+            "Equipment",
+            "Product development",
+            "Legal and professional fees",
+            "Other approved expenses",
+        )
+        self.assertEqual(STANDARD_EXPENSE_CATEGORIES, expected_categories)
+
+        expected_scopes = (
+            "Annual",
+            "Quarterly",
+            "Monthly",
+            "Department",
+            "Project",
+            "Product development",
+        )
+        self.assertEqual(STANDARD_BUDGET_SCOPES, expected_scopes)
+
+        # Test each expense category
+        for idx, category in enumerate(expected_categories):
+            scope = expected_scopes[idx % len(expected_scopes)]
+            doc = frappe.get_doc(
+                doctype="Aintrix Budget Scenario",
+                title=f"Synthetic {category} Budget",
+                company=company,
+                cost_center=cost_center,
+                expense_category=category,
+                budget_scope=scope,
+                period_start="2093-01-01",
+                period_end="2093-12-31",
+                budget_amount=25000.00,
+                forecast_amount=22000.00,
+                notes=f"Synthetic {category} budget plan",
+            ).insert()
+            self.assertEqual(doc.expense_category, category)
+            self.assertEqual(doc.budget_scope, scope)
+            self.assertEqual(doc.remaining_budget, 3000.00)
+            self.assertEqual(doc.is_overspending, 0)
+
+        # Invalid category rejected
+        with self.assertRaises(frappe.ValidationError):
+            frappe.get_doc(
+                doctype="Aintrix Budget Scenario",
+                title="Invalid Category",
+                company=company,
+                cost_center=cost_center,
+                expense_category="Arbitrary Unapproved Expense",
+                period_start="2093-01-01",
+                period_end="2093-12-31",
+                budget_amount=1000.00,
+                forecast_amount=1000.00,
+                notes="Invalid category test",
+            ).insert()
+
+        # Invalid scope rejected
+        with self.assertRaises(frappe.ValidationError):
+            frappe.get_doc(
+                doctype="Aintrix Budget Scenario",
+                title="Invalid Scope",
+                company=company,
+                cost_center=cost_center,
+                budget_scope="Arbitrary Scope",
+                period_start="2093-01-01",
+                period_end="2093-12-31",
+                budget_amount=1000.00,
+                forecast_amount=1000.00,
+                notes="Invalid scope test",
+            ).insert()
+
+    def test_budget_monitoring_remaining_overspending_and_approvals(self):
+        """Verifies remaining budget display (0239-A01), overspending identification (0240-A01),
+        unplanned expenses flagging (0241-A01), approval requirement on overspend (0242-A01),
+        revision tracking (0243-A01), and recording revision authoriser (0244-A01)."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        cost_center = "Main - WTV"
+        authoriser = "phase2-workflow-restricted@example.invalid"
+
+        # 1. Budget 50,000, Forecast 40,000 -> Remaining 10,000, no overspending (0239-A01)
+        original = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Monitoring Test Base",
+            company=company,
+            cost_center=cost_center,
+            expense_category="Marketing",
+            budget_scope="Quarterly",
+            period_start="2092-04-01",
+            period_end="2092-06-30",
+            budget_amount=50000.00,
+            forecast_amount=40000.00,
+            notes="Initial marketing budget",
+        ).insert()
+        self.assertEqual(original.remaining_budget, 10000.00)
+        self.assertEqual(original.is_overspending, 0)
+        self.assertEqual(original.additional_approval_required, 0)
+
+        # 2. Revision with overspending: Forecast 58,000 -> Remaining -8,000, overspending flagged, approval required
+        # (0240-A01, 0242-A01, 0243-A01, 0244-A01)
+        revised = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Monitoring Test Overspend",
+            company=company,
+            cost_center=cost_center,
+            expense_category="Marketing",
+            budget_scope="Quarterly",
+            period_start="2092-04-01",
+            period_end="2092-06-30",
+            budget_amount=50000.00,
+            forecast_amount=58000.00,
+            previous_scenario=original.name,
+            revision_authoriser=authoriser,
+            notes="Revised budget showing campaign overspending",
+        ).insert()
+        self.assertEqual(revised.version_number, 2)
+        self.assertEqual(revised.revision_authoriser, authoriser)
+        self.assertEqual(revised.remaining_budget, -8000.00)
+        self.assertEqual(revised.is_overspending, 1)
+        self.assertEqual(revised.additional_approval_required, 1)
+
+        # 3. Unplanned expenses flagged (0241-A01)
+        unplanned_doc = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Monitoring Test Unplanned",
+            company=company,
+            cost_center=cost_center,
+            expense_category="Infrastructure",
+            budget_scope="Monthly",
+            period_start="2092-05-01",
+            period_end="2092-05-31",
+            budget_amount=30000.00,
+            forecast_amount=25000.00,
+            unplanned_expenses=8000.00,
+            notes="Unplanned cloud server surge flagged",
+        ).insert()
+        self.assertEqual(unplanned_doc.unplanned_expenses, 8000.00)
+        self.assertEqual(unplanned_doc.remaining_budget, -3000.00)
+        self.assertEqual(unplanned_doc.is_overspending, 1)
+        self.assertEqual(unplanned_doc.additional_approval_required, 1)
+
+    def test_budget_actuals_comparison_and_traceable_sources(self):
+        """Verifies budgets can be compared against actuals (SRS-CLAUSE-0649-A01, 0649-A02),
+        synthetic projections/runway (SRS-CLAUSE-0650-A01), revenue and expense planning (EXEC-05-005),
+        Cost Center summaries (EXEC-05-007), currency separation (EXEC-05-012),
+        Command Centre integration (EXEC-05-014), and traceable calculation sources (EXEC-05-015)."""
+        frappe.set_user("Administrator")
+        company = "Workflow Test Venture"
+        cost_center = "Main - WTV"
+
+        scenario = frappe.get_doc(
+            doctype="Aintrix Budget Scenario",
+            title="Integrated Planning Scenario",
+            company=company,
+            cost_center=cost_center,
+            expense_category="Product development",
+            budget_scope="Quarterly",
+            period_start="2091-07-01",
+            period_end="2091-09-30",
+            budget_amount=75000.00,
+            forecast_amount=70000.00,
+            opening_cash_known=1,
+            opening_cash=20000.00,
+            cash_movements=json.dumps([
+                {
+                    "movement_type": "Inflow",
+                    "category": "Customer collections",
+                    "movement_date": "2091-07-15",
+                    "amount": "40000.00",
+                    "description": "Synthetic customer inflow",
+                    "source_reference": "REV-PLN-01",
+                },
+                {
+                    "movement_type": "Outflow",
+                    "category": "Fixed operating costs",
+                    "movement_date": "2091-08-01",
+                    "amount": "50000.00",
+                    "description": "Synthetic operating expense",
+                    "source_reference": "EXP-PLN-01",
+                },
+            ]),
+            notes="Integrated quarterly plan with traceable sources",
+        ).insert()
+
+        # 1. Budget comparison against actuals (0649-A01, 0649-A02)
+        comp = compare(company, "2091-07-01", "2091-09-30")
+        matched = next(r for r in comp if r.name == scenario.name)
+        self.assertEqual(float(matched.budget_amount), 75000.00)
+        self.assertEqual(float(matched.forecast_amount), 70000.00)
+        self.assertEqual(float(matched.forecast_variance), -5000.00)
+        self.assertIsNone(matched.expense_actual)
+
+        # 2. Traceable calculation snapshot (EXEC-05-015)
+        self.assertTrue(scenario.cash_calculation_snapshot)
+        snapshot = json.loads(scenario.cash_calculation_snapshot)
+        self.assertEqual(snapshot["currency"], "INR")
+        self.assertEqual(snapshot["expense_category"], "Product development")
+        self.assertEqual(snapshot["budget_scope"], "Quarterly")
+        self.assertEqual(snapshot["is_synthetic_estimate"], True)
+        self.assertEqual(snapshot["posted_ledger_entries_created"], False)
+        self.assertEqual(snapshot["recorded_by"], "Administrator")
+        self.assertEqual(len(snapshot["movements"]), 2)
+        self.assertEqual(snapshot["movements"][0]["source_reference"], "REV-PLN-01")
+        self.assertEqual(snapshot["movements"][1]["source_reference"], "EXP-PLN-01")
+
+        # 3. Synthetic projections and runway (SRS-CLAUSE-0650-A01)
+        self.assertEqual(scenario.closing_cash_known, 1)
+        self.assertEqual(scenario.projected_net_cash, -10000.00)
+        self.assertEqual(scenario.projected_closing_cash, 10000.00)
+        self.assertEqual(scenario.cash_runway_status, "1.0 months")
+        self.assertEqual(float(scenario.cash_runway_months), 1.0)

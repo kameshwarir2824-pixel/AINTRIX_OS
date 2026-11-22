@@ -44,6 +44,9 @@ async function check() {
         const original = (await created.json()).data;
         assert.equal(original.forecast_variance, 20.1);
         assert.equal(original.currency, 'INR');
+        assert.equal(original.remaining_budget, -20.1);
+        assert.equal(original.is_overspending, 1);
+        assert.equal(original.additional_approval_required, 1);
         assert.equal((await create(fixture)).status(), 417);
         assert.equal((await admin.request.put(resource + '/' + original.name, {
             headers, data: { forecast_amount: 0 },
@@ -55,6 +58,22 @@ async function check() {
         const revised = (await changed.json()).data;
         assert.equal(revised.version_number, 2);
         assert.equal(revised.forecast_variance, -10.1);
+        assert.equal(revised.remaining_budget, 10.1);
+        assert.equal(revised.is_overspending, 0);
+        assert.equal(revised.additional_approval_required, 0);
+
+        const categorized = await create({
+            ...fixture, title: 'Categorized Software Budget', expense_category: 'Software', budget_scope: 'Monthly',
+            budget_amount: 5000, forecast_amount: 4000, unplanned_expenses: 1500,
+            period_start: '2090-06-01', period_end: '2090-06-30',
+        });
+        assert.equal(categorized.status(), 200);
+        const catDoc = (await categorized.json()).data;
+        assert.equal(catDoc.expense_category, 'Software');
+        assert.equal(catDoc.budget_scope, 'Monthly');
+        assert.equal(catDoc.remaining_budget, -500);
+        assert.equal(catDoc.is_overspending, 1);
+        assert.equal(catDoc.additional_approval_required, 1);
         const method = base + '/api/method/aintrix_os.aintrix_os.page.aintrix_budget_inspection.aintrix_budget_inspection.';
         const filters = { company: fixture.company, from_date: day, to_date: day };
         const versionsResponse = await admin.request.get(method + 'get_versions', { params: filters });

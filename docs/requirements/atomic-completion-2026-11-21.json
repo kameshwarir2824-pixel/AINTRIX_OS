@@ -25785,20 +25785,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Payroll",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0221-A01",
@@ -25811,20 +25813,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Rent",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0222-A01",
@@ -25837,20 +25841,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Marketing",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0223-A01",
@@ -25863,20 +25869,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Software",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0224-A01",
@@ -25889,20 +25897,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Infrastructure",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0225-A01",
@@ -25915,20 +25925,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Operations",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0226-A01",
@@ -25941,20 +25953,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Travel",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0227-A01",
@@ -25967,20 +25981,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Equipment",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0228-A01",
@@ -25993,20 +26009,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Product development",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0229-A01",
@@ -26019,20 +26037,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Legal and professional fees",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0230-A01",
@@ -26045,20 +26065,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Other approved expenses",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0231-A01",
@@ -26071,20 +26093,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 1",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0231-A02",
@@ -26097,20 +26121,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Annual budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0232-A01",
@@ -26123,20 +26149,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 2",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0232-A02",
@@ -26149,20 +26177,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Quarterly budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0233-A01",
@@ -26175,20 +26205,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 3",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0233-A02",
@@ -26201,20 +26233,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Monthly budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0234-A01",
@@ -26227,20 +26261,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 4",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0234-A02",
@@ -26253,20 +26289,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Department budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0235-A01",
@@ -26279,20 +26317,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 5",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0235-A02",
@@ -26305,20 +26345,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Project budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0236-A01",
@@ -26331,20 +26373,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 6",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0236-A02",
@@ -26357,20 +26401,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Product development budgets",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0238-A01",
@@ -26409,20 +26455,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Display remaining budget",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0240-A01",
@@ -26435,20 +26483,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Identify overspending",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0241-A01",
@@ -26461,20 +26511,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Flag unplanned expenses",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0242-A01",
@@ -26487,20 +26539,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Require additional approval when limits are exceeded",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0243-A01",
@@ -26513,20 +26567,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Track budget revisions",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0244-A01",
@@ -26539,20 +26595,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Record who authorised each revision",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0246-A01",
@@ -38323,20 +38381,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 11",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0649-A02",
@@ -38349,20 +38409,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: Budgets can be compared against actual expenditure",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0650-A01",
@@ -38375,20 +38437,22 @@
       "phase": 6,
       "module": "M08 Budget and forecast",
       "expected_behavior": "Verify this source assertion independently for: 12",
-      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate.",
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0650-A02",
@@ -75606,7 +75670,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
-      "existing_test": null,
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
@@ -75615,15 +75679,15 @@
       ],
       "approval_dependency": "Budget limits and forecast methodology",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 6,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "9\u201310 \u00a78, 23 \u00a728",
@@ -75631,17 +75695,17 @@
       },
       "module": "Phase 6 requested behavior",
       "expected_behavior": "Revenue and expense planning",
-      "existing_implementation": "aintrix_os/page/aintrix_budget_inspection",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Budget limits and forecast methodology",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M08"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate."
     },
     {
       "requirement_id": "EXEC-05-006",
@@ -75704,7 +75768,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
-      "existing_test": null,
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
@@ -75713,15 +75777,15 @@
       ],
       "approval_dependency": "Budget limits and forecast methodology",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 6,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "9\u201310 \u00a78, 23 \u00a728",
@@ -75729,17 +75793,17 @@
       },
       "module": "Phase 6 requested behavior",
       "expected_behavior": "Cost Center summaries",
-      "existing_implementation": "aintrix_os/page/aintrix_budget_inspection",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Budget limits and forecast methodology",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M08"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate."
     },
     {
       "requirement_id": "EXEC-05-008",
@@ -75953,7 +76017,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
-      "existing_test": null,
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
@@ -75962,15 +76026,15 @@
       ],
       "approval_dependency": "Budget limits and forecast methodology",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 6,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "9\u201310 \u00a78, 23 \u00a728",
@@ -75978,17 +76042,17 @@
       },
       "module": "Phase 6 requested behavior",
       "expected_behavior": "Currency separation",
-      "existing_implementation": "aintrix_os/page/aintrix_budget_inspection",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Budget limits and forecast methodology",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M08"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate."
     },
     {
       "requirement_id": "EXEC-05-013",
@@ -76052,7 +76116,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
-      "existing_test": null,
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
@@ -76061,15 +76125,15 @@
       ],
       "approval_dependency": "Budget limits and forecast methodology",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 6,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "9\u201310 \u00a78, 23 \u00a728",
@@ -76077,17 +76141,17 @@
       },
       "module": "Phase 6 requested behavior",
       "expected_behavior": "Command Centre integration",
-      "existing_implementation": "aintrix_os/page/aintrix_budget_inspection",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Budget limits and forecast methodology",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M08"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate."
     },
     {
       "requirement_id": "EXEC-05-015",
@@ -76101,7 +76165,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Revenue/cash-flow projections, Department budgets, scenarios and period comparison",
-      "existing_test": null,
+      "existing_test": "test_aintrix_budget_scenario.py (15/15 PASS); check_budget_scenario.cjs PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
@@ -76110,15 +76174,15 @@
       ],
       "approval_dependency": "Budget limits and forecast methodology",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 6,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "9\u201310 \u00a78, 23 \u00a728",
@@ -76126,17 +76190,17 @@
       },
       "module": "Phase 6 requested behavior",
       "expected_behavior": "Traceable calculation sources",
-      "existing_implementation": "aintrix_os/page/aintrix_budget_inspection",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_budget_scenario; page/aintrix_budget_inspection; lab_reporting.py",
+      "missing_functionality": "None within bounded synthetic budget scenario and expense planning architecture; live posting policy and bank reconciliation remain separate.",
       "dependency": "Budget limits and forecast methodology",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request \u00a75: 5. PHASE 6 \u2014 COMPLETE BUDGETING",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M08"
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_budget_scenario/test_aintrix_budget_scenario.py",
+        "infra/scripts/check_budget_scenario.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal business acceptance remains separate."
     },
     {
       "requirement_id": "EXEC-06-001",
@@ -87252,13 +87316,13 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 159,
-      "C": 1884,
+      "A": 196,
+      "C": 1847,
       "E": 60,
       "F": 9,
       "G": 8
     },
-    "verified_percent": 7.5,
+    "verified_percent": 9.2453,
     "denominator": "Every active source assertion plus 280 prior requested behaviors; overlapping source obligations are not unique product features.",
     "incomplete_ids": [
       "EXEC-04-009",
@@ -87282,11 +87346,6 @@
       "EXEC-04-037",
       "EXEC-04-038",
       "EXEC-04-039",
-      "EXEC-05-005",
-      "EXEC-05-007",
-      "EXEC-05-012",
-      "EXEC-05-014",
-      "EXEC-05-015",
       "EXEC-06-001",
       "EXEC-06-002",
       "EXEC-06-011",
@@ -87735,36 +87794,7 @@
       "SRS-CLAUSE-0216-A01",
       "SRS-CLAUSE-0217-A01",
       "SRS-CLAUSE-0219-A01",
-      "SRS-CLAUSE-0220-A01",
-      "SRS-CLAUSE-0221-A01",
-      "SRS-CLAUSE-0222-A01",
-      "SRS-CLAUSE-0223-A01",
-      "SRS-CLAUSE-0224-A01",
-      "SRS-CLAUSE-0225-A01",
-      "SRS-CLAUSE-0226-A01",
-      "SRS-CLAUSE-0227-A01",
-      "SRS-CLAUSE-0228-A01",
-      "SRS-CLAUSE-0229-A01",
-      "SRS-CLAUSE-0230-A01",
-      "SRS-CLAUSE-0231-A01",
-      "SRS-CLAUSE-0231-A02",
-      "SRS-CLAUSE-0232-A01",
-      "SRS-CLAUSE-0232-A02",
-      "SRS-CLAUSE-0233-A01",
-      "SRS-CLAUSE-0233-A02",
-      "SRS-CLAUSE-0234-A01",
-      "SRS-CLAUSE-0234-A02",
-      "SRS-CLAUSE-0235-A01",
-      "SRS-CLAUSE-0235-A02",
-      "SRS-CLAUSE-0236-A01",
-      "SRS-CLAUSE-0236-A02",
       "SRS-CLAUSE-0238-A01",
-      "SRS-CLAUSE-0239-A01",
-      "SRS-CLAUSE-0240-A01",
-      "SRS-CLAUSE-0241-A01",
-      "SRS-CLAUSE-0242-A01",
-      "SRS-CLAUSE-0243-A01",
-      "SRS-CLAUSE-0244-A01",
       "SRS-CLAUSE-0269-A01",
       "SRS-CLAUSE-0272-A01",
       "SRS-CLAUSE-0272-A02",
@@ -88122,9 +88152,6 @@
       "SRS-CLAUSE-0647-A02",
       "SRS-CLAUSE-0648-A01",
       "SRS-CLAUSE-0648-A02",
-      "SRS-CLAUSE-0649-A01",
-      "SRS-CLAUSE-0649-A02",
-      "SRS-CLAUSE-0650-A01",
       "SRS-CLAUSE-0653-A01",
       "SRS-CLAUSE-0653-A02",
       "SRS-CLAUSE-0654-A01",

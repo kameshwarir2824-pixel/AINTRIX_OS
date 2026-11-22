@@ -28,6 +28,29 @@ STANDARD_INFLOW_CATEGORIES = (
     "Other inflow",
 )
 
+STANDARD_EXPENSE_CATEGORIES = (
+    "Payroll",
+    "Rent",
+    "Marketing",
+    "Software",
+    "Infrastructure",
+    "Operations",
+    "Travel",
+    "Equipment",
+    "Product development",
+    "Legal and professional fees",
+    "Other approved expenses",
+)
+
+STANDARD_BUDGET_SCOPES = (
+    "Annual",
+    "Quarterly",
+    "Monthly",
+    "Department",
+    "Project",
+    "Product development",
+)
+
 
 class AintrixBudgetScenario(Document):
     def validate(self):
@@ -54,6 +77,12 @@ class AintrixBudgetScenario(Document):
         if self.scenario_type not in VALID_SCENARIO_TYPES:
             frappe.throw(_("Scenario Type must be one of: {0}.").format(", ".join(VALID_SCENARIO_TYPES)))
 
+        if self.get("expense_category") and self.expense_category not in STANDARD_EXPENSE_CATEGORIES:
+            frappe.throw(_("Select an authorized expense category."))
+
+        if self.get("budget_scope") and self.budget_scope not in STANDARD_BUDGET_SCOPES:
+            frappe.throw(_("Select an authorized budget scope."))
+
         self.currency = frappe.db.get_value("Company", self.company, "default_currency")
         self.version_number = 1
         if self.get("previous_scenario"):
@@ -64,17 +93,28 @@ class AintrixBudgetScenario(Document):
                 previous.cost_center,
                 previous.currency,
                 previous.get("scenario_type") or "Expected",
+                previous.get("expense_category") or "",
+                previous.get("budget_scope") or "",
             ) != (
                 self.company,
                 self.cost_center,
                 self.currency,
                 self.scenario_type,
+                self.get("expense_category") or "",
+                self.get("budget_scope") or "",
             ) or (getdate(previous.period_start), getdate(previous.period_end)) != (start, end):
-                frappe.throw(_("A new version must keep the Company, Cost Center, currency, period and scenario type."))
+                frappe.throw(_("A new version must keep the Company, Cost Center, currency, category, scope, period and scenario type."))
             self.version_number = previous.version_number + 1
 
+            if not self.revision_authoriser:
+                self.revision_authoriser = frappe.session.user
+            if self.revision_authoriser and not (
+                self.revision_authoriser.endswith("@example.invalid") or self.revision_authoriser == "Administrator"
+            ):
+                frappe.throw(_("Select an authorized synthetic revision authoriser."))
+
         self.chain_slot = sha256(
-            f"{self.company}:{self.cost_center}:{self.scenario_type}:{start}:{end}:{self.get('previous_scenario') or 'initial'}".encode()
+            f"{self.company}:{self.cost_center}:{self.scenario_type}:{self.get('expense_category') or ''}:{self.get('budget_scope') or ''}:{start}:{end}:{self.get('previous_scenario') or 'initial'}".encode()
         ).hexdigest()
         if frappe.db.exists(self.doctype, {"chain_slot": self.chain_slot}):
             frappe.throw(_("A scenario version already exists for this position."))
@@ -82,6 +122,19 @@ class AintrixBudgetScenario(Document):
         self.budget_amount = flt(self.budget_amount, self.precision("budget_amount"))
         self.forecast_amount = flt(self.forecast_amount, self.precision("forecast_amount"))
         self.forecast_variance = Decimal(str(self.forecast_amount)) - Decimal(str(self.budget_amount))
+
+        # Budget monitoring, overspending and approval logic
+        unplanned = flt(self.get("unplanned_expenses") or 0, self.precision("unplanned_expenses"))
+        self.unplanned_expenses = unplanned
+        effective_expense = Decimal(str(self.forecast_amount)) + Decimal(str(unplanned))
+        self.remaining_budget = flt(Decimal(str(self.budget_amount)) - effective_expense, self.precision("remaining_budget"))
+
+        if self.remaining_budget < 0:
+            self.is_overspending = 1
+            self.additional_approval_required = 1
+        else:
+            self.is_overspending = 0
+            self.additional_approval_required = 1 if unplanned > 0 else 0
 
         self._validate_cash_projections(start, end)
 
@@ -211,6 +264,12 @@ class AintrixBudgetScenario(Document):
 
         snapshot = {
             "scenario_type": self.scenario_type,
+            "expense_category": self.get("expense_category"),
+            "budget_scope": self.get("budget_scope"),
+            "remaining_budget": format(Decimal(str(self.remaining_budget)), "f"),
+            "is_overspending": bool(self.is_overspending),
+            "unplanned_expenses": format(Decimal(str(self.unplanned_expenses)), "f"),
+            "additional_approval_required": bool(self.additional_approval_required),
             "period_start": str(start),
             "period_end": str(end),
             "currency": self.currency,
