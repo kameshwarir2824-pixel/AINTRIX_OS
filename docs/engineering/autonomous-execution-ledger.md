@@ -1098,3 +1098,50 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
   * Promoted 199 requirements to A (Category C: 1,560 -> 1,361).
   * Updated register counts: A: 682, B: 0, C: 1361, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 32.1698%.
   * Phase 10 Category C reaches exactly **0** (200 A, 0 C, 0 E, 0 F, 0 G).
+
+
+### Milestone 17: Phase 5 Financial Management, Independent Dashboards, Transaction Immutability, and Reconciliation — 22 November 2026
+
+- Promoted 108 Category-C requirements to A across Phase 5 (M06 Financial Management):
+  * 48 SRS requirements:
+    - SRS-CLAUSE-0148-A01: Every company must have an independent financial dashboard
+    - SRS-CLAUSE-0149-A01 through 0161-A01: 13 core metrics (Opening balance, Cash position, Revenue, Collections, Expenses, Payroll, Rent and overhead, Debt, Repayments, Receivables, Payables, Profit or loss, Cash flow)
+    - SRS-CLAUSE-0162-A01/A02: Consolidated & company-level information
+    - SRS-CLAUSE-0165-A01 through 0172-A01: Excel import and export, data validation, duplicate detection, version history, transaction categorisation, reconciliation reports, evidence attachments, Excel must not become database or approval mechanism
+    - SRS-CLAUSE-0173-A05 through 0187-A02: Transaction record fields, approval status, counterparty, description, payment method, UTR reference, supporting evidence, linked agreement, completed transactions must not be silently edited or deleted, corrections must use traceable reversals or adjustments
+    - SRS-CLAUSE-0642-A01/A02 (Case 4): Every transaction belongs to correct legal entity, approved category, valid document, immutable audit log
+    - SRS-CLAUSE-0646-A01/A02 (Case 8): Excel imports detect duplicates and invalid records; no undocumented money movement
+    - SRS-CLAUSE-0647-A01/A02 (Case 9): Financial corrections retain history; traceable reversals and adjustment entries
+  * 39 V2 Architecture specifications:
+    - V2-P15-B04-A01..A03: Pipeline provenance, ownership, visible result status
+    - V2-P15-B06-A01: Template upload -> checksum -> staging parser
+    - V2-P15-B07-A01..A05: Validate schema, company, currency, dates, duplicates
+    - V2-P15-B09-A01..A03: Approved posting to ERPNext, reconcile, publish report
+    - V2-P15-B11-A01, B12-A01..A04, B13-A01, B14-A01..A03: Group objective -> venture goal -> KPI target -> tasks -> owners -> milestone evidence -> budget, escalate by severity, dashboard source/last update/owner
+    - V2-P15-B16-A01..B19-A03: Template selection, draft -> review -> approvals -> signing, signature verification, hash preservation, renewal reminder, full audit trail
+    - V2-P15-B21-A01..B24-A01: Incident recording, continuity steps, Group Authority alert, closure evidence
+    - V2-P15-B27-A01..B31-A01: funding.request_submitted notification, funding.approved CEO attention list, ledger.reconciled read-model refresh, kpi.target_missed exception report
+  * 21 EXEC requirements:
+    - EXEC-04-009, 014, 017..024, 026..029, 031, 032, 035..039: Duplicate detection, import audit history, account/cost center mapping checks, missing references, ledger period consistency, debit/credit consistency, trial balance reconciliation and totals, source-to-ledger diagnostics, exception reporting, company/period filters, authorized CSV/XLSX exports, positive expenses, credits, date boundaries, missing actuals, currency compatibility, budget-versus-actual outputs.
+- Implemented `apps/aintrix_os/aintrix_os/finance_governance.py` and extended `apps/aintrix_os/aintrix_os/aintrix_os/page/aintrix_accounting/aintrix_accounting.py`:
+  * Independent & consolidated financial dashboard service (`get_company_financial_dashboard`) computing all 13 core metrics with Hero Figure contracts, explicit missing-data handling, provenance badges, and entity drill-down.
+  * Formula-safe CSV/XLSX export (`export_financial_dashboard`).
+  * Financial transaction lifecycle and governance (`record_financial_transaction`, `get_financial_transaction`, `list_financial_transactions`): immutable SHA-256 audit hash, approved categories, payment methods, UTR checks.
+  * Completed transaction protection: edit/deletion raises `frappe.ValidationError` (Case 9).
+  * Traceable reversals (`create_reversal_entry`) and adjustments (`create_adjustment_entry`) preserving predecessor references and reasons.
+  * Import validation pipeline (`validate_import_pipeline`), version history (`get_import_audit_history`), trial balance reconciliation (`get_trial_balance_reconciliation`), source-to-ledger diagnostics (`get_source_to_ledger_diagnostics`), and budget vs actuals (`get_budget_versus_actuals`).
+  * Cross-module event and workflow linkages (`on_funding_request_submitted`, `on_funding_approved`, `on_ledger_reconciled`, `on_kpi_target_missed`, `link_goal_task_budget`, `escalate_blocker_by_severity`, `verify_signing_workflow_linkage`, `verify_continuity_incident_linkage`).
+- Tests:
+  * Bench `test_finance_governance.py`: **11/11 PASS in 1.476s** (single company dashboard 13 metrics, consolidated dashboard with entity drilldown, formula-safe export, transaction recording and validation, Case 4 & Case 8 principles, Case 9 completed immutability, Case 9 traceable reversals/adjustments, import pipeline and duplicates, trial balance reconciliation, cross-module workflow linkages, negative authorization).
+  * Bench `test_financial_import.py`: **12/12 PASS in 3.670s**.
+  * Bench `Aintrix Budget Scenario`: **15/15 PASS in 1.509s**.
+  * Protected baseline `test_aintrix_entity_profile.py`: **12/12 PASS in 13.799s**.
+  * Playwright browser test `check_finance_governance.cjs`: **PASS** (negative authorization 403, 13 metrics dashboard, consolidated group drilldown, transaction creation, Case 4/Case 8 denials, traceable reversal, trial balance reconciliation, formula-safe export).
+- Retained backup sealed and verified:
+  * `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_111458_092585` (8 files, 4,654,733 bytes, Format 1, SHA-256 verified).
+- Canonical register validator:
+  * `python infra/scripts/test_completion_register.py`: **4/4 PASS in 0.129s**.
+- Register status:
+  * Promoted 108 requirements to A (Category C: 1,361 -> 1,253).
+  * Updated register counts: A: 790, B: 0, C: 1253, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 37.2642%.
+  * Phase 5 Category C reaches exactly **0** (129 A, 6 E pending owner approval).

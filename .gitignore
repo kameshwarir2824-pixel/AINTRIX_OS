@@ -3,6 +3,7 @@
 !.env.example
 /infra/docker/secrets/
 /backups/
+.aintrix-retained-backups/
 __pycache__/
 *.py[cod]
 .ruff_cache/

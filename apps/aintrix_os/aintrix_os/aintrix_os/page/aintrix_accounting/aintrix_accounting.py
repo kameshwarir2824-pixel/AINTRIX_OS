@@ -1,10 +1,20 @@
-"""Read-only inspection of ERPNext accounting configuration in the lab."""
+"""Read-only inspection and governance of ERPNext accounting in the lab."""
 
 import frappe
 
 from aintrix_os.lab_commercial import SITE
 from aintrix_os.lab_reporting import company_scope, reporting_dates
 from aintrix_os.report_exports import download_report
+from aintrix_os.finance_governance import (
+    create_adjustment_entry,
+    create_reversal_entry,
+    export_financial_dashboard,
+    get_company_financial_dashboard,
+    get_financial_transaction,
+    get_trial_balance_reconciliation,
+    list_financial_transactions,
+    record_financial_transaction,
+)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -93,3 +103,27 @@ def export_reconciliation(company, from_date, to_date, file_type="CSV"):
     download_report("Read-only GL Reference Diagnostics", ["GL Entry", "Reference checks", "Cost Center unassigned"],
         [[row["entry"], "; ".join(row["issues"]) or "References found", row["cost_center_unassigned"]]
          for row in result["rows"]], file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_financial_dashboard_page(company=None, from_date=None, to_date=None, scope="Company"):
+    """Exposes independent/consolidated financial dashboard to desk pages."""
+    return get_company_financial_dashboard(company=company, from_date=from_date, to_date=to_date, scope=scope)
+
+
+@frappe.whitelist(methods=["GET"])
+def export_financial_dashboard_page(company=None, from_date=None, to_date=None, scope="Company", file_type="CSV"):
+    """Exposes formula-safe financial dashboard exports to desk pages."""
+    export_financial_dashboard(company=company, from_date=from_date, to_date=to_date, scope=scope, file_type=file_type)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_trial_balance_page(company, from_date, to_date):
+    """Exposes trial balance reconciliation to desk pages."""
+    return get_trial_balance_reconciliation(company, from_date, to_date)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_transactions_page(company=None, from_date=None, to_date=None, category=None):
+    """Lists financial transactions."""
+    return list_financial_transactions(company=company, from_date=from_date, to_date=to_date, category=category)
