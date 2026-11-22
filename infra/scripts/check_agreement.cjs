@@ -181,7 +181,41 @@ async function check() {
         await overdue.waitFor();
         await admin.getByRole('button', { name: 'Upcoming Renewal Reviews', exact: true }).click();
         await overdue.waitFor({ state: 'hidden' });
-        console.log('PASS agreement history, renewal queues, private attachment, search/export and access denial');
+
+        // Template lifecycle and approval verification
+        const templateDraft = {
+            title: 'Synthetic Standard MSA Template', category: 'Legal', agreement_type: 'Service',
+            company: 'Workflow Test Venture', responsible_owner: owner, counterparty: 'Standard Form',
+            effective_date: '2026-11-17', expiry_date: '2028-11-17', is_template: 1, template_status: 'Approved',
+        };
+        // Unapproved template without approval record yields 417
+        const invalidTemplate = await admin.request.post(resource, { headers, data: templateDraft });
+        assert.equal(invalidTemplate.status(), 417);
+        assert.match(JSON.stringify(await invalidTemplate.json()), /Approved templates must record approval history/);
+
+        // Valid approved template with approval record
+        const validTemplateRes = await admin.request.post(resource, {
+            headers, data: { ...templateDraft, approval_record: 'Approved by Legal Committee LC-2026-04' }
+        });
+        assert.equal(validTemplateRes.status(), 200);
+        const tplDoc = (await validTemplateRes.json()).data;
+        assert.equal(tplDoc.template_status, 'Approved');
+
+        // Retire template
+        assert.equal((await admin.request.put(resource + '/' + tplDoc.name, { headers, data: { template_status: 'Retired' } })).status(), 200);
+        // Cannot reinstate retired template
+        assert.equal((await admin.request.put(resource + '/' + tplDoc.name, { headers, data: { template_status: 'Approved' } })).status(), 417);
+
+        // Executed agreement immutability verification
+        assert.equal((await admin.request.put(resource + '/' + name, { headers, data: { agreement_status: 'Executed' } })).status(), 200);
+        const stealthChange = await admin.request.put(resource + '/' + name, { headers, data: { title: 'Stealth Altered Agreement' } });
+        assert.equal(stealthChange.status(), 417);
+        assert.match(JSON.stringify(await stealthChange.json()), /Executed agreements cannot be silently modified/);
+        const revertDraft = await admin.request.put(resource + '/' + name, { headers, data: { agreement_status: 'Draft' } });
+        assert.equal(revertDraft.status(), 417);
+        assert.match(JSON.stringify(await revertDraft.json()), /Executed agreements cannot be reverted to Draft/);
+
+        console.log('PASS agreement history, renewal queues, private attachment, template governance, executed immutability, search/export and access denial');
     } finally {
         await browser.close();
         process.exit(0);

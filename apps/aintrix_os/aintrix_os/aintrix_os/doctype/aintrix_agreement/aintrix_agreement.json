@@ -9,6 +9,7 @@
   "field_order": [
     "title",
     "category",
+    "agreement_type",
     "company",
     "responsible_owner",
     "counterparty",
@@ -20,6 +21,9 @@
     "notice_days",
     "notice_due_date",
     "renewal_reviewed",
+    "is_template",
+    "template_status",
+    "approval_record",
     "agreement_status",
     "review_status",
     "notes"
@@ -38,6 +42,14 @@
       "label": "Category",
       "fieldtype": "Data",
       "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "agreement_type",
+      "label": "Agreement Type",
+      "fieldtype": "Select",
+      "options": "\nInter-company\nLoan\nService\nEmployment\nConsultancy\nClient\nVendor\nNDA\nShareholder\nBoard resolutions\nGovernance documents",
       "in_list_view": 1,
       "in_standard_filter": 1
     },
@@ -116,10 +128,32 @@
       "in_standard_filter": 1
     },
     {
+      "fieldname": "is_template",
+      "label": "Is Template",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "template_status",
+      "label": "Template Status",
+      "fieldtype": "Select",
+      "options": "Draft\nApproved\nRetired",
+      "default": "Draft",
+      "depends_on": "eval:doc.is_template == 1",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "approval_record",
+      "label": "Approval Record / Decision Details",
+      "fieldtype": "Small Text",
+      "depends_on": "eval:doc.is_template == 1"
+    },
+    {
       "fieldname": "agreement_status",
       "label": "Agreement Status",
       "fieldtype": "Select",
-      "options": "Draft\nArchived",
+      "options": "Draft\nExecuted\nArchived",
       "reqd": 1,
       "in_list_view": 1,
       "in_standard_filter": 1,

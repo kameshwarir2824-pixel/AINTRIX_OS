@@ -1,5 +1,44 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: legal agreements governance, templates, execution immutability, and controlled document storage (24 requirements promoted to A)
+
+Implemented and verified the legal agreements and template governance requirements across Phase 7 (M09 Agreements & M21 Document governance), resolving 24 Category-C source assertions:
+- 11 agreement types (`SRS-CLAUSE-0254-A01` through `0264-A01`): Inter-company, Loan, Service, Employment, Consultancy, Client, Vendor, NDA, Shareholder, Board resolutions, Governance documents.
+- 7 template governance requirements (`SRS-CLAUSE-0265-A01` Creating templates, `0266-A01` Maintaining templates, `0267-A01` Reviewing amendments, `0268-A01` Approving new versions, `0270-A01` Retiring obsolete versions, `0271-A01` Every template must have version history and an approval record, `0651-A01` / `0651-A02` Approved templates retain version history).
+- 4 document security & evidence requirements (`SRS-CLAUSE-0499-A01` Controlled storage, `0516-A01` Approval history, `0517-A02` Critical financial evidence, `0652-A01` / `0652-A02` Executed agreements cannot be silently modified).
+
+### Implemented Requirements & Verifications
+- **All 11 Standard Agreement Types (`SRS-CLAUSE-0254-A01` to `0264-A01`)**:
+  - Defined `STANDARD_AGREEMENT_TYPES` in `Aintrix Agreement`: `Inter-company`, `Loan`, `Service`, `Employment`, `Consultancy`, `Client`, `Vendor`, `NDA`, `Shareholder`, `Board resolutions`, `Governance documents`.
+  - Added `agreement_type` Select field in `aintrix_agreement.json` with strict validation in `aintrix_agreement.py`. Invalid types rejected.
+- **Template Lifecycle & Approval Governance (`SRS-CLAUSE-0265-A01`, `0266-A01`, `0267-A01`, `0268-A01`, `0270-A01`, `0271-A01`, `0651-A01`, `0651-A02`)**:
+  - Added `is_template` (Check), `template_status` (Select: `Draft`, `Approved`, `Retired`), and `approval_record` (Small Text) fields.
+  - Implemented template creation and maintenance with draft status.
+  - Enforced approval precondition: transitioning `template_status` to `Approved` strictly requires a recorded `approval_record` detailing the approval decision and date.
+  - Enforced template retirement immutability: once a template is marked `Retired`, it is obsolete and cannot be reinstated back to `Approved` or `Draft`.
+  - Retained full version history across template revisions in `Aintrix Agreement Revision`.
+- **Execution Immutability & Document Protection (`SRS-CLAUSE-0652-A01`, `0652-A02`, `0499-A01`, `0516-A01`, `0517-A02`)**:
+  - Added `Executed` status to `agreement_status` options (`Draft`, `Executed`, `Archived`).
+  - Executed agreements cannot be reverted to Draft.
+  - Key contract terms (`title`, `company`, `counterparty`, `effective_date`, `expiry_date`, `category`, `agreement_type`, `retention_classification`) on executed agreements cannot be silently modified.
+  - Controlled archival is preserved via `agreement_status = "Archived"`.
+  - Revision additions are restricted exclusively to `Draft` agreements; attempted post-execution revisions throw `ValidationError`.
+  - Permanent statutory and critical financial evidence agreements are protected against deletion in `on_trash`.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_agreement.py`: **7/7 PASS in 0.886s** (testing all 11 agreement types, template lifecycle, approval record requirement, retirement immutability, executed agreement immutability, deletion prevention, private file links, and download history).
+- **Playwright Browser Runner** (`check_agreement.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (testing agreement creation, notes editing, private file upload/storage, revision creation, revision immutability, download history dialog with Axe a11y zero violations, renewal review queues, template approval and retirement immutability, executed agreement immutability, export, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 7.201s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_070757_038392` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,619,379 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 24 requirements to A (Category C: 1,908 -> 1,884).
+  - Updated register counts: A: 159, B: 0, C: 1884, D: 0, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 21 November 2026 — Category D Complete: two verified legal entities and architecture validation (V2-P17-B19-A01 promoted to A)
 
 Implemented and verified the final Category-D requirement `V2-P17-B19-A01` ("Start small: Two verified legal entities and a few representative finance/operational workflows are sufficient to validate architecture before onboarding every venture") across Phase 15 (M25 QA and acceptance). With this promotion, **all 15 Category-D requirements have reached ENGINEERING VERIFIED (Category D count = 0)**.
