@@ -1,5 +1,47 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: entity taxonomy, structural hierarchy, statutory entity profiles, and company relationships (29 requirements promoted to A)
+
+Implemented and verified the Phase 2 entity taxonomy, structural hierarchy, statutory entity profiles, and legal entity isolation across Phase 2 (M01 Company & Organization Registry), resolving 29 Category-C source assertions:
+- 1 controlled central database software requirement (`SRS-CLAUSE-0005-A06`): Excel initially, with a controlled central database (central database hierarchy with formula injection-sanitized CSV export).
+- 14 initial entities & venture workspace assertions (`SRS-CLAUSE-0006-A01/A02` through `0012-A01/A02`): Initial 7 entities/workspaces from SRS §2.1: Aintrix Global Private Limited (sequence 1, incorporated legal entity), Ryze Works Private Limited (sequence 2, incorporated legal entity), Shadows Sphere (sequence 3, pending incorporation confirmation), CREO (sequence 4, pending incorporation confirmation), Aintrix Academy (sequence 5, educational venture pending incorporation confirmation), Reverse Engineering venture (sequence 6, R&D venture pending incorporation confirmation), Deskbot venture (sequence 7, automation venture pending incorporation confirmation).
+- 6 structural taxonomy tiers (`SRS-CLAUSE-0013-A01` through `0018-A01`): Explicit distinction between Incorporated legal entities, Brands, Products, Departments, Projects, and Business units.
+- 1 legal entity separation invariant (`SRS-CLAUSE-0019-A01`): A product or brand must not automatically be treated as a separate company; operational assets cannot assume corporate legal entity standing.
+- 7 statutory profile assertions (`SRS-CLAUSE-0020-A01` to `0020-A08` excluding Category E `0020-A04`): Corporate profile (entity type, status, jurisdiction, incorporation date, registered address); statutory identifiers (CIN, GSTIN, PAN, TAN with regex format validation); directors summary; bank accounts reference (with privacy masking for non-admin callers); financial records reference; agreements reference; compliance obligations reference.
+
+### Implemented Requirements & Verifications
+- **Structural Taxonomy Distinction (`SRS-CLAUSE-0013-A01` to `0018-A01`)**:
+  - Implemented `Aintrix Business Unit` DocType (`apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_business_unit/`): operational business unit hierarchy with unit code regex (`[A-Z][A-Z0-9-]{1,23}`), Company linkage, parent unit hierarchy, self-parenting denial, cycle detection, cross-company parenting denial, and retention on trash.
+  - Implemented `Aintrix Brand Assignment` DocType (`apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_brand_assignment/`): commercial brand ownership under Company, business unit link, trademark tracking, cross-company denial, and retention on trash.
+  - Implemented `Aintrix Product Assignment` DocType (`apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_product_assignment/`): commercial offering/product ownership under Company, brand link, business unit link, product categories (`Software`, `Hardware`, `Educational`, `Service`, `Digital Media`, `Research`), cross-company denial, and retention on trash.
+  - Reused native ERPNext `Company` (incorporated legal entities), `Department` (operational teams), and `Project` (operational initiatives).
+- **Core Invariant: Product or Brand Never Automatically a Separate Company (`SRS-CLAUSE-0019-A01`)**:
+  - Enforced in `entity_taxonomy.assert_not_separate_company()` and DocType validators: Brand, Product, Business Unit, Department, or Project cannot be used where a Legal Entity (Company) is required and cannot be granted company-level corporate standing.
+- **Initial Seven Entities and Workspaces (`SRS-CLAUSE-0006-A01/A02` to `0012-A01/A02`)**:
+  - Created `entity_taxonomy.get_initial_venture_entities()` returning the exact 7 entities/workspaces specified in SRS §2.1 with verified sequences, names, legal confirmation status (`Incorporated` vs `To Be Confirmed`), and `is_legal_entity` boolean indicators.
+- **Statutory Profiles & Identifiers (`SRS-CLAUSE-0020-A01` to `0020-A08`)**:
+  - Extended `Aintrix Entity Profile` with optional statutory fields: `entity_type`, `entity_status`, `jurisdiction`, `incorporation_date`, `registered_address`, `cin`, `gstin`, `pan`, `tan`, `directors_summary`, `bank_accounts_reference`, `financial_reporting_currency`, `financial_records_reference`, `agreements_reference`, `compliance_reference`.
+  - Added strict regex validation for Indian PAN (`^[A-Z]{5}[0-9]{4}[A-Z]$`), GSTIN (`^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$`), and CIN (`^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$`).
+  - Implemented sensitive data masking in `get_masked_profile(user)`: non-admin and restricted users receive redacted PAN, CIN, and bank account references (`[REDACTED - PRIVILEGED ACCESS ONLY]`).
+- **Controlled Central Database & Excel/CSV Export (`SRS-CLAUSE-0005-A06`)**:
+  - Implemented `entity_taxonomy.get_entity_taxonomy(company)`: traverses Company, Entity Profile, Business Units, Departments, Projects, Brands, Products; returns structured nodes with explicit `is_legal_entity` boolean flags (True ONLY for Company).
+  - Implemented `entity_taxonomy.export_entity_taxonomy(company, file_format="CSV")`: exports complete structural taxonomy from the central database with CSV formula injection sanitization (escaping leading `=`, `+`, `-`, `@`, `\t`, `\r`).
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_business_unit.py`: **9/9 PASS in 7.649s** (testing all 7 initial entities/workspaces, 6 structural taxonomy tiers distinction, product/brand never separate company invariant, statutory entity profile fields, regex validations, statutory data privacy masking for non-admins, central database CSV export and formula sanitization, business unit hierarchy validations, brand and product cross-company link denial, and guest/unauthorized access denial).
+  - `test_aintrix_entity_profile.py`: **12/12 PASS in 8.820s** on baseline site `aintrix-phase2.localhost`. Untouched baseline remains 100% compliant.
+- **Playwright Browser Runner** (`check_entity_taxonomy.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (testing authentication, restricted user 403 denial, guest 403 denial, taxonomy API retrieval, central database CSV export, initial 7 entities query, Business Unit Desk creation and self-parenting denial, Brand and Product assignment creation, and Desk form inspection).
+- **Accessibility Verification** (`check_aurora_accessibility.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS with 0 violations** across 4 screens (`aintrix-home`, `aintrix-organization`, `aintrix-crm`, `aintrix-kpi-portfolio`), 4 viewports (1280, 768, 390, 320), and light/dark themes.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_091637_377823` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,633,363 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 29 requirements to A (Category C: 1,796 -> 1,767).
+  - Updated register counts: A: 276, B: 0, C: 1767, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 13.0189%.
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS in 0.173s**.
+
 ## 22 November 2026 — Category C: access governance, delegation models, boundary isolation, and central DoA matrix (51 requirements promoted to A)
 
 Implemented and verified the Phase 3 access governance, delegation models, boundary isolation, and central Delegation of Authority (DoA) matrix across Phase 3 (M03 Identity, Access & Authority Governance), resolving 51 Category-C source assertions:

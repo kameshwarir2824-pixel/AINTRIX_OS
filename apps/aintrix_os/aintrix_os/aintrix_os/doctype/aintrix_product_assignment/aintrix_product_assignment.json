@@ -1,0 +1,83 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Product Assignment",
+  "module": "Aintrix OS",
+  "autoname": "APA-.#####",
+  "field_order": [
+    "product_name",
+    "product_code",
+    "company",
+    "brand",
+    "business_unit",
+    "product_category",
+    "status",
+    "description"
+  ],
+  "fields": [
+    {
+      "fieldname": "product_name",
+      "label": "Product Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "product_code",
+      "label": "Product Code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Owning Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "brand",
+      "label": "Associated Brand",
+      "fieldtype": "Link",
+      "options": "Aintrix Brand Assignment",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "business_unit",
+      "label": "Operating Business Unit",
+      "fieldtype": "Link",
+      "options": "Aintrix Business Unit",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "product_category",
+      "label": "Product Category",
+      "fieldtype": "Select",
+      "options": "Software\nHardware\nEducational\nService\nDigital Media\nResearch",
+      "default": "Software",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Development\nActive\nSunset\nRetired",
+      "default": "Active",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [],
+  "allow_rename": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}
