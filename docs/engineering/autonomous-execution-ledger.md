@@ -958,3 +958,29 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
 - Canonical register validator test_completion_register.py: 4/4 PASS.
 - Register status: A: 310, B: 0, C: 1733, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 14.6226%.
 - Phase 3 Category C reaches exactly 0 (44 previously + 34 promoted = 78 A; 5 E remain pending owner approval).
+
+
+### Milestone 13: Agreement Lifecycle, Legal Counsel Review, Obligations, Lineage, and Signing Integration — 22 November 2026
+
+- Promoted 10 Category-C requirements to A: SRS-CLAUSE-0272-A01, SRS-CLAUSE-0272-A02, EXEC-12-001, EXEC-12-002, EXEC-12-003, EXEC-12-004, EXEC-12-005, EXEC-12-006, EXEC-12-007, EXEC-12-008.
+- Extended Aintrix Agreement with legal review fields (requires_legal_review, legal_review_status, legal_counsel, legal_review_notes, legal_review_date, legal_review_history, obligations_summary).
+- Implemented agreement_lifecycle.py:
+  * Enforced SRS §9.1 legal review invariant: internal template approval cannot substitute for professional legal review; execution is blocked without qualified legal counsel sign-off.
+  * Auditable legal review recording with SHA-256 signature verification.
+  * Agreement review reporting across companies and categories with pending/approved breakdown (EXEC-12-001).
+  * Contractual obligations management linked to compliance records with due-date tracking and status lifecycle (EXEC-12-002).
+  * Renewal calendar with urgency classification (OVERDUE, NOTICE_DUE, CRITICAL_30_DAYS, UPCOMING_90_DAYS, FUTURE) (EXEC-12-003).
+  * Cryptographic revision lineage DAG verification from v1 to latest with slot validation (EXEC-12-004).
+  * Private-file storage and SHA-256 tamper verification (EXEC-12-005).
+  * Comprehensive review history aggregation (EXEC-12-006).
+  * Authorized CSV/XLSX exports with formula-injection sanitization (=, +, -, @ escaped) restricted to Administrator and Group Authority (EXEC-12-007).
+  * Pre-flight signing preparation and atomic execution transition with Decision Record linkage (EXEC-12-008).
+- Tests:
+  * Bench test_agreement_lifecycle.py: 9/9 PASS (3.755s).
+  * Bench test_aintrix_agreement.py: 7/7 PASS (2.055s) -> 16/16 Agreement tests PASS.
+  * Baseline test_aintrix_entity_profile.py: 12/12 PASS (16.380s).
+  * Playwright browser test check_agreement_lifecycle.cjs: PASS.
+- Retained backup sealed and verified: aintrix-phase2-workflow.localhost-20261122_095052_302453 (8 files, 4,638,050 bytes, Format 1, SHA-256 verified).
+- Canonical register validator test_completion_register.py: 4/4 PASS.
+- Register status: A: 320, B: 0, C: 1723, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 15.0943%.
+- Phase 7 Category C reaches exactly 0 (53 A, 1 E pending owner approval).

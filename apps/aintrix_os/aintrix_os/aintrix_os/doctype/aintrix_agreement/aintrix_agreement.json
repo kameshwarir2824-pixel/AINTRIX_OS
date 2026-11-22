@@ -173,6 +173,49 @@
       "fieldname": "notes",
       "label": "Notes",
       "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "requires_legal_review",
+      "label": "Requires Legal Counsel Review",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "legal_review_status",
+      "label": "Legal Review Status",
+      "fieldtype": "Select",
+      "options": "Not Required\nPending\nApproved by Legal Counsel\nChanges Requested\nWaived by Board",
+      "default": "Not Required",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "legal_counsel",
+      "label": "Legal Counsel Reviewer",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "legal_review_notes",
+      "label": "Legal Review Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "legal_review_date",
+      "label": "Legal Review Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "legal_review_history",
+      "label": "Legal Review History",
+      "fieldtype": "Long Text",
+      "default": "[]",
+      "read_only": 1
+    },
+    {
+      "fieldname": "obligations_summary",
+      "label": "Obligations Summary",
+      "fieldtype": "Small Text",
+      "read_only": 1
     }
   ]
 }

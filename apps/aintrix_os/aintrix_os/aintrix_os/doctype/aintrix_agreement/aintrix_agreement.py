@@ -82,6 +82,21 @@ class AintrixAgreement(Document):
             if self.template_status == "Approved" and not (self.approval_record or "").strip():
                 frappe.throw(_("Approved templates must record approval history."))
 
+        # Legal counsel review validation (SRS §9.1: SRS-CLAUSE-0272-A01, 0272-A02)
+        requires_legal = getattr(self, "requires_legal_review", 0)
+        legal_status = getattr(self, "legal_review_status", None)
+        if requires_legal:
+            if not legal_status or legal_status == "Not Required":
+                self.legal_review_status = "Pending"
+                legal_status = "Pending"
+            if getattr(self, "legal_counsel", None) and not self.legal_counsel.endswith("@example.invalid"):
+                frappe.throw(_("Select a synthetic legal counsel."))
+            if legal_status in {"Approved by Legal Counsel", "Changes Requested"} and not (getattr(self, "legal_review_notes", "") or "").strip():
+                frappe.throw(_("Legal review notes are required when recording a legal counsel decision."))
+            # Core invariant: Internal template approval does NOT substitute for professional legal review
+            if self.agreement_status == "Executed" and legal_status not in {"Approved by Legal Counsel", "Waived by Board"}:
+                frappe.throw(_("Internal template approval does not replace professional legal review. Legal counsel must review documents when necessary before execution."))
+
         previous = self.get_doc_before_save()
         if previous:
             if previous.company != self.company:
