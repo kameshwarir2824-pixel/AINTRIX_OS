@@ -1,5 +1,54 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: task environments, dependency enforcement, operations issues, escalation levels, and product portfolio governance (81 requirements promoted to A)
+
+Implemented and verified Phase 12 Execution & Operations Governance (`apps/aintrix_os/aintrix_os/operations_governance.py`), resolving all remaining 81 Category-C source assertions in Phase 12 and bringing Phase 12 Category C to **0** (81 total Phase 12 requirements, all 81 now verified in A):
+- 13 Task contract and environment assertions (`SRS-CLAUSE-0293-A01` through `0305-A01`): Venture-scoped task environment, Title, Description, Legal entity (`company`), Department, Project, Owner, Priority (`Low`, `Medium`, `High`, `Critical`), Start date, Deadline, Status, Dependencies, and Evidence reference.
+- 6 Task state assertions (`SRS-CLAUSE-0306-A01` through `0311-A01`): Not started, In progress, Blocked, Under review, Completed, Cancelled.
+- 12 Operations Issue contract assertions (`SRS-CLAUSE-0313-A01` through `0324-A01`): Description, Venture (`company`), Owner, Severity (`Low`, `Medium`, `High`, `Critical`), Financial impact, Operational impact, Date raised, Proposed solution, Required decision, Deadline, Escalation level, and Resolution summary.
+- 4 Escalation levels (`SRS-CLAUSE-0325-A01` through `0328-A01`): Level 1: Department Head, Level 2: Venture CEO, Level 3: Group Authority, Level 4: Joint decision where required.
+- 3 Issue kind distinctions (`SRS-CLAUSE-0329-A01`, `0329-A02`, `0329-A03`): Explicit distinction between Blocker, Risk, and Incident.
+- 2 Automated escalation assertions (`SRS-CLAUSE-0655-A01`, `0655-A02`): Overdue tasks and blockers automated escalation based on aging and severity.
+- 7 Initial portfolio ventures and products (`SRS-CLAUSE-0396-A01` through `0402-A01`): CREO, Deskbot, CyberGuard AI, Reverse Engineering, Academy programmes, Ryze client services, Future ventures.
+- 13 Product portfolio contract assertions (`SRS-CLAUSE-0403-A01` through `0415-A01`): Product owner, Legal entity, Problem statement, Target market, Business model, Budget, Roadmap, Milestones, Testing, Customer validation, Launch date, Revenue target, and Current status (`Ideation`, `Development`, `Testing`, `Validation`, `Launched`, `Growth`).
+- 3 Product evaluation metrics (`SRS-CLAUSE-0416-A01`, `0416-A02`, `0416-A03`): Progress evaluation (%), Spending vs budget evaluation, and Business potential classification (`High`, `Medium`, `Strategic`).
+- 18 Execution & dashboard requirements (`EXEC-09-001` through `EXEC-09-018`): Project dashboards, native Task integration, task ownership, blocker history, risk lifecycle, mitigation lifecycle, mitigation assignments, mitigation progress, task synchronization and dependency enforcement, due and overdue mitigation tracking, resolution evidence, reopen audit history, risk severity reporting, product/initiative relationships, company filtering, unified operations search, formula-safe CSV export, and Command Centre summaries.
+
+### Implemented Requirements & Verifications
+- **M11 Task Management (`SRS-0293` to `0311`, `EXEC-09-002`, `003`, `009`)**:
+  - Implemented `create_task`: company-scoped creation with full 12-attribute contract, priority mapping to native Task (`Urgent` for `Critical`), dependency linking, and synthetic owner normalization.
+  - Implemented `update_task_status`: validates state transitions and strictly enforces dependency rules (`EXEC-09-009`: a task cannot be completed while its prerequisite dependency remains incomplete).
+  - Implemented `get_task`: retrieves full 12-attribute contract with evidence.
+- **M12 Risks, Blockers & Incidents (`SRS-0313` to `0329`, `0655`, `EXEC-09-004` to `013`)**:
+  - Implemented `record_operations_issue`: validates kind (`Risk`, `Blocker`, `Incident`), auto-links ERPNext Task for blockers, maps Select likelihood/impact, and records complete 12 attributes.
+  - Implemented `assign_mitigation`: tracks mitigation strategy, synthetic assignee, deadline, and progress.
+  - Implemented `resolve_operations_issue`: records resolution summary and resolution evidence.
+  - Implemented `reopen_operations_issue`: preserves full audit trail of reopening reasons, timestamps, and actors (`EXEC-09-012`).
+  - Implemented `escalate_overdue_tasks_and_blockers`: automated multi-level escalation based on aging past deadline or critical severity (`SRS-0655-A02`).
+- **M16 Product Portfolio Governance (`SRS-0396` to `0416`, `EXEC-09-014`)**:
+  - Implemented `register_portfolio_product`: covers the 7 initial ventures/products, enforces owning company isolation, and computes progress, spending vs budget, and business potential.
+  - Idempotent update on `product_code` to prevent unique key violations.
+- **Operations Dashboards, Search & Exports (`EXEC-09-001`, `015`, `016`, `017`, `018`)**:
+  - Implemented `get_operations_dashboard`: Hero Figures (`total_tasks`, `open_blockers`, `active_risks`, `portfolio_products`), breakdown counts, and SHA-256 provenance badge.
+  - Implemented `search_operations`: unified multi-doctype search across tasks, issues, and products.
+  - Implemented `export_operations_dashboard`: formula-injection sanitized CSV download.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `apps/aintrix_os/aintrix_os/test_operations_governance.py`: **8/8 PASS in 1.314s** (Task contract & states, dependency enforcement, issue kinds distinction, 4 escalation levels, automated escalation, mitigation lifecycle, resolution, reopen history, 7 initial products, evaluation metrics, dashboard hero figures, unified search, and negative authorization).
+  - Baseline site `aintrix-phase2.localhost` `test_aintrix_entity_profile`: **12/12 PASS in 10.922s** (untouched baseline remains 100% compliant).
+- **Playwright Browser Tests**:
+  - `infra/scripts/check_operations_governance.cjs`: **PASS** (testing authentication, restricted user 403 denial, guest 403 denial, task creation, dependency completion blocking and unblocking, Risk/Blocker/Incident recording, mitigation assignment, issue resolution, issue reopening with audit history, product portfolio registration, operations dashboard hero figures, unified search, and formula-safe CSV export).
+- **Post-Change Retention & Backup**:
+  - Sealed Format 1 backup generated: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_114852_007194`.
+  - Copied to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261122_114852_007194`.
+  - Manifest verified: Format 1, 8 files, 4,670,909 bytes, SHA-256 sealed.
+- **Canonical Register Coverage**:
+  - Promoted 81 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - Phase 12 Category C reached **0**! (81 total Phase 12 requirements, all 81 now in A).
+  - Register classifications: A: 916 (43.2075%), B: 0, C: 1,127, D: 0, E: 60 (locked), F: 9 (locked), G: 8 (locked) (Total = 2,120).
+  - Register validator `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.184s**.
+
 ## 22 November 2026 — Category C: strategy hierarchy, strategic priorities, atomic KPI portfolio, and performance evaluation (45 requirements promoted to A)
 
 Implemented and verified Phase 11 Strategy, Goals & KPI Governance (`apps/aintrix_os/aintrix_os/strategy_governance.py`), resolving all remaining 45 Category-C source assertions in Phase 11 and bringing Phase 11 Category C to **0** (60 total Phase 11 requirements, all 60 now verified in A):
