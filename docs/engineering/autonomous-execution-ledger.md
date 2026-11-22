@@ -984,3 +984,26 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
 - Canonical register validator test_completion_register.py: 4/4 PASS.
 - Register status: A: 320, B: 0, C: 1723, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 15.0943%.
 - Phase 7 Category C reaches exactly 0 (53 A, 1 E pending owner approval).
+
+
+### Milestone 14: Digital Signatures, Sequential Signing Workflows, Audit Evidence, and Modalities — 22 November 2026
+
+- Promoted 34 Category-C requirements to A:
+  * 24 SRS requirements: SRS-CLAUSE-0274-A01, 0275-A01, 0276-A01, 0278-A01, 0279-A01, 0280-A01, 0281-A01, 0282-A01, 0283-A01, 0284-A01 through 0291-A01, 0292-A01 through 0292-A05, 0653-A01, 0653-A02.
+  * 10 EXEC requirements: EXEC-12-009 through EXEC-12-018.
+- Extended Aintrix Mock Signature with signer_identity, signing_modality, provider_transaction_id.
+- Extended Aintrix Agreement with signing_modality, stamp_duty_reference, witness_name, dsc_certificate_serial, signing_audit_hash.
+- Implemented signing_governance.py:
+  * All 9 standard signing workflow stages: (1) Package Generation, (2) Internal Review Verification, (3) Approval Gate, (4) Sequential Signing Queue, (5) Provider Dispatch, (6) Receipt Verification, (7) Private Executed PDF Storage, (8) Audit Evidence Assembly, (9) External Party Distribution.
+  * All 8 mandatory audit trail fields: Agreement ID, Document version, Document hash (SHA-256), Signatory identity, Timestamps, Provider transaction ID, Signature evidence, Final executed document.
+  * Supported 5 execution modalities: Electronic, DSC (with certificate serial verification), Physical, Witnessed (with witness attestation), Stamped (with e-stamp / duty reference).
+  * Digital signature evidence retention and deletion prohibition (SRS §28 Case 16).
+  * Provider lifecycle reporting, HMAC-SHA256 signature verification, replay protection (300s window), cancellation, expiration, and idempotent retries (EXEC-12-009 to 018).
+- Tests:
+  * Bench test_signing_governance.py: 7/7 PASS (4.485s).
+  * Bench test_agreement_lifecycle.py: 9/9 PASS (3.787s).
+  * Baseline test_aintrix_entity_profile.py: 12/12 PASS (15.272s).
+  * Playwright browser test check_signing_governance.cjs: PASS.
+- Retained backup sealed and verified: aintrix-phase2-workflow.localhost-20261122_100223_018636 (8 files, 4,641,400 bytes, Format 1, SHA-256 verified).
+- Canonical register validator test_completion_register.py: 4/4 PASS.
+- Register status: A: 354, B: 0, C: 1689, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 16.6981%.

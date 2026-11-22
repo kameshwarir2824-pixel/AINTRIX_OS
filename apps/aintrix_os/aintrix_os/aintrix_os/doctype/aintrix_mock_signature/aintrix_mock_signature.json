@@ -12,12 +12,18 @@
     "status",
     "receipt",
     "completed_at",
+    "signer_identity",
+    "signing_modality",
+    "provider_transaction_id",
     "callback_event",
     "callback_payload_hash"
   ],
   "fields": [
     {"fieldname": "callback_event", "label": "Local Callback Event", "fieldtype": "Data", "read_only": 1},
     {"fieldname": "callback_payload_hash", "label": "Callback Payload SHA-256", "fieldtype": "Data", "read_only": 1},
+    {"fieldname": "signer_identity", "label": "Signatory Identity", "fieldtype": "Data"},
+    {"fieldname": "signing_modality", "label": "Signing Modality", "fieldtype": "Select", "options": "Electronic\nDSC\nPhysical\nWitnessed\nStamped", "default": "Electronic"},
+    {"fieldname": "provider_transaction_id", "label": "Provider Transaction ID", "fieldtype": "Data"},
     {
       "fieldname": "revision",
       "label": "Agreement Revision",

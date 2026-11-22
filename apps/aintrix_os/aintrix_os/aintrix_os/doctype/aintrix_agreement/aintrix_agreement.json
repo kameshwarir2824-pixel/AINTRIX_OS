@@ -216,6 +216,35 @@
       "label": "Obligations Summary",
       "fieldtype": "Small Text",
       "read_only": 1
+    },
+    {
+      "fieldname": "signing_modality",
+      "label": "Signing Modality",
+      "fieldtype": "Select",
+      "options": "Electronic\nDSC\nPhysical\nWitnessed\nStamped",
+      "default": "Electronic",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "stamp_duty_reference",
+      "label": "Stamp Duty / E-Stamp Reference",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "witness_name",
+      "label": "Attesting Witness Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "dsc_certificate_serial",
+      "label": "DSC Certificate Serial Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "signing_audit_hash",
+      "label": "Signing Audit Manifest SHA-256",
+      "fieldtype": "Data",
+      "read_only": 1
     }
   ]
 }

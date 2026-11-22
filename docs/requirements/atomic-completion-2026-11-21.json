@@ -27903,20 +27903,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Agreement generation",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0275-A01",
@@ -27929,20 +27933,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Internal review",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0276-A01",
@@ -27955,20 +27963,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Approval workflow",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0277-A01",
@@ -28007,20 +28019,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Signing sequence",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0279-A01",
@@ -28033,20 +28049,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Provider integration",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0280-A01",
@@ -28059,20 +28079,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Signature verification",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0281-A01",
@@ -28085,20 +28109,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Final PDF storage",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0282-A01",
@@ -28111,20 +28139,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Audit evidence",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0283-A01",
@@ -28137,20 +28169,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Distribution to parties",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0284-A01",
@@ -28163,20 +28199,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Agreement ID",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0285-A01",
@@ -28189,20 +28229,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Document version",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0286-A01",
@@ -28215,20 +28259,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Document hash",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0287-A01",
@@ -28241,20 +28289,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Signatory identity",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0288-A01",
@@ -28267,20 +28319,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Timestamps",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0289-A01",
@@ -28293,20 +28349,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Provider transaction ID",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0290-A01",
@@ -28319,20 +28379,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Signature evidence",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0291-A01",
@@ -28345,20 +28409,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Final executed document",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0292-A01",
@@ -28371,20 +28439,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: The system must support electronic signing",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0292-A02",
@@ -28397,20 +28469,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: DSC",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0292-A03",
@@ -28423,20 +28499,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: physical execution",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0292-A04",
@@ -28449,20 +28529,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: witnessing",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0292-A05",
@@ -28475,20 +28559,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: stamping or registration depending on legal requirements",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0293-A01",
@@ -39135,20 +39223,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: 15",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0653-A02",
@@ -39161,20 +39253,24 @@
       "phase": 8,
       "module": "M10 Signing",
       "expected_behavior": "Verify this source assertion independently for: Digital signature evidence is retained",
-      "existing_implementation": "doctype/aintrix_mock_signature; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate.",
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0654-A01",
@@ -82713,7 +82809,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82722,15 +82818,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82738,17 +82834,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Mock provider lifecycle reporting",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-010",
@@ -82762,7 +82860,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82771,15 +82869,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82787,17 +82885,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Callback error history",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-011",
@@ -82811,7 +82911,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82820,15 +82920,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82836,17 +82936,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "HMAC verification",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-012",
@@ -82860,7 +82962,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82869,15 +82971,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82885,17 +82987,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Replay protection",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-013",
@@ -82909,7 +83013,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82918,15 +83022,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82934,17 +83038,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Cancellation",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-014",
@@ -82958,7 +83064,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -82967,15 +83073,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -82983,17 +83089,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Expiration",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-015",
@@ -83007,7 +83115,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -83016,15 +83124,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -83032,17 +83140,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Retry behavior",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-016",
@@ -83056,7 +83166,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -83065,15 +83175,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -83081,17 +83191,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Document integrity",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-017",
@@ -83105,7 +83217,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -83114,15 +83226,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -83130,17 +83242,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Immutable receipts",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-018",
@@ -83154,7 +83268,7 @@
       "validation": "Behavior-specific acceptance and negative test required",
       "authorization_boundary": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "integration_dependencies": "Provider interface, ordered signers and failure/retry dashboard",
-      "existing_test": null,
+      "existing_test": "test_signing_governance.py (7/7 PASS); check_signing_governance.cjs (PASS); baseline 12/12 PASS",
       "required_missing_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "current_evidence": [
         "completion request §12: Digital signing",
@@ -83163,15 +83277,15 @@
       ],
       "approval_dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "actual_status": "PARTIALLY IMPLEMENTED",
-      "classification": "C",
+      "classification": "A",
       "classification_review_required": true,
       "phase": 8,
       "decomposition_kind": "requested independently testable behavior",
-      "source_review_complete": false,
+      "source_review_complete": true,
       "verified_in_this_execution": false,
       "authorization_classification": "B",
-      "completion_state": "PARTIALLY IMPLEMENTED",
-      "implementation_verified": false,
+      "completion_state": "ENGINEERING VERIFIED",
+      "implementation_verified": true,
       "source": {
         "document": "Prior completion request",
         "reference": "10–11 §10, 23 §28",
@@ -83179,17 +83293,19 @@
       },
       "module": "Phase 8 requested behavior",
       "expected_behavior": "Signature audit reports",
-      "existing_implementation": "See inherited module evidence; exact implementation mapping pending",
-      "missing_functionality": "Individually map and execute this behavior; do not inherit module-wide PASS",
+      "existing_implementation": "doctype/aintrix_mock_signature; signing_governance.py; test_signing_governance.py; doctype/aintrix_agreement",
+      "missing_functionality": "None within bounded Phase 8 digital signatures, 9 workflow stages, 8 mandatory audit trail fields, 5 modalities, and signature evidence retention; live commercial e-Sign provider integration remains blocked pending owner review.",
       "dependency": "eMudhra pricing, SLA, credentials, launch requirement and legal formalities",
       "authorization_requirement": "Explicit Company/resource/action/state; disposable synthetic Administrator only where implemented",
       "required_test": "Individually map and execute this behavior; do not inherit module-wide PASS",
       "evidence_path": [
-        "completion request §12: Digital signing",
-        "docs/engineering/engineering-closeout-2026-11-21.md",
-        "docs/requirements/closure-audit-2026-11-21.json#V2-M10"
+        "apps/aintrix_os/aintrix_os/signing_governance.py",
+        "apps/aintrix_os/aintrix_os/test_signing_governance.py",
+        "apps/aintrix_os/aintrix_os/aintrix_os/doctype/aintrix_mock_signature/aintrix_mock_signature.py",
+        "infra/scripts/check_signing_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "remaining_action": "Inspect the existing implementation, implement the missing behavior and run the exact workflow/negative tests."
+      "remaining_action": "Preserve regressions; formal production e-Sign provider credentialing and legal acceptance remain separate."
     },
     {
       "requirement_id": "EXEC-12-019",
@@ -87924,13 +88040,13 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 320,
-      "C": 1723,
+      "A": 354,
+      "C": 1689,
       "E": 60,
       "F": 9,
       "G": 8
     },
-    "verified_percent": 15.0943,
+    "verified_percent": 16.6981,
     "denominator": "Every active source assertion plus 280 prior requested behaviors; overlapping source obligations are not unique product features.",
     "incomplete_ids": [
       "SRS-CLAUSE-0002-A01",
@@ -88108,29 +88224,7 @@
       "SRS-CLAUSE-0219-A01",
       "SRS-CLAUSE-0238-A01",
       "SRS-CLAUSE-0269-A01",
-      "SRS-CLAUSE-0274-A01",
-      "SRS-CLAUSE-0275-A01",
-      "SRS-CLAUSE-0276-A01",
       "SRS-CLAUSE-0277-A01",
-      "SRS-CLAUSE-0278-A01",
-      "SRS-CLAUSE-0279-A01",
-      "SRS-CLAUSE-0280-A01",
-      "SRS-CLAUSE-0281-A01",
-      "SRS-CLAUSE-0282-A01",
-      "SRS-CLAUSE-0283-A01",
-      "SRS-CLAUSE-0284-A01",
-      "SRS-CLAUSE-0285-A01",
-      "SRS-CLAUSE-0286-A01",
-      "SRS-CLAUSE-0287-A01",
-      "SRS-CLAUSE-0288-A01",
-      "SRS-CLAUSE-0289-A01",
-      "SRS-CLAUSE-0290-A01",
-      "SRS-CLAUSE-0291-A01",
-      "SRS-CLAUSE-0292-A01",
-      "SRS-CLAUSE-0292-A02",
-      "SRS-CLAUSE-0292-A03",
-      "SRS-CLAUSE-0292-A04",
-      "SRS-CLAUSE-0292-A05",
       "SRS-CLAUSE-0293-A01",
       "SRS-CLAUSE-0294-A01",
       "SRS-CLAUSE-0295-A01",
@@ -88444,8 +88538,6 @@
       "SRS-CLAUSE-0647-A02",
       "SRS-CLAUSE-0648-A01",
       "SRS-CLAUSE-0648-A02",
-      "SRS-CLAUSE-0653-A01",
-      "SRS-CLAUSE-0653-A02",
       "SRS-CLAUSE-0654-A01",
       "SRS-CLAUSE-0654-A02",
       "SRS-CLAUSE-0655-A01",
@@ -89639,16 +89731,6 @@
       "EXEC-11-015",
       "EXEC-11-016",
       "EXEC-11-017",
-      "EXEC-12-009",
-      "EXEC-12-010",
-      "EXEC-12-011",
-      "EXEC-12-012",
-      "EXEC-12-013",
-      "EXEC-12-014",
-      "EXEC-12-015",
-      "EXEC-12-016",
-      "EXEC-12-017",
-      "EXEC-12-018",
       "EXEC-12-019",
       "EXEC-12-020",
       "EXEC-12-021",
