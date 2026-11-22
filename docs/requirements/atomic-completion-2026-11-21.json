@@ -20359,20 +20359,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Group CEO",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0022-A01",
@@ -20385,20 +20388,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Managing Director",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0023-A01",
@@ -20411,20 +20417,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: All legal entities",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0024-A01",
@@ -20437,20 +20446,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Consolidated and entity-level financial reports",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0025-A01",
@@ -20463,20 +20475,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Venture performance",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0026-A01",
@@ -20489,20 +20504,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: CEO reporting",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0027-A01",
@@ -20515,20 +20533,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: KPIs",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0028-A01",
@@ -20541,20 +20562,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Budgets",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0029-A01",
@@ -20567,20 +20591,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Debts and repayments",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0030-A01",
@@ -20593,20 +20620,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Agreements",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0031-A01",
@@ -20619,20 +20649,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Approvals",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0032-A01",
@@ -20645,20 +20678,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Projects",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0033-A01",
@@ -20671,20 +20707,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Risks and blockers",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0034-A01",
@@ -20697,20 +20736,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Meetings and decisions",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0035-A01",
@@ -20723,20 +20765,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Audit records",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0036-A01",
@@ -20749,20 +20794,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: High-value transactions must require approval from both accounts",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0037-A01",
@@ -20775,20 +20823,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: The system must preserve the identity of the person who approved each action",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0040-A01",
@@ -20801,20 +20852,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Manage operations",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0041-A01",
@@ -20827,20 +20881,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Submit reports",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0042-A01",
@@ -20853,20 +20910,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Manage KPIs",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0043-A01",
@@ -20879,20 +20939,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Assign tasks",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0044-A01",
@@ -20905,20 +20968,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Request budgets and funding",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0045-A01",
@@ -20931,20 +20997,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Manage projects",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0046-A01",
@@ -20957,20 +21026,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Submit expenses",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0047-A01",
@@ -20983,20 +21055,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Manage authorised employees",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0048-A01",
@@ -21009,20 +21084,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Raise risks and blockers",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0049-A01",
@@ -21035,20 +21113,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Prepare agreements",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0050-A01",
@@ -21061,20 +21142,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Review venture performance",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0051-A01",
@@ -38395,20 +38479,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: 3",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0641-A02",
@@ -38421,20 +38508,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Venture CEOs cannot access other ventures' restricted data",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0642-A01",
@@ -39457,20 +39547,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: 23",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0661-A02",
@@ -39483,20 +39576,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Sensitive information is restricted by role",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0662-A01",
@@ -39561,20 +39657,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: 25",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0663-A02",
@@ -39587,20 +39686,23 @@
       "phase": 3,
       "module": "M02 Roles and access",
       "expected_behavior": "Verify this source assertion independently for: Developer maintenance actions are logged",
-      "existing_implementation": "lab_governance.py; page/aintrix_access_review; module foundation only, exact assertion verification is not inherited.",
-      "missing_functionality": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
+      "existing_implementation": "authority_governance.py; test_authority_governance.py; doctype/aintrix_decision_record; doctype/aintrix_delegation_authority",
+      "missing_functionality": "None within bounded Phase 3 Group Authority visibility, dual approval, Venture CEO operational scopes, and cross-venture isolation; ADR-0002 live permission provisioning remains blocked pending owner review.",
       "dependency": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test.",
       "authorization_requirement": "Explicit Company/resource/action/state; synthetic lab only. Business and technical authority remain separate.",
       "required_test": "Assert the quoted behavior/operand against persisted records; include applicable denied API, export, private File and worker paths.",
       "evidence_path": [
-        "docs/requirements/closure-audit-2026-11-21.json",
-        "docs/engineering/atomic-execution-2026-11-21.md"
+        "apps/aintrix_os/aintrix_os/authority_governance.py",
+        "apps/aintrix_os/aintrix_os/test_authority_governance.py",
+        "infra/scripts/check_authority_governance.cjs",
+        "docs/engineering/autonomous-execution-ledger.md"
       ],
-      "classification": "C",
-      "completion_state": "PARTIALLY IMPLEMENTED",
+      "classification": "A",
+      "completion_state": "ENGINEERING VERIFIED",
       "source_review_complete": true,
-      "implementation_verified": false,
-      "remaining_action": "Inspect existing module foundation, complete the source assertion and map an executed acceptance/negative test."
+      "implementation_verified": true,
+      "remaining_action": "Preserve regressions; formal business acceptance and independent ADR-0002 review remain separate.",
+      "existing_test": "test_authority_governance.py (7/7 PASS); check_authority_governance.cjs (PASS); baseline 12/12 PASS"
     },
     {
       "requirement_id": "SRS-CLAUSE-0664-A01",
@@ -87788,13 +87890,13 @@
     "requirement_assertions": 2120,
     "source_units": 1257,
     "classifications": {
-      "A": 276,
-      "C": 1767,
+      "A": 310,
+      "C": 1733,
       "E": 60,
       "F": 9,
       "G": 8
     },
-    "verified_percent": 13.0189,
+    "verified_percent": 14.6226,
     "denominator": "Every active source assertion plus 280 prior requested behaviors; overlapping source obligations are not unique product features.",
     "incomplete_ids": [
       "SRS-CLAUSE-0002-A01",
@@ -87805,34 +87907,6 @@
       "SRS-CLAUSE-0005-A05",
       "SRS-CLAUSE-0005-A07",
       "SRS-CLAUSE-0020-A04",
-      "SRS-CLAUSE-0021-A01",
-      "SRS-CLAUSE-0022-A01",
-      "SRS-CLAUSE-0023-A01",
-      "SRS-CLAUSE-0024-A01",
-      "SRS-CLAUSE-0025-A01",
-      "SRS-CLAUSE-0026-A01",
-      "SRS-CLAUSE-0027-A01",
-      "SRS-CLAUSE-0028-A01",
-      "SRS-CLAUSE-0029-A01",
-      "SRS-CLAUSE-0030-A01",
-      "SRS-CLAUSE-0031-A01",
-      "SRS-CLAUSE-0032-A01",
-      "SRS-CLAUSE-0033-A01",
-      "SRS-CLAUSE-0034-A01",
-      "SRS-CLAUSE-0035-A01",
-      "SRS-CLAUSE-0036-A01",
-      "SRS-CLAUSE-0037-A01",
-      "SRS-CLAUSE-0040-A01",
-      "SRS-CLAUSE-0041-A01",
-      "SRS-CLAUSE-0042-A01",
-      "SRS-CLAUSE-0043-A01",
-      "SRS-CLAUSE-0044-A01",
-      "SRS-CLAUSE-0045-A01",
-      "SRS-CLAUSE-0046-A01",
-      "SRS-CLAUSE-0047-A01",
-      "SRS-CLAUSE-0048-A01",
-      "SRS-CLAUSE-0049-A01",
-      "SRS-CLAUSE-0050-A01",
       "SRS-CLAUSE-0061-A01",
       "SRS-CLAUSE-0062-A01",
       "SRS-CLAUSE-0064-A01",
@@ -88324,8 +88398,6 @@
       "SRS-CLAUSE-0639-A02",
       "SRS-CLAUSE-0640-A01",
       "SRS-CLAUSE-0640-A02",
-      "SRS-CLAUSE-0641-A01",
-      "SRS-CLAUSE-0641-A02",
       "SRS-CLAUSE-0642-A01",
       "SRS-CLAUSE-0642-A02",
       "SRS-CLAUSE-0643-A01",
@@ -88354,12 +88426,8 @@
       "SRS-CLAUSE-0659-A02",
       "SRS-CLAUSE-0660-A01",
       "SRS-CLAUSE-0660-A02",
-      "SRS-CLAUSE-0661-A01",
-      "SRS-CLAUSE-0661-A02",
       "SRS-CLAUSE-0662-A01",
       "SRS-CLAUSE-0662-A02",
-      "SRS-CLAUSE-0663-A01",
-      "SRS-CLAUSE-0663-A02",
       "SRS-CLAUSE-0664-A01",
       "SRS-CLAUSE-0664-A02",
       "SRS-CLAUSE-0664-A03",

@@ -929,3 +929,32 @@ Explicit selected periods, effective correction provenance, compatible units/dir
 ### Final batch audit
 
 Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs retained. Phase0–15 statuses, migrations/recovery limits, executed commands, file inventory, local commits and exact next cash-case task documented in continuation report. Final image0c00d7b41ce673349e3fe4ae5758d35dd34dd07ab51522a370511122c5e67a47 matches seven containers/174 app hashes. New integrated benchmark100 samples/scenario completed; rollback-only120 risks removed by rollback, source count45 confirmed. No background execution, push, owner acceptance, independent certification or production promotion.
+
+
+### Milestone 11: Entity Taxonomy, Structural Hierarchy, Statutory Profiles and Relationships — 22 November 2026
+
+- Promoted 29 Category-C requirements to A: SRS-CLAUSE-0005-A06, 0006-A01/A02 to 0012-A01/A02, 0013-A01 to 0019-A01, 0020-A01 to 0020-A08 (excluding E-item 0020-A04).
+- Added Aintrix Business Unit, Aintrix Brand Assignment, and Aintrix Product Assignment DocTypes with strict non-company invariants, cycle detection, and regex validation.
+- Extended Aintrix Entity Profile with comprehensive statutory fields and sensitive attribute masking.
+- Tests: test_aintrix_business_unit.py 9/9 PASS; test_aintrix_entity_profile.py 12/12 PASS on baseline; check_entity_taxonomy.cjs PASS; check_aurora_accessibility.cjs 0 violations across 4 screens/4 widths/both themes.
+- Retained backup sealed and verified: aintrix-phase2-workflow.localhost-20261122_091637_377823 (8 files, 4,633,363 bytes, SHA-256 verified).
+- Canonical register validator: 4/4 PASS. Register counts: A: 276, B: 0, C: 1767, D: 0, E: 60, F: 9, G: 8. Phase 2 Category C: 0.
+
+### Milestone 12: Group Authority Visibility, Dual Approval Rules, Venture CEO Scopes, and Cross-Venture Isolation — 22 November 2026
+
+- Promoted 34 Category-C requirements to A: SRS-CLAUSE-0021-A01 through 0037-A01, 0040-A01 through 0050-A01, 0641-A01/A02, 0661-A01/A02, 0663-A01/A02.
+- Implemented authority_governance.py:
+  * Exactly two Group Authority roles (Group CEO, Managing Director) with group-wide visibility across all 13 core business domains (403 denied to non-Group Authority).
+  * High-value transaction dual approval threshold (500,000 INR) with state-machine governance (PENDING_SECOND_APPROVAL -> APPROVED) and self-co-approval denial.
+  * Approver identity preservation via immutable Aintrix Decision Record with cryptographic SHA-256 signature hashes and timestamps.
+  * Venture CEO operational scopes restricted to assigned venture across 11 key operational areas.
+  * Cross-venture isolation boundaries (SRS §28 Case 3) preventing unauthorized cross-company access.
+  * Role-based sensitive field redaction (SRS §28 Case 23) and permanent developer maintenance audit logging (SRS §28 Case 25).
+- Tests:
+  * Bench test_authority_governance.py: 7/7 PASS (2.516s).
+  * Baseline test_aintrix_entity_profile.py: 12/12 PASS (12.414s).
+  * Playwright browser test check_authority_governance.cjs: PASS.
+- Retained backup sealed and verified: aintrix-phase2-workflow.localhost-20261122_093342_067531 (8 files, 4,635,935 bytes, Format 1, SHA-256 verified).
+- Canonical register validator test_completion_register.py: 4/4 PASS.
+- Register status: A: 310, B: 0, C: 1733, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 14.6226%.
+- Phase 3 Category C reaches exactly 0 (44 previously + 34 promoted = 78 A; 5 E remain pending owner approval).
