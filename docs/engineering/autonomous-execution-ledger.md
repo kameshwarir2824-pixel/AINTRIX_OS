@@ -1026,3 +1026,41 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
   * `test_signing_governance.py`: 7/7 PASS (5.168s)
   * Baseline `test_aintrix_entity_profile.py`: 12/12 PASS (26.306s)
   * `test_completion_register.py`: 4/4 PASS (0.506s)
+
+
+### Milestone 15: Phase 9 Funding Governance, Legal Classifications, Multi-Stage Lifecycle, and Inter-Company Controls — 22 November 2026
+
+- Promoted 129 Category-C requirements to A across Phase 9 (M07 Funding):
+  * 31 SRS requirements: SRS-CLAUSE-0188-A01 through 0194-A01 (all 6 legal & accounting classifications: Loan, Advance, Equity contribution, Reimbursement, Service payment, Other reviewed category), SRS-CLAUSE-0195-A01/A02 through 0207-A01/A02 (full 13-stage sequential funding lifecycle).
+  * 4 SRS Case assertions: SRS-CLAUSE-0645-A01/A02 (Case 7: Requester self-approval prohibition), SRS-CLAUSE-0648-A01/A02 (Case 10: Inter-company balance reconciliation).
+  * 85 V2 Architecture specifications (V2 p.12 blocks 4–22, V2 p.14 blocks 4–18): Distinct business states (Requested ≠ Approved ≠ Signed ≠ Transferred ≠ Reconciled), company validation (brand/product never assumed incorporated), policy snapshotting, immutable decision record linking, concurrency/idempotency keys, no duplicate reconciliation.
+  * 9 EXEC requirements: EXEC-12-019 through EXEC-12-027 (Funding readiness, evidence completeness with SHA-256 hashes, review dashboard across legal entities, source/destination company validation, currency validation, audit history and formula-safe export, disabled approval contracts, disabled accounting integration, negative security authorization).
+- Extended DocType `Aintrix Funding Request`:
+  * Added classification (`Loan`, `Advance`, `Equity contribution`, `Reimbursement`, `Service payment`, `Other reviewed category`), requester, reviewer, review_notes, rejection_reason, cancellation_reason, agreement_reference, idempotency_key, evidence_hash, policy_snapshot, audit_history, reconciliation_status, bank_transaction_reference, bank_account_reference.
+  * Preserved strict intake invariants (non-governance edits denied, no GL writes, on_trash audit retention).
+- Implemented `funding_governance.py`:
+  * Defined classifications verification and query (`get_funding_classifications`, `validate_funding_classification`).
+  * Funding intake creation with source/destination company validation, currency validation, finite amount validation, idempotency key replay protection, and policy snapshotting (`create_funding_request`).
+  * Supporting document attachment and submission with SHA-256 content hashing (`submit_funding_request`).
+  * Finance review with separation of duties (requester cannot review own request) and classification verification (`review_by_finance`).
+  * Group Authority approval evaluation with high-value dual approval requirement (>= 500k INR), self-co-approval prohibition, Case 7 self-approval denial, and immutable decision record linkage (`evaluate_funding_approval`).
+  * Agreement linking to approved requests (`link_funding_agreement`).
+  * Bank evidence recording with transaction reference and hash (`record_bank_evidence`).
+  * Inter-company reconciliation with duplicate reconciliation prevention (`reconcile_funding_transaction`).
+  * Rejection and cancellation with mandatory documented reasons (`reject_funding_request`, `cancel_funding_request`).
+  * Review queue dashboard across companies (`get_funding_dashboard`).
+  * Formula-injection sanitized CSV export with `=`, `+`, `-`, `@` escaping restricted to Administrator and Group Authority (`export_funding_records`).
+  * Safety containment: live fund movement and automatic banking execution are disabled (`simulate_treasury_transfer` raises `PermissionError` when `dry_run=False`); zero GL entries written.
+- Tests:
+  * Bench `test_funding_governance.py`: **11/11 PASS in 2.523s** (classifications, sequential lifecycle, Case 7 self-approval denial, high-value dual approval, company/input validations, idempotency replay, rejection/cancellation reasons, no duplicate reconciliation, dashboard, formula-safe export, negative authorization, disabled live banking).
+  * Bench `test_aintrix_funding_request.py`: **4/4 PASS in 1.374s** (existing intake invariants preserved).
+  * Protected baseline `test_aintrix_entity_profile.py`: **12/12 PASS in 16.542s**.
+  * Playwright browser test `check_funding_governance.cjs`: **PASS** (negative authorization 403, classifications query, create, submit, review, dual approval simulation, bank evidence, reconciliation, Case 7 denial 417, live transfer denial 403, dashboard, export).
+- Retained backup sealed and verified:
+  * `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_103646_555865` (8 files, 4,652,028 bytes, Format 1, SHA-256 verified).
+- Canonical register validator:
+  * `python infra/scripts/test_completion_register.py`: **4/4 PASS in 0.155s**.
+- Register status:
+  * Promoted 129 requirements to A (Category C: 1,689 -> 1,560).
+  * Updated register counts: A: 483, B: 0, C: 1560, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 22.7830%.
+  * Phase 9 Category C reaches exactly **0** (136 A, 12 E pending owner approval).
