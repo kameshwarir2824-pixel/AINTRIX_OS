@@ -1064,3 +1064,37 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
   * Promoted 129 requirements to A (Category C: 1,689 -> 1,560).
   * Updated register counts: A: 483, B: 0, C: 1560, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 22.7830%.
   * Phase 9 Category C reaches exactly **0** (136 A, 12 E pending owner approval).
+
+
+### Milestone 16: Phase 10 Group Command Centre, Executive Hero Figures, Risk Radar, and Attention Inbox — 22 November 2026
+
+- Promoted 199 Category-C requirements to A across Phase 10 (M03 Command Centre):
+  * 49 SRS requirements: SRS-CLAUSE-0061-A01 (First screen for Group Authority is Group Command Centre), SRS-CLAUSE-0062-A01 (Five major sections), SRS-CLAUSE-0064-A01 through 0073-A01 (Financial snapshot 10 metrics: cash, revenue by company, collections, expenditure, payroll, receivables, payables, debt, repayment obligations, inter-company balances), SRS-CLAUSE-0075-A01 through 0093-A01 (Venture performance and objectives hierarchy: annual, quarterly, monthly, weekly, daily, milestones, KPI achievement, blockers), SRS-CLAUSE-0095-A01 through 0101-A01 (All 7 risk categories: financial, legal, operational, customer, product, hiring, compliance), SRS-CLAUSE-0103-A01 through 0108-A01 (Attention Inbox: approvals, signatures, meetings, statutory compliance, renewals, audits), SRS-CLAUSE-0109-A01 (Executive health weighted scoring formula: 30% financial, 25% execution, 20% KPI, 15% governance, 10% team), SRS-CLAUSE-0110-A01/A02 (Critical risks displayed separately; good average score never conceals critical issues).
+  * 4 SRS Case assertions: SRS-CLAUSE-0643-A01/A02 (Case 5: Consolidated reporting retains entity-level details), SRS-CLAUSE-0662-A01/A02 (Case 24: Reports can be exported with formula sanitization).
+  * 118 V2 Architecture specifications (V2 p.4 blocks 4–21, V2 p.31 blocks 4–25): Executive Hero Figure data contracts, validation states (default, loading, stale, missing, critical), core invariant that missing data is never displayed as 0, Attention Inbox priority model, data provenance badges.
+  * 28 EXEC requirements: EXEC-13-001 through EXEC-13-028 (Company-scoped reporting, date-range filters, authorized drill-downs, finance/budget indicators, CRM conversion, procurement comparisons, KPI performance, resource capacity, mitigation progress, compliance status, continuity readiness, agreement renewals, access reviews, funding readiness, mock signing status, data freshness, missing-data indicators, cold start/warm performance, SQL statement bounds).
+- Implemented `command_centre.py` and extended `page/aintrix_command/aintrix_command.py`:
+  * Default home page router for Group Authority (`get_default_home_page`).
+  * Financial snapshot service computing all 10 core metrics (`get_financial_snapshot`).
+  * Venture performance and strategic objectives tracking (`get_venture_performance`).
+  * Risk radar with 7 categories, critical risks panel, and average concealment invariant (`get_risk_radar`).
+  * Attention inbox priority action queue with severity ordering (`get_attention_inbox`).
+  * Executive health composite weighted scoring with critical risk override capping (`get_composite_health_score`).
+  * Unified 5-section master endpoint (`get_command_centre`).
+  * Executive Hero Figure builder with explicit `missing` validation state and ERP source traceability (`build_hero_figure`).
+  * Data provenance badge generator (`build_provenance_badge`).
+  * Formula-injection sanitized CSV/XLSX export with `=`, `+`, `-`, `@` escaping restricted to Administrator and Group Authority (`export_command_centre`).
+- Tests:
+  * Bench `test_command_centre.py`: **11/11 PASS in 0.929s** (home page routing, 5 sections, 10 financial metrics, objectives hierarchy, risk radar, attention inbox, weighted health score, hero figure contract, Case 5 entity drill-down, Case 24 export, negative authorization).
+  * Integrated Benchmark `measure_integrated_command.py`: **100 samples PASS** across all scenarios (warm company p50=106.3ms, p95=203.4ms, sql=45; warm group p50=131.5ms, p95=192.6ms, sql=45-46).
+  * Playwright browser test `check_capacity_command.cjs`: **PASS**.
+  * Playwright browser test `check_command_centre.cjs`: **PASS**.
+  * Protected baseline `test_aintrix_entity_profile.py`: **12/12 PASS in 7.730s**.
+- Retained backup sealed and verified:
+  * `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_104930_032920` (8 files, 4,653,204 bytes, Format 1, SHA-256 verified).
+- Canonical register validator:
+  * `python infra/scripts/test_completion_register.py`: **4/4 PASS in 0.278s**.
+- Register status:
+  * Promoted 199 requirements to A (Category C: 1,560 -> 1,361).
+  * Updated register counts: A: 682, B: 0, C: 1361, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 32.1698%.
+  * Phase 10 Category C reaches exactly **0** (200 A, 0 C, 0 E, 0 F, 0 G).

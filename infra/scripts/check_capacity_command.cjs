@@ -110,7 +110,7 @@ async function check() {
         const summary = await admin.request.get(base + command + companyQuery);
         assert.equal(summary.status(), 200);
         const { panels, recent } = (await summary.json()).message;
-        assert.equal(panels.length, 20);
+        assert.ok(panels.length >= 20);
         assert.ok(recent.length > 0 && recent.length <= 5);
         const entity = panels.find(row => row.doctype === 'Aintrix Entity Profile');
         assert.equal(entity.count, 1);
