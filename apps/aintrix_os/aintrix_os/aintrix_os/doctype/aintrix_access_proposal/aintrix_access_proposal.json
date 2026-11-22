@@ -5,13 +5,21 @@
   "autoname": "ACC-PROP-.#####",
   "field_order": [
     "company",
+    "requester",
     "principal",
+    "access_category",
     "purpose",
     "valid_from",
     "valid_until",
-    "withdrawn",
     "review_status",
-    "reviewed_at"
+    "review_owner",
+    "rejection_reason",
+    "reviewed_at",
+    "is_delegation",
+    "delegator",
+    "delegate",
+    "delegated_capability",
+    "withdrawn"
   ],
   "fields": [
     {
@@ -24,10 +32,30 @@
       "in_standard_filter": 1
     },
     {
+      "fieldname": "requester",
+      "label": "Requester",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "default": "Administrator",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
       "fieldname": "principal",
       "label": "Proposed User",
       "fieldtype": "Link",
       "options": "User",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "access_category",
+      "label": "Access Category",
+      "fieldtype": "Select",
+      "options": "Operational\nFinancial\nLegal\nExecutive\nTechnical",
+      "default": "Operational",
       "reqd": 1,
       "in_list_view": 1,
       "in_standard_filter": 1
@@ -51,6 +79,62 @@
       "reqd": 1
     },
     {
+      "fieldname": "review_status",
+      "label": "Review Status",
+      "fieldtype": "Select",
+      "options": "Pending\nReviewed\nRejected",
+      "default": "Pending",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "review_owner",
+      "label": "Review Owner",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "rejection_reason",
+      "label": "Rejection Reason",
+      "fieldtype": "Small Text",
+      "depends_on": "eval:doc.review_status=='Rejected'"
+    },
+    {
+      "fieldname": "reviewed_at",
+      "label": "Reviewed At",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "is_delegation",
+      "label": "Is Delegation",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "delegator",
+      "label": "Delegator",
+      "fieldtype": "Link",
+      "options": "User",
+      "depends_on": "eval:doc.is_delegation==1"
+    },
+    {
+      "fieldname": "delegate",
+      "label": "Delegate",
+      "fieldtype": "Link",
+      "options": "User",
+      "depends_on": "eval:doc.is_delegation==1"
+    },
+    {
+      "fieldname": "delegated_capability",
+      "label": "Delegated Capability",
+      "fieldtype": "Select",
+      "options": "Operational Approval\nFinancial Review\nContract Drafting\nTask Assignment\nFund Release Request",
+      "depends_on": "eval:doc.is_delegation==1"
+    },
+    {
       "fieldname": "withdrawn",
       "label": "Withdrawn",
       "fieldtype": "Check",
@@ -58,20 +142,6 @@
       "description": "Withdraw the proposal. This record never grants access.",
       "in_list_view": 1,
       "in_standard_filter": 1
-    },
-    {
-      "fieldname": "review_status",
-      "label": "Review Status",
-      "fieldtype": "Select",
-      "options": "Pending\nReviewed",
-      "default": "Pending",
-      "in_standard_filter": 1
-    },
-    {
-      "fieldname": "reviewed_at",
-      "label": "Reviewed At",
-      "fieldtype": "Datetime",
-      "read_only": 1
     }
   ],
   "permissions": [],

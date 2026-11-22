@@ -1,0 +1,180 @@
+{
+  "doctype": "DocType",
+  "name": "Aintrix Delegation Authority",
+  "module": "Aintrix OS",
+  "autoname": "DOA-.#####",
+  "field_order": [
+    "company",
+    "role_title",
+    "department",
+    "project",
+    "authority_dimension",
+    "transaction_category",
+    "agreement_type",
+    "risk_level",
+    "can_request",
+    "can_review",
+    "can_recommend",
+    "can_approve",
+    "can_sign",
+    "can_release_funds",
+    "min_amount",
+    "max_amount",
+    "currency",
+    "two_person_required",
+    "escalation_hours",
+    "delegation_permitted",
+    "is_active"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "label": "Legal Entity",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "role_title",
+      "label": "Role / Designation",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "department",
+      "label": "Department",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "project",
+      "label": "Project",
+      "fieldtype": "Data",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "authority_dimension",
+      "label": "Authority Dimension",
+      "fieldtype": "Select",
+      "options": "Operational Approval\nFinancial Approval\nLegal Signing Authority",
+      "default": "Operational Approval",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "transaction_category",
+      "label": "Transaction Category",
+      "fieldtype": "Select",
+      "options": "Advance\nEquity contribution\nReimbursement\nService payment\nOperational Expense\nCapital Expenditure\nIntercompany Transfer\nOther reviewed category",
+      "default": "Operational Expense",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "agreement_type",
+      "label": "Agreement Type",
+      "fieldtype": "Select",
+      "options": "None\nService Agreement\nEmployment Contract\nIntercompany Loan Agreement\nNon-Disclosure Agreement\nVendor Master Agreement\nIntellectual Property Assignment\nCommercial Lease\nCustomer Sales Agreement\nLicensing Agreement\nBoard Resolution\nPower of Attorney",
+      "default": "None"
+    },
+    {
+      "fieldname": "risk_level",
+      "label": "Risk Level",
+      "fieldtype": "Select",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "default": "Low",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "can_request",
+      "label": "Who Can Request",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "can_review",
+      "label": "Who Can Review",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "can_recommend",
+      "label": "Who Can Recommend",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "can_approve",
+      "label": "Who Can Approve",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "can_sign",
+      "label": "Who Can Sign",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "can_release_funds",
+      "label": "Who Can Release Funds",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "min_amount",
+      "label": "Min Amount",
+      "fieldtype": "Currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "max_amount",
+      "label": "Max Amount / Threshold",
+      "fieldtype": "Currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "default": "USD"
+    },
+    {
+      "fieldname": "two_person_required",
+      "label": "Two-Person Joint Approval",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "escalation_hours",
+      "label": "Escalation Delay (Hours)",
+      "fieldtype": "Int",
+      "default": "48"
+    },
+    {
+      "fieldname": "delegation_permitted",
+      "label": "Delegation Permitted",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "is_active",
+      "label": "Is Active",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ],
+  "permissions": [],
+  "track_changes": 1
+}

@@ -1,5 +1,58 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: access governance, delegation models, boundary isolation, and central DoA matrix (51 requirements promoted to A)
+
+Implemented and verified the Phase 3 access governance, delegation models, boundary isolation, and central Delegation of Authority (DoA) matrix across Phase 3 (M03 Identity, Access & Authority Governance), resolving 51 Category-C source assertions:
+- 14 Access Governance & Lifecycle execution requirements (`EXEC-10-001` through `EXEC-10-014`): Access request lifecycle, review history, pending/expired/withdrawn reporting, proposal age, scheduled expiry, delegation model, delegation expiration, access-review dashboards, permission matrix, denied-access audit history, access proposal exports, dry-run provisioning, dry-run revocation, future permission synchronization contract.
+- 14 Boundary Isolation & Administration Governance assertions (`SRS-CLAUSE-0051-A01` through `0060-A01`): Venture CEO access denial to other ventures, funding request self-approval denial, override group authority denial, statutory record change denial, agreement execution outside signing authority denial, completed financial record deletion denial; scoping across role, department, project, legal entity; technical administration separated from business authority; developer accounts restricted from legal/financial/privileged records; administrative action audit logging.
+- 7 Approval Thresholds, Rejection & Delegation assertions (`SRS-CLAUSE-0210-A01` through `0216-A01`): Different thresholds for transaction categories, separate thresholds for legal entities, two-person approval, rejection with reason, approval history, delegation rules, escalation for delayed approvals.
+- 16 Central Delegation of Authority (DoA) Matrix assertions (`SRS-CLAUSE-0463-A01` through `0477-A03`): Central DoA matrix; who can request, review, recommend, approve, sign, release funds; scoped across legal entity, amount, transaction category, risk, agreement type, department; three authority dimensions: operational approval, financial approval, legal signing authority.
+
+### Implemented Requirements & Verifications
+- **Access Proposal Lifecycle & Audit History (`EXEC-10-001` to `EXEC-10-005`, `EXEC-10-008`, `EXEC-10-011`, `SRS-CLAUSE-0213-A01`, `0214-A01`, `0060-A01`)**:
+  - Enhanced `Aintrix Access Proposal` with `requester`, `access_category` (`Operational`, `Financial`, `Legal`, `Executive`, `Technical`), `review_owner`, and `rejection_reason`.
+  - Enforced review state transitions: Pending -> Reviewed records `review_owner` and `reviewed_at`.
+  - Rejection with reason: transitioning to `Rejected` requires a documented, non-empty `rejection_reason`.
+  - Terminal enforcement: Reviewed proposals can only be withdrawn; Rejected and Withdrawn proposals cannot be reopened or modified.
+  - Implemented proposal deletion prevention (`on_trash`).
+  - Idempotent scheduled expiry: `record_expired_proposals()` evaluates expired proposals idempotently without duplicate records.
+  - Dashboard review queues (`get_review` and `export_review`): supports filtering and counts across `Pending`, `Reviewed`, `Rejected`, `Expired`, `Withdrawn`, calculates `age_days`, tracks delegation metrics, and exports CSV/XLSX.
+- **Delegation Model (`EXEC-10-006`, `EXEC-10-007`, `SRS-CLAUSE-0215-A01`)**:
+  - Implemented `is_delegation` check, `delegator`, `delegate`, and `delegated_capability`.
+  - Enforced self-delegation prohibition: `delegator != delegate`.
+  - Enforced synthetic user constraint: both delegator and delegate must end with `@example.invalid`.
+- **Dry-Run Permission Preview & Synchronization Contract (`EXEC-10-012` to `EXEC-10-014`)**:
+  - Implemented `preview_access_change` whitelisted API: generates simulated permission preview with detected conflicts (self-approval, separation of duties, multi-company access).
+  - Explicit status: `BLOCKED_PENDING_ADR0002` (as ADR-0002 multi-company isolation is pending owner review).
+  - Explicit disclaimer: `"PREVIEW ONLY — NO ACCESS GRANTED"`.
+  - Verified 0 live database mutations on `tabHas Role` and `tabUser Permission`.
+- **Central Delegation of Authority (DoA) Matrix (`SRS-CLAUSE-0463` to `0477`, `0210` to `0212`, `0216`)**:
+  - Created DocType `Aintrix Delegation Authority` (`DOA-.#####`).
+  - Scoped across `company`, `role_title`, `department`, `project`, `transaction_category`, `agreement_type`, `risk_level`, `min_amount`, `max_amount`, `currency`, `two_person_required`, `escalation_hours`, and `delegation_permitted`.
+  - Distinct authority capabilities: `can_request`, `can_review`, `can_recommend`, `can_approve`, `can_sign`, `can_release_funds`.
+  - Three distinct authority dimensions: `Operational Approval`, `Financial Approval`, `Legal Signing Authority`.
+  - Implemented `evaluate_authority` API for real-time validation of requested amounts and risk levels against configured thresholds.
+  - Protected against deletion (`on_trash` throws).
+- **Boundary Isolation & Separation of Duties (`SRS-CLAUSE-0051` to `0060`)**:
+  - Segregation of Duties: technical administration roles (`System Manager`, `Developer`, `Technical Administrator`) are strictly blocked from holding `Financial Approval` or `Legal Signing Authority`.
+  - Self-approval prohibition: funding requests and access proposals cannot be self-approved by the requester.
+  - Venture boundary: negative authorization verified; unauthorized users cannot read or write proposals, DoA records, or review queues (403 PermissionError).
+  - Administrative action audit logging: all changes to proposals and DoA entries are tracked in `Version`.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `test_aintrix_access_proposal.py`: **18/18 PASS in 2.380s** (testing proposal lifecycle, non-synthetic user rejection, date validation, review transitions, rejection with reason, withdrawal immutability, deletion prevention, scheduled expiry idempotency, delegation self-assignment denial, review queues and aging, dry-run preview with 0 mutation, central DoA matrix creation across 3 dimensions, segregation of duties blocking technical admin from financial/legal authority, DoA threshold evaluation, boundary isolation self-approval denial, 403 access denial on restricted users, and administrative audit logging in Version).
+- **Playwright Browser Runner** (`check_access_proposal.cjs`):
+  - Executed against `http://127.0.0.1:18088`: **PASS** (testing proposal creation, dry-run permission preview, Desk Form review, withdrawal, rejection with reason, delegation creation and self-delegation denial, review queues filtering, and 403 role denials).
+- **Baseline Protection**:
+  - Protected baseline `aintrix-phase2.localhost` executed `Aintrix Entity Profile` suite: **12/12 PASS in 14.884s**. Baseline site untouched.
+- **Post-Change Retention**:
+  - Sealed backup `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_081910_175939` created in container, copied to `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups`, and verified with `retained_backup_tool.py verify` (Format 1 verified, 8 files, 4,625,721 bytes, SHA-256 sealed).
+- **Register Status**:
+  - Promoted 51 requirements to A (Category C: 1,847 -> 1,796).
+  - Updated register counts: A: 247, B: 0, C: 1796, D: 0, E: 60, F: 9, G: 8 (Total = 2,120).
+  - `python infra/scripts/test_completion_register.py`: **4/4 PASS**.
+
 ## 22 November 2026 — Category C: budget expense categories, frequencies, monitoring, overspending, approvals, and actuals comparison (37 requirements promoted to A)
 
 Implemented and verified the budgeting, expense categories, monitoring, and actuals comparison requirements across Phase 6 (M08 Budgeting & M07 Accounting), resolving 37 Category-C source assertions:

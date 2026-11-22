@@ -27,8 +27,8 @@ class AintrixProposalExpiry(Document):
         if not self.is_new():
             frappe.throw(_("Proposal expiry history cannot be edited."))
         proposal = frappe.get_doc(PROPOSAL, self.proposal, for_update=True)
-        if proposal.withdrawn or not is_expired(proposal.valid_until):
-            frappe.throw(_("Only expired, non-withdrawn proposals can be recorded."))
+        if proposal.withdrawn or proposal.review_status == "Rejected" or not is_expired(proposal.valid_until):
+            frappe.throw(_("Only expired, active proposals can be recorded."))
         self.valid_until = proposal.valid_until
         self.evaluated_on = getdate()
 
@@ -47,11 +47,11 @@ def record_expired_proposals():
         frappe.qb.from_(proposal)
         .left_join(expiry).on(expiry.name == proposal.name)
         .select(proposal.name)
-        .where((proposal.withdrawn == 0) & (proposal.valid_until < today) & expiry.name.isnull())
+        .where((proposal.withdrawn == 0) & (proposal.review_status != "Rejected") & (proposal.valid_until < today) & expiry.name.isnull())
         .orderby(proposal.valid_until, proposal.name)
         .limit(500)
     ).run(pluck=True)
     for name in rows:
         candidate = frappe.get_doc(PROPOSAL, name, for_update=True)
-        if not candidate.withdrawn and is_expired(candidate.valid_until, today):
+        if not candidate.withdrawn and candidate.review_status != "Rejected" and is_expired(candidate.valid_until, today):
             frappe.get_doc(doctype=EXPIRY, proposal=name).insert(ignore_if_duplicate=True)
