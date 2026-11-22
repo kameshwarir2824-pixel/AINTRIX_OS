@@ -18,8 +18,18 @@ import frappe
 from frappe import _
 from frappe.utils import flt, now_datetime
 
+SYNTHETIC_LAB_ENVIRONMENT_ONLY = True
+PROVISIONAL_HIGH_VALUE_THRESHOLD = 500000.0  # INR default threshold (provisional development fixture)
+HIGH_VALUE_TRANSACTION_THRESHOLD = PROVISIONAL_HIGH_VALUE_THRESHOLD
+
+ADR_0002_PENDING_NOTICE = (
+    "Group Authority, Dual Approvals, and Venture CEO governance structures are synthetic lab prototypes "
+    "operating under the phase acceptance policy. Live real-world business permissions, binding legal delegations, "
+    "and production fund transfers are strictly disabled and prohibited until ADR-0002, ADR-0003, and ADR-0004 "
+    "are formally approved by the business owner."
+)
+
 GROUP_AUTHORITY_ROLES = ["Group CEO", "Managing Director"]
-HIGH_VALUE_TRANSACTION_THRESHOLD = 500000.0  # INR default threshold
 
 GROUP_VISIBILITY_DOMAINS = [
     {"domain_id": "DOM-01", "name": "All legal entities", "clause": "SRS-CLAUSE-0023", "doctype": "Company"},
@@ -108,6 +118,41 @@ def evaluate_dual_approval_requirement(amount, currency="INR"):
         "currency": currency,
         "threshold": HIGH_VALUE_TRANSACTION_THRESHOLD,
         "dual_approval_required": dual_required,
+        "provisional_threshold_notice": ADR_0002_PENDING_NOTICE,
+    }
+
+
+def evaluate_approval_policy(amount, currency="INR"):
+    """Synthetic evaluator for approval policy rules under provisional thresholds.
+
+    Evaluates policy requirements in simulation mode without executing real business actions.
+    """
+    res = evaluate_dual_approval_requirement(amount, currency)
+    res["is_simulation"] = True
+    return res
+
+
+@frappe.whitelist()
+def execute_approval_action(transaction_id, action="APPROVE", dry_run=True, **kwargs):
+    """Execution endpoint for approval actions.
+
+    Strictly restricted to dry-run simulations. Live financial transfers, external contract
+    execution, and real general ledger postings are strictly disabled pending ADR-0002/ADR-0003.
+    """
+    if not dry_run:
+        frappe.throw(
+            _(
+                "Live real-world approval execution is disabled. ADR-0002, ADR-0003, and ADR-0004 remain "
+                "pending owner approval. Only dry-run simulations are permitted."
+            ),
+            frappe.PermissionError,
+        )
+    return {
+        "status": "SIMULATION_SUCCESS",
+        "dry_run": True,
+        "transaction_id": transaction_id,
+        "action": action,
+        "message": _("Approval dry-run simulated successfully. Live execution is disabled pending ADR-0002 approval."),
     }
 
 

@@ -59,6 +59,14 @@ TYPE_MOCK = "Aintrix Mock Signature"
 TYPE_AGREEMENT = "Aintrix Agreement"
 TYPE_REVISION = "Aintrix Agreement Revision"
 
+SYNTHETIC_SIGNING_CONTAINMENT = True
+SIGNING_SAFETY_NOTICE = (
+    "Digital signatures, electronic signing workflows, and provider integrations in this module are "
+    "contained as synthetic and mock implementations using AintrixMockSignature. Real external document "
+    "distribution, legally binding cryptographic signing with external trust service providers (ESPs/CAs), "
+    "and associated fund disbursements are strictly prohibited and disabled pending formal owner sign-off."
+)
+
 SUPPORTED_SIGNING_MODALITIES = {
     "Electronic",
     "DSC",

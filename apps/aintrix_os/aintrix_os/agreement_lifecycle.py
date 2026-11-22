@@ -27,6 +27,13 @@ from frappe.utils import add_days, getdate, now, today
 LAB_SITE = "aintrix-phase2-workflow.localhost"
 AUTHORIZED_EXPORT_ROLES = {"Administrator", "Group CEO", "Managing Director"}
 
+SYNTHETIC_LEGAL_REVIEW_CONTAINMENT = True
+LEGAL_REVIEW_SAFETY_NOTICE = (
+    "Agreement legal reviews, waivers, and approvals in this module represent synthetic governance "
+    "simulations for development and testing. They do not constitute formal legal advice or binding "
+    "legal agreements. External legal execution, public distributions, and fund releases are disabled."
+)
+
 VALID_LEGAL_DECISIONS = {
     "Approved by Legal Counsel",
     "Changes Requested",

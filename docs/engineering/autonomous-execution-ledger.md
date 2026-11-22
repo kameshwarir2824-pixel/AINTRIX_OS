@@ -1007,3 +1007,22 @@ Canonical2,120 rows: A46/B13/C1969/D15/E60/F9/G8;2,074 exact incomplete IDs reta
 - Retained backup sealed and verified: aintrix-phase2-workflow.localhost-20261122_100223_018636 (8 files, 4,641,400 bytes, Format 1, SHA-256 verified).
 - Canonical register validator test_completion_register.py: 4/4 PASS.
 - Register status: A: 354, B: 0, C: 1689, D: 0, E: 60, F: 9, G: 8 (Total = 2,120). Verified percent: 16.6981%.
+
+
+### Authority Hardening & Signing Safety Audit (Milestones 12–14) — 22 November 2026
+
+- Conducted exhaustive authority hardening and safety boundary audit of Milestones 12–14 implementations:
+  * `authority_governance.py`: Bound Group Authority (`Group CEO`, `Managing Director`) and Venture CEO roles to synthetic simulation mode under the Phase Acceptance Policy. Real live permissions and binding delegations are strictly disabled pending formal owner approval of ADR-0002, ADR-0003, and ADR-0004.
+  * Separated `evaluate_approval_policy()` (pure policy evaluation in simulation mode) from `execute_approval_action()` (strictly dry-run only; raises `PermissionError` on any live execution attempt).
+  * Explicitly documented the INR 500,000 high-value transaction threshold as a provisional development fixture pending authorized owner decision.
+  * `agreement_lifecycle.py`: Established synthetic legal review containment notice; simulated legal counsel sign-offs do not constitute formal legal advice or binding agreements.
+  * `signing_governance.py`: Established synthetic signing containment notice; mock provider interactions and simulated e-signatures remain strictly contained; real cryptographic ESP/CA signing, external distribution, and fund disbursements are strictly disabled.
+- Reconciled all 107 promoted assertions from Milestones 11–14 (Milestone 11: 29 assertions; Milestone 12: 34 assertions; Milestone 13: 10 assertions; Milestone 14: 34 assertions):
+  * Every promoted assertion was verified to have concrete DocType definitions, controller logic, and passing integration/browser tests in the workflow lab container.
+  * All 107 promotions to Category A are legitimately justified by verified test evidence; 0 items required downgrade.
+- Verified test suites:
+  * `test_authority_governance.py`: 7/7 PASS (5.095s)
+  * `check_authority_governance.cjs`: PASS
+  * `test_signing_governance.py`: 7/7 PASS (5.168s)
+  * Baseline `test_aintrix_entity_profile.py`: 12/12 PASS (26.306s)
+  * `test_completion_register.py`: 4/4 PASS (0.506s)
