@@ -1,5 +1,48 @@
 # Autonomous execution ledger
 
+## 22 November 2026 — Category C: strategy hierarchy, strategic priorities, atomic KPI portfolio, and performance evaluation (45 requirements promoted to A)
+
+Implemented and verified Phase 11 Strategy, Goals & KPI Governance (`apps/aintrix_os/aintrix_os/strategy_governance.py`), resolving all remaining 45 Category-C source assertions in Phase 11 and bringing Phase 11 Category C to **0** (60 total Phase 11 requirements, all 60 now verified in A):
+- 5 cadence levels (`SRS-CLAUSE-0111-A01` through `0115-A01`): Annual strategy, Quarterly objectives, Monthly goals, Weekly targets, Daily priorities.
+- 12 goal attribute contract fields (`SRS-CLAUSE-0116-A01` through `0127-A01`): Title and description, Legal entity (`company`), Responsible owner, Supporting team, Target date, Expected outcome, Measurement criteria, Budget, Dependencies, Risks, Progress (%), and Evidence reference.
+- 2 strategic authority & delegation requirements (`SRS-CLAUSE-0128-A01`, `0129-A01`): Group Authority assignment of strategic priorities to venture CEOs (`assign_strategic_priority`), and venture CEOs translation into operational sub-goals (`translate_to_operational_goals`).
+- 4 approved KPI categories (`SRS-CLAUSE-0130-A01` through `0130-A04`): Financial, Operational, Leadership, and Product Performance.
+- 8 atomic KPI contract fields (`SRS-CLAUSE-0131-A01` through `0138-A01`): Name, Definition, Formula, Unit, Target, Actual value, Reporting frequency (`Daily`, `Weekly`, `Monthly`, `Quarterly`, `Annual`), and Responsible owner.
+- 3 evidence & historical performance requirements (`SRS-CLAUSE-0139-A01`, `0140-A01`, `0141-A01`): Evidence reference, historical performance tracking, and traceable historical submissions via append-only `Aintrix Goal Measurement` records.
+- 6 performance evaluation & trend analysis requirements (`SRS-CLAUSE-0142-A01` through `0147-A01`): Targets missed evaluation, Targets achieved evaluation, Targets exceeded evaluation, Repeated underperformance detection (>= 2 consecutive missed periods flagged), Missing submissions detection (`check_missing_kpi_submissions`), and Performance trend calculation (`Improving`, `Deteriorating`, `Neutral`).
+- 5 execution & dashboard requirements (`EXEC-06-001`, `EXEC-06-002`, `EXEC-06-011`, `EXEC-06-013`, `EXEC-06-014`): Goal hierarchy validation across all 5 cadences, atomic KPI definitions, goal status review (`Active`, `Completed`, `At Risk`), strategy dashboard (`get_strategy_dashboard`) with Executive Hero Figures (`total_strategic_goals`, `average_goal_progress`, `achievement_rate`, `missing_submissions`), provenance badge with SHA-256 content hash, and Command Centre integration with formula-safe CSV export (`export_strategy_dashboard`).
+
+### Implemented Requirements & Verifications
+- **Strategy & Priority Hierarchy (`SRS-CLAUSE-0111` to `0129`, `EXEC-06-001`, `011`)**:
+  - Implemented `create_strategic_goal`: enforces company scoping, cadence validation, full 12-attribute contract, synthetic data policy (`@example.invalid`), and link to parent goal.
+  - Implemented `assign_strategic_priority`: Group Authority / Administrator assignment of top-level priorities to venture CEOs.
+  - Implemented `translate_to_operational_goals`: Venture CEO operational translation into child goals linked to parent priority.
+  - Implemented `get_goal_hierarchy`: full 5-level hierarchy view partitioned across Annual, Quarterly, Monthly, Weekly, and Daily tiers with status calculation.
+- **Atomic KPI Contract & Performance Analysis (`SRS-CLAUSE-0130` to `0147`, `EXEC-06-002`)**:
+  - Implemented `define_atomic_kpi`: validates category against 4 approved domains (`Financial`, `Operational`, `Leadership`, `Product Performance`), verifies direction (`At Least`, `At Most`), frequency, target, formula, unit, and owner.
+  - Implemented `record_kpi_observation`: immutable measurement recording with date range validation (`start <= measured_on <= end`), automated outcome classification (`Achieved`, `Exceeded`, `Missed`), historical trend analysis, and automated detection of repeated underperformance.
+  - Implemented `check_missing_kpi_submissions`: audits scheduled vs recorded periods to detect unmeasured KPIs.
+- **Strategy Dashboard & Command Centre (`EXEC-06-013`, `EXEC-06-014`)**:
+  - Implemented `get_strategy_dashboard`: multi-company / consolidated dashboard with Hero Figures contract, KPI outcome aggregates, average goal progress, missing submission counts, and provenance badge.
+  - Implemented `export_strategy_dashboard`: formula-injection sanitized CSV download.
+
+### Verification & Environment Evidence
+- **Bench Integration Tests**:
+  - `apps/aintrix_os/aintrix_os/test_strategy_governance.py`: **9/9 PASS in 0.983s** (5 cadence levels, 12-attribute contract, Group Authority assignment, operational translation, 4 KPI categories, atomic definitions, traceable observations, evaluation outcomes, repeated underperformance, trends, hierarchy, missing submissions, dashboard hero figures, provenance badge, and negative authorization).
+  - `aintrix_os.aintrix_os.doctype.aintrix_goal_measurement.test_aintrix_goal_measurement`: **2/2 PASS in 1.652s** (immutable corrections, snapshots, exports).
+  - Baseline site `aintrix-phase2.localhost` `test_aintrix_entity_profile`: **12/12 PASS in 12.632s** (untouched baseline remains 100% compliant).
+- **Playwright Browser Tests**:
+  - `infra/scripts/check_strategy_governance.cjs`: **PASS** (testing authentication, restricted user 403 denial, guest 403 denial, 5-level goal creation, Group Authority priority assignment, operational translation, atomic KPI definition across 4 categories, traceable observation, strategy dashboard hero figures, provenance badge, and formula-safe CSV export).
+- **Post-Change Retention & Backup**:
+  - Sealed Format 1 backup generated: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261122_113355_468381`.
+  - Copied to host `%LOCALAPPDATA%\AINTRIX\phase2\retained-backups\aintrix-phase2-workflow.localhost-20261122_113355_468381`.
+  - Manifest verified: Format 1, 8 files, 4,669,767 bytes, SHA-256 sealed.
+- **Canonical Register Coverage**:
+  - Promoted 45 requirements in `docs/requirements/atomic-completion-2026-11-21.json` from C to A:
+    - Phase 11 Category C reached **0**! (60 total Phase 11 requirements, all 60 now in A).
+  - Register classifications: A: 835 (39.3868%), B: 0, C: 1,208, D: 0, E: 60 (locked), F: 9 (locked), G: 8 (locked) (Total = 2,120).
+  - Register validator `python infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.131s**.
+
 ## 22 November 2026 — Category C: entity taxonomy, structural hierarchy, statutory entity profiles, and company relationships (29 requirements promoted to A)
 
 Implemented and verified the Phase 2 entity taxonomy, structural hierarchy, statutory entity profiles, and legal entity isolation across Phase 2 (M01 Company & Organization Registry), resolving 29 Category-C source assertions:
