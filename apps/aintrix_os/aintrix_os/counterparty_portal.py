@@ -434,6 +434,14 @@ def download_counterparty_document(token: str, download: int = 0) -> Any:
         content = content.encode("utf-8")
     content_hash = sha256(content).hexdigest()
 
+    # Enforce strict anti-CDN no-cache headers on both preview and download (V2-P33-B22-A01)
+    if not hasattr(frappe.local, "response") or frappe.local.response is None:
+        frappe.local.response = {}
+    if "headers" not in frappe.local.response:
+        frappe.local.response["headers"] = {}
+    frappe.local.response["headers"]["Cache-Control"] = "private, no-store, no-cache, must-revalidate"
+    frappe.local.response["headers"]["Pragma"] = "no-cache"
+
     if int(download):
         frappe.response["type"] = "download"
         frappe.response["filename"] = f"{inv['agreement_name']}-rev-{inv['document_version']}.pdf"

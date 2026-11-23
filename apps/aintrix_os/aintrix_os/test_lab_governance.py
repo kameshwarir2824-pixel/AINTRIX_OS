@@ -10,6 +10,42 @@ class TestLabGovernance(IntegrationTestCase):
         super().setUp()
         frappe.set_user("Administrator")
         environment_identity()
+        if not frappe.db.exists("Company", "Workflow Test Venture"):
+            frappe.get_doc(
+                doctype="Company",
+                company_name="Workflow Test Venture",
+                abbr="WTV",
+                country="India",
+                default_currency="INR",
+            ).insert(ignore_permissions=True)
+        if not frappe.db.exists("Company", "Workflow Setup Company"):
+            frappe.get_doc(
+                doctype="Company",
+                company_name="Workflow Setup Company",
+                abbr="WSC",
+                country="India",
+                default_currency="INR",
+            ).insert(ignore_permissions=True)
+        if not frappe.get_all("Aintrix Access Proposal", limit=1):
+            frappe.get_doc(
+                doctype="Aintrix Access Proposal",
+                company="Workflow Test Venture",
+                principal="phase2-workflow-restricted@example.invalid",
+                purpose="Synthetic lab governance test fixture",
+                valid_from="2026-11-20",
+                valid_until="2026-11-30",
+            ).insert(ignore_permissions=True)
+        if not frappe.get_all("Aintrix Funding Request", limit=1):
+            from aintrix_os.funding_governance import create_funding_request
+            create_funding_request(
+                source_company="Workflow Setup Company",
+                destination_company="Workflow Test Venture",
+                amount=50000.0,
+                purpose="Synthetic lab governance fixture",
+                classification="Loan",
+                requester="venture-ceo-synthetic@example.invalid",
+            )
+        frappe.db.commit()
 
     def test_previews_never_provision_or_approve(self):
         before = frappe.get_all("User Permission", fields=["name", "user", "allow", "for_value", "modified"], order_by="name")
