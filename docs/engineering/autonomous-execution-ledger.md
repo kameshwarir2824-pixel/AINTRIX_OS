@@ -1,6 +1,44 @@
 # Autonomous execution ledger
 
-## 23 November 2026 — Final Engineering Evidence Audit & Release-Readiness Verification (Independent Challenge, Empirical Remediations, 16-Workflow Cross-Module Regression, Isolated Restore Test, and Release Audit)
+## 23 November 2026 — Release Candidate 1 (RC-1) Readiness, System Hardening & Complete Verification Package
+
+Transformed the verified development implementation into a fully audited, review-ready Release Candidate 1 (RC-1):
+- **End-to-End Real HTTP Request Benchmarks (`infra/scripts/benchmark_end_to_end_http.py`)**:
+  * Replaced database microbenchmarks with real multi-threaded HTTP request profiling across 15 endpoints via Nginx reverse proxy.
+  * Measured: Cold first response = 1,714.79ms; Warm ping p50 = 74.32ms (p95 = 148.84ms, p99 = 165.39ms, 0.0% error); Financial Dashboard p50 = 125.97ms; Group Command Centre p50 = 342.04ms (42.5KB payload, p95 = 499.46ms); Strategy Dashboard p50 = 105.71ms; Trial Balance Reconciliation p50 = 52.23ms; Counterparty Portal Session p50 = 81.97ms; Concurrent multi-threaded load (20 requests across 5 threads) = 7.22 RPS with 0.0% error. Telemetry saved to `docs/engineering/http_performance_benchmark_results.json`.
+- **Comprehensive Frontend QA Matrix (`infra/scripts/check_all_frontend_pages_qa.cjs`)**:
+  * Audited all 15 AINTRIX Desk and Portal routes across Desktop (1280x800), Mobile (390x844), accessibility landmarks, and security scoping.
+  * Results: **15 / 15 Routes PASSED (100.0%)**. Matrix saved to `docs/engineering/frontend_qa_matrix.json`.
+  * Axe-core WCAG 2.1 AA audit (`check_aurora_accessibility.cjs`): Tested 4 screens, 4 viewports (1280, 768, 390, 320px), and light/dark themes with **0 violations**.
+- **Backend Security & Bug Remediations**:
+  * Remediated `get_system_performance_metrics` in `apps/aintrix_os/aintrix_os/security_governance.py` to restore `frappe.response` after measuring streaming CSV export latency, eliminating JSON deserialization failure.
+  * Verified 100% PASS on `check_milestone23.cjs` (Negative authorization, 11 AI advisory analytics, 6 AI prohibition invariants, 8-persona authorization matrix, 9 containment gates, formula injection sanitization, system metrics).
+  * Verified 100% PASS on `check_governance_boundaries.cjs` (Governance previews, dialogs, client approval-flag stripping, unchanged permissions, denied users).
+  * Verified 100% PASS on `test_cross_module_regression_16_workflows.py` (16/16 PASS in 4.580s) and `test_milestone23_architecture_security_qa.py` (7/7 PASS in 0.601s).
+- **Database & Disaster Recovery (Full Application Recovery)**:
+  * Created sealed Format 1 retained backup: `.aintrix-retained-backups/aintrix-phase2-workflow.localhost-20261123_163702_438625` (8 files, SHA-256 verified manifest).
+  * Restored backup into isolated recovery site `aintrix-rc1-recovery.localhost` with distinct database `_7293a52c08b688c3`, muted emails, and paused scheduler.
+  * Executed `check_expanded_recovery.py`: **42 / 42 table snapshots and 81 / 81 public/private file hashes matched bit-for-bit**.
+  * Spun up temporary recovery proxy on port 18089 and executed `check_expanded_recovery_desk.cjs`: Verified Desk boot, site identity, restricted user isolation, 10 module records, private file integrity, and CSRF logout. Cleanly decommissioned recovery proxy.
+  * Baseline site `http://127.0.0.1:18087` verified 100% untouched (200 OK).
+- **Security Hardening & Container Runtime Audit**:
+  * Live container inspection verified MariaDB (3306) and Redis (6379) are unpublished to host interface.
+  * Frontend and backend containers run as non-root `uid=1000(frappe)` with `no-new-privileges:true` and unprivileged execution (`Privileged=false`, `CapAdd=null`).
+  * PDFKit/wkhtmltopdf container containment enforced; Frappe built-in MCP server disabled.
+- **Formal Decision Packages Authored**:
+  * ADR-0002: Multi-Entity Company Architecture, Isolation & Group Authority (`docs/decisions/ADR-0002-multi-company-isolation.md`).
+  * ADR-0003: Financial System of Record, Accounting Policies & Statutory Consolidation (`docs/decisions/ADR-0003-financial-system-of-record.md`).
+  * ADR-0004: Approval Authority, Thresholds, Dual Approvals & Signatory Governance (`docs/decisions/ADR-0004-approval-workflow-design.md`).
+- **External Dependency Checklist (Category F — 9 Assertions)**:
+  * Authored `docs/governance/external_dependencies_checklist.md` detailing technical interfaces, auth, privacy, contracts, sandbox, and activation gates for all 9 Category-F assertions.
+- **Complete RC-1 Documentation Package (Reports 1–14)**:
+  * Generated reports 1 through 14 under `docs/engineering/rc1/`.
+- **Canonical Register Reconciliation**:
+  * Ran `infra/scripts/test_completion_register.py`: **4/4 tests PASS in 0.332s**.
+  * Register classifications: A=2,043, B=0, C=0, D=0, E=60, F=9, G=8 (Total: 2,120).
+- **Final Release Verdict**:
+  * **RC-1 DEVELOPMENT READINESS:** **PASS** (100% of authorized engineering verified).
+  * **PRODUCTION READINESS:** **STRICT NO-GO** (Blocked pending owner execution of ADR-0002/0003/0004, commercial contracts for e-signing, and independent penetration testing / financial audit).
 
 Performed comprehensive independent audit, empirical challenge, technical remediation, and end-to-end verification of all 2,043 engineering-verified assertions across AINTRIX OS:
 - **Empirical Diagnostics & Performance Hardening (`apps/aintrix_os/aintrix_os/security_governance.py`)**:

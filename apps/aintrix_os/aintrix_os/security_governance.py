@@ -254,10 +254,14 @@ def get_system_performance_metrics() -> Dict[str, Any]:
 
     # 4. Live streaming CSV export latency
     t0 = time.perf_counter()
+    saved_resp = dict(frappe.response)
     try:
         export_enterprise_dashboard(company="Workflow Test Venture")
     except Exception:
         pass
+    finally:
+        frappe.response.clear()
+        frappe.response.update(saved_resp)
     csv_latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     metrics = {

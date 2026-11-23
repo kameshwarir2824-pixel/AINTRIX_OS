@@ -13,7 +13,7 @@ TARGET = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-expanded-recovery.loca
 BASELINE = "aintrix-phase2.localhost"
 NATIVE = ("Company", "Department", "Employee", "Lead", "Opportunity", "Supplier", "Material Request", "Material Request Item",
           "Task", "Project", "File", "Version")
-if TARGET in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost"):
+if TARGET in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost", "aintrix-rc1-recovery.localhost"):
     NATIVE += ("Property Setter",)
 
 
@@ -96,7 +96,7 @@ def main():
                 days = calculate_days(calendar, [], calendar.effective_from, calendar.effective_to)
                 assert sum(row["capacity_hours"] is not None for row in days) == len(calendar.days)
                 assert all(row["remaining_hours"] is None for row in days if row["capacity_hours"] is None)
-        if TARGET in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost"):
+        if TARGET in ("aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost", "aintrix-rc1-recovery.localhost"):
             assert frappe.get_meta("Lead").track_changes
             revisions = frappe.get_all("Aintrix Continuity Record", filters={"supersedes": ["is", "set"]},
                 fields=["name", "supersedes", "company", "version_number", "recorded_at"])

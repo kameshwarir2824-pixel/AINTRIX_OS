@@ -10,8 +10,8 @@ import secrets
 import subprocess
 import sys
 
-target = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-capacity-calendar-recovery.localhost")
-assert target in ("aintrix-capacity-calendar-recovery.localhost", "aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost")
+target = os.environ.get("AINTRIX_RECOVERY_SITE", "aintrix-rc1-recovery.localhost")
+assert target in ("aintrix-capacity-calendar-recovery.localhost", "aintrix-closure-recovery.localhost", "aintrix-atomic-recovery.localhost", "aintrix-import-recovery.localhost", "aintrix-final-import-recovery.localhost", "aintrix-import-lifecycle-recovery.localhost", "aintrix-rc1-recovery.localhost")
 sites = Path("sites")
 assert not (sites / target).exists(), "Refusing to overwrite an existing recovery target"
 root_password = sys.stdin.read().strip()

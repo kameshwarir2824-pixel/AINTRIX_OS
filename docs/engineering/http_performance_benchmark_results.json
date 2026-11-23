@@ -1,0 +1,254 @@
+{
+  "timestamp": "2026-11-23T16:16:48Z",
+  "environment": {
+    "target_url": "http://127.0.0.1:18088",
+    "company": "Workflow Test Venture",
+    "host_os": "win32"
+  },
+  "benchmarks": {
+    "cold_first_response": {
+      "endpoint": "/",
+      "auth": "Guest",
+      "status_code": 200,
+      "latency_ms": 1714.79,
+      "response_bytes": 33055
+    },
+    "login_flow_admin": {
+      "endpoint": "/api/method/login",
+      "auth": "User Login Form",
+      "samples": 10,
+      "percentiles_ms": {
+        "p50": 1534.63,
+        "p95": 1723.93,
+        "p99": 1723.93,
+        "min": 1333.21,
+        "max": 1723.93,
+        "mean": 1527.72
+      },
+      "avg_bytes": 70.0,
+      "error_rate_pct": 0.0
+    },
+    "warm_ping_auth_user": {
+      "name": "Warm Ping (frappe.auth.get_logged_user)",
+      "endpoint": "/api/method/frappe.auth.get_logged_user",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 74.32,
+        "p95": 148.84,
+        "p99": 165.39,
+        "min": 47.79,
+        "max": 165.39,
+        "mean": 80.82
+      },
+      "avg_bytes": 27.0,
+      "sql_statement_count": 2,
+      "error_rate_pct": 0.0
+    },
+    "company_financial_dashboard": {
+      "name": "Company Financial Dashboard (13 Metrics)",
+      "endpoint": "/api/method/aintrix_os.finance_governance.get_company_financial_dashboard?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 125.97,
+        "p95": 221.79,
+        "p99": 441.29,
+        "min": 68.16,
+        "max": 441.29,
+        "mean": 140.03
+      },
+      "avg_bytes": 4058.0,
+      "sql_statement_count": 14,
+      "error_rate_pct": 0.0
+    },
+    "group_command_centre": {
+      "name": "Group Command Centre (5 Master Sections)",
+      "endpoint": "/api/method/aintrix_os.command_centre.get_command_centre?scope=Group",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 342.04,
+        "p95": 499.46,
+        "p99": 522.49,
+        "min": 232.97,
+        "max": 522.49,
+        "mean": 351.55
+      },
+      "avg_bytes": 42513.0,
+      "sql_statement_count": 45,
+      "error_rate_pct": 0.0
+    },
+    "strategy_dashboard": {
+      "name": "Strategy Dashboard (Goals & KPIs)",
+      "endpoint": "/api/method/aintrix_os.strategy_governance.get_strategy_dashboard?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 105.71,
+        "p95": 204.35,
+        "p99": 317.69,
+        "min": 54.91,
+        "max": 317.69,
+        "mean": 120.28
+      },
+      "avg_bytes": 1570.0,
+      "sql_statement_count": 10,
+      "error_rate_pct": 0.0
+    },
+    "operations_dashboard": {
+      "name": "Operations Dashboard (Tasks & Risks)",
+      "endpoint": "/api/method/aintrix_os.operations_governance.get_operations_dashboard?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 98.22,
+        "p95": 187.39,
+        "p99": 237.1,
+        "min": 53.32,
+        "max": 237.1,
+        "mean": 102.86
+      },
+      "avg_bytes": 1370.0,
+      "sql_statement_count": 8,
+      "error_rate_pct": 0.0
+    },
+    "commercial_dashboard": {
+      "name": "Commercial Dashboard (Leads & Funnels)",
+      "endpoint": "/api/method/aintrix_os.commercial_governance.get_commercial_dashboard?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 83.65,
+        "p95": 161.74,
+        "p99": 198.54,
+        "min": 47.97,
+        "max": 198.54,
+        "mean": 92.77
+      },
+      "avg_bytes": 2608.0,
+      "sql_statement_count": 7,
+      "error_rate_pct": 0.0
+    },
+    "enterprise_dashboard": {
+      "name": "Enterprise Dashboard (Compliance & Continuity)",
+      "endpoint": "/api/method/aintrix_os.enterprise_governance.get_enterprise_dashboard?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 79.93,
+        "p95": 121.68,
+        "p99": 170.69,
+        "min": 57.06,
+        "max": 170.69,
+        "mean": 87.19
+      },
+      "avg_bytes": 2519.0,
+      "sql_statement_count": 9,
+      "error_rate_pct": 0.0
+    },
+    "ai_executive_summary": {
+      "name": "AI Executive Intelligence Briefing",
+      "endpoint": "/api/method/aintrix_os.ai_governance.generate_ceo_executive_summary?company=Workflow Test Venture",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 105.78,
+        "p95": 167.14,
+        "p99": 208.32,
+        "min": 61.15,
+        "max": 208.32,
+        "mean": 108.81
+      },
+      "avg_bytes": 1306.0,
+      "sql_statement_count": 6,
+      "error_rate_pct": 0.0
+    },
+    "trial_balance_reconciliation": {
+      "name": "Trial Balance Reconciliation Report",
+      "endpoint": "/api/method/aintrix_os.finance_governance.get_trial_balance_reconciliation?company=Workflow Test Venture&from_date=2026-01-01&to_date=2026-12-31",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 52.23,
+        "p95": 86.67,
+        "p99": 95.76,
+        "min": 39.4,
+        "max": 95.76,
+        "mean": 56.58
+      },
+      "avg_bytes": 212.0,
+      "sql_statement_count": 11,
+      "error_rate_pct": 0.0
+    },
+    "unified_search": {
+      "name": "Unified Search Link Lookup",
+      "endpoint": "/api/method/frappe.desk.search.search_link?doctype=Company&txt=Workflow",
+      "auth": "Administrator",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 60.51,
+        "p95": 83.58,
+        "p99": 87.85,
+        "min": 47.43,
+        "max": 87.85,
+        "mean": 62.87
+      },
+      "avg_bytes": 181.0,
+      "sql_statement_count": 4,
+      "error_rate_pct": 0.0
+    },
+    "financial_report_export_csv": {
+      "name": "Financial Dashboard CSV Export (Streaming)",
+      "endpoint": "/api/method/aintrix_os.finance_governance.export_financial_dashboard?company=Workflow Test Venture&file_type=CSV",
+      "auth": "Administrator",
+      "samples": 25,
+      "percentiles_ms": {
+        "p50": 98.16,
+        "p95": 128.62,
+        "p99": 130.1,
+        "min": 71.58,
+        "max": 130.1,
+        "mean": 97.42
+      },
+      "avg_bytes": 1569.0,
+      "sql_statement_count": 16,
+      "error_rate_pct": 0.0
+    },
+    "counterparty_portal_session": {
+      "name": "External Counterparty Portal Session",
+      "endpoint": "/api/method/aintrix_os.counterparty_portal.get_counterparty_portal_session?token=lnnohEQEZp5ul3W-m37Txo7faQj5Lvrwe3rhaVIzmkA",
+      "auth": "External Guest Token",
+      "samples": 50,
+      "percentiles_ms": {
+        "p50": 81.97,
+        "p95": 134.26,
+        "p99": 158.92,
+        "min": 47.49,
+        "max": 158.92,
+        "mean": 86.46
+      },
+      "avg_bytes": 1766.0,
+      "sql_statement_count": 4,
+      "error_rate_pct": 0.0
+    },
+    "concurrent_group_command_centre": {
+      "name": "Concurrent Group Command Centre (5 Workers, 20 Total Requests)",
+      "endpoint": "/api/method/aintrix_os.command_centre.get_command_centre?scope=Group",
+      "auth": "Administrator",
+      "total_requests": 20,
+      "concurrency": 5,
+      "wall_time_ms": 2771.76,
+      "throughput_rps": 7.22,
+      "percentiles_ms": {
+        "p50": 512.41,
+        "p95": 902.95,
+        "p99": 930.26,
+        "min": 309.55,
+        "max": 930.26,
+        "mean": 603.48
+      },
+      "error_rate_pct": 0.0
+    }
+  }
+}
