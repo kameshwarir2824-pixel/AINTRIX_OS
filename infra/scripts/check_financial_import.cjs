@@ -68,7 +68,8 @@ const endpoint = method => base + '/api/method/aintrix_os.financial_import.' + m
             await input.fill(await page.evaluate(date => frappe.datetime.str_to_user(date), value));
             await input.press('Tab');
         }
-        await page.getByRole('button', { name: 'Validate Financial Source', exact: true }).click();
+        await page.getByRole('button', { name: 'Sources', exact: true }).click();
+        await page.getByText('Validate Financial Source', { exact: true }).last().click();
         const dialog = page.getByRole('dialog').filter({ visible: true });
         const link = dialog.locator('input[data-fieldname="source_file"]');
         await link.fill(file.name);
@@ -127,7 +128,8 @@ const endpoint = method => base + '/api/method/aintrix_os.financial_import.' + m
         await page.keyboard.press('Escape');
         await dialog.waitFor({ state: 'hidden' });
         await page.setViewportSize({ width: 1280, height: 900 });
-        await page.getByRole('button', { name: 'Import Validation History', exact: true }).click();
+        await page.getByRole('button', { name: 'Sources', exact: true }).click();
+        await page.getByText('Import Validation History', { exact: true }).last().click();
         await page.getByText(/retained validation records. No financial posting is established/).waitFor();
         await page.locator('a[href="/desk/aintrix-financial-import/' + saved.name + '"]').first().click();
         await page.waitForFunction(name => window.cur_frm?.doctype === 'Aintrix Financial Import' && cur_frm.doc.name === name, saved.name);

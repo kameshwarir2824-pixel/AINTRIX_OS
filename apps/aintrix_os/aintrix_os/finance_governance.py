@@ -36,6 +36,7 @@ from aintrix_os.financial_import import (
     MAX_BYTES as IMPORT_MAX_BYTES,
     MAX_ROWS as IMPORT_MAX_ROWS,
     VALIDATOR_VERSION,
+    TRANSACTION_STAGE_KEY_PREFIX,
     compare_ledger,
     get_history,
     preview as preview_import,
@@ -445,7 +446,6 @@ def export_financial_dashboard(
 # 2. Financial Transaction Governance & Immutability
 # ============================================================================
 
-TRANSACTION_STAGE_KEY_PREFIX = "txn:"
 
 
 @frappe.whitelist(methods=["POST"])

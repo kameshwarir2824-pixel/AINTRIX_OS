@@ -308,3 +308,31 @@ class TestFinancialImport(IntegrationTestCase):
         with self.assertRaises(frappe.ValidationError):stage(company,source.name,"2099-06-01","2099-06-30")
         self.assertEqual(frappe.db.count("Aintrix Financial Import"),before)
         source.delete()
+
+    def test_file_reports_exclude_transaction_namespace(self):
+        from aintrix_os.finance_governance import record_financial_transaction
+        from aintrix_os.financial_duplicates import get_candidates
+        from aintrix_os.financial_import import get_history
+        company = self.write_context()
+        transaction = record_financial_transaction(company=company, posting_date="2098-07-01",
+            amount="1.00", currency="INR", category="Revenue", counterparty="Synthetic test party",
+            description="Synthetic namespace compatibility test", payment_method="Cash")
+        report = get_candidates(company, "2098-07-01", "2098-07-31")
+        self.assertEqual(report["source_import_count"], 0)
+        self.assertFalse(any(row.name == "txn:" + transaction["transaction_id"]
+                             for row in get_history(company, "2098-07-01", "2098-07-31")))
+
+    def test_file_report_still_denies_missing_staged_source(self):
+        from aintrix_os.financial_duplicates import get_candidates
+        company = self.write_context()
+        previous = frappe.flags.aintrix_financial_stage
+        try:
+            frappe.flags.aintrix_financial_stage = True
+            frappe.get_doc(doctype="Aintrix Financial Import", company=company,
+                source_file="missing-synthetic-private-source", source_sha256="a" * 64,
+                period_start="2098-08-01", period_end="2098-08-31", status="VALIDATED_ONLY",
+                validation_snapshot="{}", stage_key=frappe.generate_hash(length=64)).insert(ignore_links=True)
+        finally:
+            frappe.flags.aintrix_financial_stage = previous
+        with self.assertRaises(frappe.PermissionError):
+            get_candidates(company, "2098-08-01", "2098-08-31")

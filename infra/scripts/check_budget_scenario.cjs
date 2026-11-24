@@ -62,8 +62,17 @@ async function check() {
         assert.equal(revised.is_overspending, 0);
         assert.equal(revised.additional_approval_required, 0);
 
+        const priorCategory = await admin.request.get(resource, { params: {
+            fields: JSON.stringify(['name']), order_by: 'version_number desc', limit_page_length: 1,
+            filters: JSON.stringify({company: fixture.company, cost_center: fixture.cost_center,
+                period_start: '2090-06-01', period_end: '2090-06-30', scenario_type: 'Expected',
+                expense_category: 'Software', budget_scope: 'Monthly'}),
+        } });
+        assert.equal(priorCategory.status(),200);
+        const priorCategoryName = (await priorCategory.json()).data[0]?.name;
         const categorized = await create({
             ...fixture, title: 'Categorized Software Budget', expense_category: 'Software', budget_scope: 'Monthly',
+            ...(priorCategoryName ? {previous_scenario: priorCategoryName} : {}),
             budget_amount: 5000, forecast_amount: 4000, unplanned_expenses: 1500,
             period_start: '2090-06-01', period_end: '2090-06-30',
         });

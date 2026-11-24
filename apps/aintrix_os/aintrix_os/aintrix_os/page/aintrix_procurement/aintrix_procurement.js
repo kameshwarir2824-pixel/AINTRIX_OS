@@ -20,7 +20,7 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
         if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.export_review_history?'
             + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
-    });
+    }, __('Reports'));
     for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Export {0}', [file_type]), () => {
         const filters = page.get_form_values();
         if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
@@ -83,5 +83,5 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
             if (current === sequence) status.textContent = __('Quote comparison could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Compare supplier responses and draft quotations. Financial execution remains gated.', 'Select a company and the relevant request to compare recorded supplier responses.');
+    window.aintrixAurora.prepare(page, 'Compare supplier responses and draft quotations. Financial execution remains gated.', 'Select a company and the relevant request to compare recorded supplier responses.', { invalidate: field => { ++sequence; if(field === 'company') request.set_value(''); } });
 };

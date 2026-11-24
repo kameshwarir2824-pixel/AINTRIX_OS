@@ -93,5 +93,5 @@ frappe.pages['aintrix-organization'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Organization could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Review companies, departments, people and recorded resource capacity.', 'Select a company and reporting dates, then choose Show Organization.');
+    window.aintrixAurora.prepare(page, 'Review companies, departments, people and recorded resource capacity.', 'Select a company and reporting dates, then choose Show Organization.', { invalidate: field => { ++sequence; if(field === 'company') department.set_value(''); } });
 };

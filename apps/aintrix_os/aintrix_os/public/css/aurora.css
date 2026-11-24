@@ -78,3 +78,22 @@ body.aurora-active { --au-bg:#f4eee5; --au-surface:#faf7f2; --au-ink:#1a1a1a; --
 .aurora-evidence p { line-height:1.6; color:var(--au-muted); }.aurora-evidence > a { display:block; padding:8px 0; color:var(--au-ink); text-decoration:underline; }
 /* The AINTRIX drawer and global search replace these native shell controls. */
 .aurora-active .sidebar-toggle-btn.navbar-brand,.aurora-active #small-search-button { display:none!important; }
+/* Keep action bars within the content column, including dense accounting reports. */
+.aurora-active .page-head-content { flex-wrap:wrap!important; gap:12px; height:auto; min-height:64px; padding-block:12px; }
+.aurora-active .page-title { min-width:0; flex:1 1 180px; }
+.aurora-active .standard-items-section { min-width:0; max-width:100%; flex-wrap:wrap; justify-content:flex-end; }
+.aurora-active .page-actions { min-width:0; max-width:100%; flex-wrap:wrap!important; gap:8px; }
+.aurora-active .custom-actions:not(.hide) { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.aurora-active .page-actions button { min-height:36px; }
+.aurora-active .page-actions .primary-action { background:#d8965d; color:#1a1a1a; border:1px solid #333333; }
+.aurora-active .aurora-global-header details[open] { padding:0; border:0; background:transparent; }
+.aurora-global-header .aurora-profile-panel { position:absolute; top:calc(100% + 8px); right:0; width:220px; max-width:calc(100vw - 24px); padding:8px; background:var(--au-surface); border:1px solid var(--au-control); border-radius:8px; box-shadow:0 4px 12px #0002; }
+.aurora-global-header details:not([open]) .aurora-profile-panel { display:none; }
+.aurora-global-header .aurora-profile-panel a,.aurora-global-header .aurora-profile-panel button { display:flex; align-items:center; width:100%; min-height:44px; padding:8px 12px; border-radius:4px; }
+.aurora-global-header .aurora-profile-panel button { background:var(--au-surface); border:1px solid var(--au-control); color:var(--au-ink); }
+@media(max-width:767px) {
+ .aurora-active .page-actions button,.aurora-nav section a { min-height:44px; }
+ .aurora-active .standard-items-section { width:100%; justify-content:flex-start; }
+ .aurora-active .page-actions { justify-content:flex-start!important; width:100%; }
+}
+.aurora-source-note { color:var(--au-muted); font-size:12px; line-height:1.6; }

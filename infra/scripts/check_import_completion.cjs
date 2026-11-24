@@ -69,7 +69,8 @@ function python(script, value) {
             const input = page.locator('input[data-fieldname="' + field + '"]:visible');
             await input.fill(await page.evaluate(value => frappe.datetime.str_to_user(value), args[field])); await input.press('Tab');
         }
-        await page.getByRole('button', { name: 'Review Cross-file Duplicates', exact: true }).click();
+        await page.getByRole('button', { name: 'Sources', exact: true }).click();
+        await page.getByText('Review Cross-file Duplicates', { exact: true }).last().click();
         await page.getByText(/potential duplicate groups from.*Review required; no merge or posting/).waitFor();
         await page.getByText(reference, { exact: false }).first().waitFor();
         for (const width of [1280, 320]) for (const theme of ['light', 'dark']) {
@@ -78,7 +79,8 @@ function python(script, value) {
             assert.deepEqual(scan.violations.map(row => row.id), []);
         }
         await page.setViewportSize({ width: 1280, height: 900 });
-        await page.getByRole('button', { name: 'Validate Financial Source', exact: true }).click();
+        await page.getByRole('button', { name: 'Sources', exact: true }).click();
+        await page.getByText('Validate Financial Source', { exact: true }).last().click();
         const dialog = page.getByRole('dialog').filter({ visible: true });
         await dialog.locator('input[data-fieldname="source_file"]').fill(uploads[2].name);
         await dialog.locator('input[data-fieldname="source_file"]').press('Tab');

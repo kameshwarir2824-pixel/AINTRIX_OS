@@ -96,7 +96,8 @@ async function check() {
         await setDates(admin, glParams.from_date, glParams.to_date);
         await admin.getByRole('button', { name: 'Inspect GL', exact: true }).click();
         await admin.getByText('NO NATIVE GL DATA in the selected period.', { exact: true }).waitFor();
-        await admin.getByRole('button', { name: 'Reconciliation Diagnostics', exact: true }).click();
+        await admin.getByRole('button', { name: 'Reports', exact: true }).click();
+        await admin.getByText('Reconciliation Diagnostics', { exact: true }).last().click();
         await admin.getByText('NO NATIVE GL DATA; reconciliation is not established.', { exact: true }).waitFor();
         const reconciliationMethod = 'aintrix_accounting.aintrix_accounting.get_reconciliation';
         const referenceDiagnostics = await query(reconciliationMethod, glParams);
@@ -115,7 +116,8 @@ async function check() {
         }
         await setDates(admin, '2026-11-17', '2026-11-18');
         const trialBalanceResult = admin.waitForResponse(response => response.url().includes('frappe.desk.query_report.run'));
-        await admin.getByRole('button', { name: 'Native Trial Balance', exact: true }).click();
+        await admin.getByRole('button', { name: 'Reports', exact: true }).click();
+        await admin.getByText('Native Trial Balance', { exact: true }).last().click();
         await admin.waitForURL(/query-report\/Trial%20Balance|query-report\/Trial Balance/);
         await admin.waitForFunction(() => window.frappe?.query_report?.report_name === 'Trial Balance');
         const nativeReport = await trialBalanceResult;
@@ -257,10 +259,15 @@ async function check() {
         }
         assert.equal((await admin.request.post(transitionRoute, { headers, data: { issue: risk.name, action: 'Unsupported', expected_modified: modified } })).status(), 417);
 
+        // Own the expiry fixture instead of depending on a previous scheduler test run.
+        const expiredFixture = await create('Aintrix Access Proposal', { company, principal: owner,
+            purpose: 'Synthetic expired report fixture ' + Date.now(), valid_from: '2000-01-01', valid_until: '2000-01-02' });
         const expired = await query(access, { company, state: 'Expired' });
         assert.ok(expired.counts.Expired > 0);
+        assert.ok(expired.rows.some(row => row.name === expiredFixture.name));
         assert.ok(expired.rows.every(row => row.state === 'Expired' && row.age_days >= 0));
-        assert.ok(expired.evaluator.last_execution);
+        // Execution/idempotency is exercised separately by check_proposal_expiry.py.
+        assert.equal(expired.evaluator.frequency, 'Daily Long');
         const proposal = await create('Aintrix Access Proposal', { company, principal: owner,
             purpose: 'Synthetic report history ' + Date.now(), valid_from: '2026-01-01', valid_until: '2090-01-01' });
         const proposalRoute = base + '/api/resource/Aintrix%20Access%20Proposal/' + encodeURIComponent(proposal.name);

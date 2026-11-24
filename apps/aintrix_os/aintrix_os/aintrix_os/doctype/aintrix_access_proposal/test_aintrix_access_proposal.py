@@ -42,23 +42,35 @@ class TestAintrixAccessProposal(IntegrationTestCase):
         super().setUpClass()
         ensure_synthetic_user(SYNTHETIC_PRINCIPAL_1, "Alpha")
         ensure_synthetic_user(SYNTHETIC_DELEGATE, "Delegate")
+        frappe.set_user("Administrator")
+        from aintrix_os.lab_reporting import environment_identity
+        environment_identity()
+        purpose = "Synthetic retained access-test evidence sentinel"
+        if not frappe.db.exists("Aintrix Access Proposal", {"purpose": purpose}):
+            frappe.get_doc(doctype="Aintrix Access Proposal", company=TEST_COMPANY,
+                           principal=SYNTHETIC_PRINCIPAL_1, purpose=purpose,
+                           valid_from="2000-01-01", valid_until="2099-12-31").insert()
+        frappe.db.commit()
+        cls.retained_proposals = tuple(frappe.get_all("Aintrix Access Proposal", pluck="name"))
 
     def setUp(self):
+        super().setUp()
         frappe.set_user("Administrator")
-        self.clean_proposals()
+        # Isolate each case without deleting retained evidence from previous runs.
+        frappe.db.savepoint("aintrix_access_case")
+        self.addCleanup(self.rollback_case)
+
+    def rollback_case(self):
+        frappe.set_user("Administrator")
+        frappe.db.rollback(save_point="aintrix_access_case")
 
     def tearDown(self):
         frappe.set_user("Administrator")
-        self.clean_proposals()
+        super().tearDown()
 
-    def clean_proposals(self):
-        for name in frappe.get_all("Aintrix Proposal Expiry", pluck="name"):
-            frappe.db.delete("Aintrix Proposal Expiry", {"name": name})
-        for name in frappe.get_all("Aintrix Access Proposal", pluck="name"):
-            frappe.db.delete("Aintrix Access Proposal", {"name": name})
-        for name in frappe.get_all("Aintrix Delegation Authority", pluck="name"):
-            frappe.db.delete("Aintrix Delegation Authority", {"name": name})
-        frappe.db.commit()
+    def test_existing_proposal_evidence_is_preserved(self):
+        for name in self.retained_proposals:
+            self.assertTrue(frappe.db.exists("Aintrix Access Proposal", name))
 
     def create_proposal(self, **kwargs):
         payload = {

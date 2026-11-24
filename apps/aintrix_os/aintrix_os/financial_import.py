@@ -20,6 +20,8 @@ HEADERS = ("reference", "company", "posting_date", "account", "cost_center", "cu
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 1000
 VALIDATOR_VERSION = "synthetic-v3"
+# Shared storage also retains transaction evidence; it is not a file validation.
+TRANSACTION_STAGE_KEY_PREFIX = "txn:"
 
 
 def check_worksheet(content):
@@ -323,7 +325,8 @@ def stage(company, source_file, from_date, to_date):
 def get_history(company, from_date, to_date):
     company_scope(company)
     start, end = reporting_dates(from_date, to_date)
-    rows = frappe.get_list("Aintrix Financial Import", filters={"company": company, "period_start": [">=", start], "period_end": ["<=", end]},
+    rows = frappe.get_list("Aintrix Financial Import", filters={"company": company, "period_start": [">=", start], "period_end": ["<=", end],
+                 "stage_key": ["not like", TRANSACTION_STAGE_KEY_PREFIX + "%"]},
         fields=["name", "company", "source_file", "source_sha256", "period_start", "period_end", "status", "owner", "creation"],
         order_by="creation desc, name desc", limit=1001)
     if len(rows) > 1000:

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const {chromium}=require('playwright');
+const base='http://127.0.0.1:18088',dir=path.join(process.env.LOCALAPPDATA,'AINTRIX/phase2');
+(async()=>{const b=await chromium.launch({channel:'chrome'});const checks=[];try{const c=await b.newContext({viewport:{width:1440,height:1000}}),p=await c.newPage();p.setDefaultTimeout(60000);await p.request.post(base+'/api/method/login',{form:{usr:'Administrator',pwd:fs.readFileSync(path.join(dir,'workflow-admin'),'utf8').trim()}});
+const crm=async()=>{await p.goto(base+'/desk/aintrix-crm',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>frappe.pages['aintrix-crm']?.page?.fields_dict?.company);await p.evaluate(async()=>{await frappe.pages['aintrix-crm'].page.fields_dict.company.set_value('Workflow Test Venture');});await p.getByRole('button',{name:'New Lead',exact:true}).waitFor();};
+await crm();await p.getByRole('button',{name:'New Lead',exact:true}).click();await p.waitForFunction(()=>window.cur_frm?.doc.doctype==='Lead');
+checks.push({action:'New Lead retains AINTRIX shell',pass:await p.locator('body').evaluate(e=>e.classList.contains('aurora-active'))});assert.equal(await p.evaluate(()=>cur_frm.doc.company),'Workflow Test Venture');
+await crm();await p.getByRole('button',{name:'Records',exact:true}).click();await p.getByText('Leads',{exact:true}).last().click();await p.waitForFunction(()=>frappe.get_route()?.[0]==='List'&&frappe.get_route()?.[1]==='Lead');
+checks.push({action:'Leads retains AINTRIX shell',pass:await p.locator('body').evaluate(e=>e.classList.contains('aurora-active'))});
+await p.reload();await p.waitForFunction(()=>frappe.get_route()?.[1]==='Lead');checks.push({action:'Native workflow reload retains shell',pass:await p.locator('body').evaluate(e=>e.classList.contains('aurora-active'))});
+await p.goto(base+'/desk',{waitUntil:'domcontentloaded'});await p.getByText('AINTRIX OS',{exact:true}).waitFor();await p.goto(base+'/desk/lead',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>frappe.get_route()?.[1]==='Lead');checks.push({action:'Independent ERPNext navigation retains native UI',pass:await p.locator('body').evaluate(e=>!e.classList.contains('aurora-active'))});
+fs.writeFileSync(path.join(dir,'aurora-controls/native-navigation.json'),JSON.stringify(checks,null,2));console.log(checks);assert.ok(checks.every(c=>c.pass));
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

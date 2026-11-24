@@ -17,7 +17,7 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
         if(saved && value.companies.includes(saved)) await page.fields_dict.company.set_value(saved);
         else if(value.companies.length===1) await page.fields_dict.company.set_value(value.companies[0]);
         if(!value.companies.length) status.textContent=__('No authorized companies are available. Ask your administrator to review company access.');
-    });
+    }).catch(()=>{status.textContent=__('Company access could not be loaded. Reload to retry.');});
     page.add_inner_button(__('Leads'), () => frappe.set_route('List', 'Lead'), __('Records'));
     page.add_inner_button(__('Qualification History'), async () => {
         const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
@@ -75,10 +75,21 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
                 results.append(empty);
             }
             if (!company) return;
+            const filters=page.get_form_values();
+            if (Boolean(filters.from_date) !== Boolean(filters.to_date)) {
+                selectedCompany=undefined;
+                status.textContent=__('Enter both reporting dates to filter the pipeline.');
+                return;
+            }
+            if (filters.from_date && filters.from_date > filters.to_date) {
+                selectedCompany=undefined;
+                status.textContent=__('From Date must be on or before To Date.');
+                return;
+            }
             try {
                 const response = await frappe.call({
                     method: 'aintrix_os.aintrix_os.page.aintrix_crm.aintrix_crm.get_pipeline',
-                    type: 'GET', args: { ...page.get_form_values(), company },
+                    type: 'GET', args: { ...filters, company },
                 });
                 if (request !== requestNumber) return;
                 const { count, rows } = response.message;
@@ -89,6 +100,12 @@ frappe.pages['aintrix-crm'].on_page_load = wrapper => {
                 for(const [label,value] of [['Active opportunities',count],['Leads',Object.values(data.lead_statuses).reduce((a,b)=>a+b,0)],['Follow-ups overdue',data.follow_up_counts.overdue],['Due today',data.follow_up_counts.due_today]]){
                     const metric=el('div',null,'aurora-stat');metric.append(el('strong',String(value)),el('span',label));metrics.append(metric);
                 }results.append(metrics);
+                const provenance=el('p',null,'aurora-source-note');
+                provenance.textContent=__('{0} · {1} · Fetched {2}',[company,
+                    filters.from_date ? filters.from_date+' — '+filters.to_date : __('All recorded dates'),
+                    frappe.datetime.str_to_user(frappe.datetime.now_datetime())]);
+                provenance.title=__('Sources: Lead creation dates, Opportunity transaction dates and assigned follow-ups.');
+                results.append(provenance);
                 const leadSummary=el('p');leadSummary.textContent=__('Lead status · {0}',[Object.entries(data.lead_statuses).map(([key,value])=>key+': '+value).join(' · ')||__('No leads in this period')]);results.append(leadSummary);
                 if(!rows.length){const empty=el('div',null,'aurora-empty');empty.append(el('h2','No active opportunities'),el('p','This company has no active opportunities matching your filters. Review Leads from the Records menu or create a lead to begin.'));results.append(empty);}
                 const evidence=el('details',null,'aurora-evidence');evidence.append(el('summary','Estimates and follow-up evidence'));

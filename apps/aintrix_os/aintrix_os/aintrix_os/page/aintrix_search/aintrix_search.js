@@ -11,6 +11,8 @@ frappe.pages['aintrix-search'].on_page_load = wrapper => {
     let timer;
     function schedule() {
         clearTimeout(timer);
+        results.replaceChildren();
+        status.textContent = __('Updating search…');
         const request = ++sequence;
         timer = setTimeout(() => lookup(request), 250);
     }

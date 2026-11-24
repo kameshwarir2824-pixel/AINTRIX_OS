@@ -72,5 +72,5 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Operations could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Keep projects, tasks, risks and mitigations in view.', 'Select a company, then choose Show Operations to review actionable work.');
+    window.aintrixAurora.prepare(page, 'Keep projects, tasks, risks and mitigations in view.', 'Select a company, then choose Show Operations to review actionable work.', { invalidate: () => { ++sequence; } });
 };

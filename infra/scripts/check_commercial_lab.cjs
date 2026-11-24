@@ -94,14 +94,15 @@ async function run() {
         const companyField = admin.locator('input[data-fieldname="company"]:visible');
         await companyField.fill(company);
         await admin.getByText(company, { exact: true }).filter({ visible: true }).last().click();
-        const link = admin.getByRole('link', { name: new RegExp(opportunity) });
+        const link = admin.locator('.aurora-table a[href="/desk/opportunity/' + opportunity + '"]');
         await link.waitFor();
         for (const field of ['from_date', 'to_date']) {
             const input = admin.locator('input[data-fieldname="' + field + '"]:visible');
             await input.fill(await admin.evaluate(date => frappe.datetime.str_to_user(date), eventDate));
             await input.blur();
         }
-        await admin.getByRole('button', { name: 'Qualification History', exact: true }).click();
+        await admin.getByRole('button', { name: 'Reports', exact: true }).click();
+        await admin.getByText('Qualification History', { exact: true }).last().click();
         await admin.getByText(/Earlier qualification history is incomplete/).waitFor();
         await admin.locator('.modal:visible').getByRole('link', { name: lead.name, exact: true }).first().waitFor();
         assert.deepEqual((await new AxeBuilder({ page: admin }).include('.modal .aintrix-registry-actions')

@@ -330,5 +330,5 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Budget comparisons could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Compare budget scenarios, cash projections and recorded actuals.', 'Select a company and reporting period to inspect scenarios and comparisons.');
+    window.aintrixAurora.prepare(page, 'Compare budget scenarios, cash projections and recorded actuals.', 'Select a company and reporting period to inspect scenarios and comparisons.', { invalidate: () => { ++sequence; } });
 };

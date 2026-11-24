@@ -28,9 +28,20 @@ const resource = type => base + '/api/resource/' + encodeURIComponent(type);
         const permissions = (await (await admin.request.get(permissionUrl)).json()).data;
         for (const [doctype, route, action] of [['Aintrix Access Proposal', 'aintrix-access-proposal', 'Grant'],
             ['Aintrix Funding Request', 'aintrix-funding-request', 'Approve']]) {
-            const collection = await admin.request.get(resource(doctype), { params: { limit_page_length: 1 } });
-            assert.equal(collection.status(), 200);
-            const name = (await collection.json()).data[0].name;
+            // Keep this runner independent of records created by other suites.
+            const fixture = doctype === 'Aintrix Access Proposal'
+                ? await admin.request.post(resource(doctype), { headers, data: {
+                    company: 'Workflow Test Venture', principal: 'phase2-workflow-restricted@example.invalid',
+                    purpose: 'Synthetic governance boundary ' + Date.now(), valid_from: '2000-01-01', valid_until: '2099-12-31',
+                } })
+                : await admin.request.post(base + '/api/method/aintrix_os.funding_governance.create_funding_request', { headers, data: {
+                    source_company: 'Workflow Setup Company', destination_company: 'Workflow Test Venture',
+                    amount: 1000, currency: 'INR', classification: 'Loan', requester: 'venture-ceo-synthetic@example.invalid',
+                    purpose: 'Synthetic governance boundary ' + Date.now(), idempotency_key: 'BOUNDARY-' + Date.now(),
+                } });
+            assert.equal(fixture.status(), 200);
+            const payload = await fixture.json();
+            const name = (payload.data || payload.message).name;
             const recordUrl = resource(doctype) + '/' + encodeURIComponent(name);
             const before = (await (await admin.request.get(recordUrl)).json()).data;
             const params = { doctype, name };

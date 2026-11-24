@@ -8,6 +8,7 @@ import frappe
 
 from aintrix_os.lab_reporting import company_scope, reporting_dates
 from aintrix_os.report_exports import download_report
+from aintrix_os.financial_import import TRANSACTION_STAGE_KEY_PREFIX
 
 MAX_IMPORTS=100
 MAX_SNAPSHOT_BYTES=8*1024*1024
@@ -73,7 +74,8 @@ def get_candidates(company,from_date,to_date):
     # SQL columns are fixed and all scope/date values are bound parameters.
     sizes=frappe.db.sql("""select name,length(validation_snapshot) as snapshot_bytes
         from `tabAintrix Financial Import` where company=%s and period_start>=%s and period_end<=%s
-        order by creation desc,name desc limit 101""",(company,start,end),as_dict=True)
+        and stage_key not like %s
+        order by creation desc,name desc limit 101""",(company,start,end,TRANSACTION_STAGE_KEY_PREFIX + "%"),as_dict=True)
     if len(sizes)>MAX_IMPORTS or sum(row.snapshot_bytes or 0 for row in sizes)>MAX_SNAPSHOT_BYTES:
         frappe.throw("Narrow the duplicate report to 100 imports and 8 MiB of evidence.")
     records=frappe.get_list("Aintrix Financial Import",filters={"company":company,"name":["in",[row.name for row in sizes]]},

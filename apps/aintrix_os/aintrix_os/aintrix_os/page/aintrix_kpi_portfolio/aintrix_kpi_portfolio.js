@@ -150,5 +150,5 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Goal comparisons could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Compare strategic goals and recorded measures across reporting periods.', 'Select a company and reporting dates, then choose Compare to review goal progress.');
+    window.aintrixAurora.prepare(page, 'Compare strategic goals and recorded measures across reporting periods.', 'Select a company and reporting dates, then choose Compare to review goal progress.', { invalidate: () => { ++sequence; } });
 };

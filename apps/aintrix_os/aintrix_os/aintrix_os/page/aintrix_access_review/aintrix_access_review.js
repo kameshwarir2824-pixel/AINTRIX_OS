@@ -10,7 +10,7 @@ frappe.pages['aintrix-access-review'].on_page_load = wrapper => {
     page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company' });
     page.add_field({ label: __('Proposed User'), fieldname: 'principal', fieldtype: 'Link', options: 'User' });
     page.add_field({ label: __('Search proposals'), fieldname: 'text', fieldtype: 'Data' });
-    page.add_field({ label: __('State'), fieldname: 'state', fieldtype: 'Select', options: 'All\nPending\nReviewed\nExpired\nWithdrawn' });
+    page.add_field({ label: __('State'), fieldname: 'state', fieldtype: 'Select', options: 'All\nPending\nReviewed\nRejected\nExpired\nWithdrawn' });
     let sequence = 0;
     page.add_inner_button(__('Export CSV'), () => {
         const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
@@ -62,5 +62,5 @@ frappe.pages['aintrix-access-review'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Access reviews could not be loaded.');
         }
     });
-    window.aintrixAurora.prepare(page, 'Review access requests and audit evidence. Preview authority does not grant permissions.', 'Select a company, then choose Show Access Review to open the review queue.');
+    window.aintrixAurora.prepare(page, 'Review access requests and audit evidence. Preview authority does not grant permissions.', 'Select a company, then choose Show Access Review to open the review queue.', { invalidate: () => { ++sequence; } });
 };

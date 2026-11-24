@@ -149,12 +149,12 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
             }
         });
         dialog.$wrapper.one('hidden.bs.modal', () => { if (opener?.isConnected) opener.focus(); });
-    });
+    }, __('Sources'));
     for (const file_type of ['CSV', 'XLSX']) page.add_inner_button(__('Validation Template {0}', [file_type]), () => {
         const company = page.fields_dict.company.get_value();
         if (!company) return frappe.msgprint(__('Select a Company.'));
         window.open('/api/method/aintrix_os.financial_import.template?' + new URLSearchParams({ company, file_type }), '_blank', 'noopener');
-    });
+    }, __('Sources'));
     page.add_inner_button(__('Import Validation History'), async () => {
         const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
         if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
@@ -174,7 +174,7 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
             link.textContent = [row.status, row.period_start, row.period_end, row.owner, row.creation].join(' · ');
             ledger.append(link);
         }
-    });
+    }, __('Sources'));
     page.add_inner_button(__('Review Cross-file Duplicates'), async () => {
         const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
         if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
@@ -204,7 +204,7 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
         } catch {
             if (request === ledgerSequence) ledgerStatus.textContent = __('Duplicate candidates unavailable. Check access and narrow the Company/date range; no zero-result assumption was made.');
         }
-    });
+    }, __('Sources'));
     page.add_inner_button(__('Reconciliation Diagnostics'), async () => {
         const args = { company: page.fields_dict.company.get_value(), from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() };
         if (!args.company || !args.from_date || !args.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
@@ -226,14 +226,14 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
                 row.cost_center_unassigned ? __('Cost Center unassigned; policy not evaluated') : ''].filter(Boolean).join(' · ');
             ledger.append(detail);
         }
-    });
+    }, __('Reports'));
     page.add_inner_button(__('Native Trial Balance'), () => {
         const company = page.fields_dict.company.get_value();
         if (!company) return frappe.msgprint(__('Select a Company.'));
         frappe.set_route('query-report', 'Trial Balance', { company,
             from_date: page.fields_dict.from_date.get_value(), to_date: page.fields_dict.to_date.get_value() });
-    });
-    page.add_inner_button(__('Inspect GL'), async () => {
+    }, __('Reports'));
+    page.set_primary_action(__('Inspect GL'), async () => {
         const filters = Object.fromEntries(Object.entries(page.get_form_values()).filter(([, value]) => value));
         const request = ++ledgerSequence;
         ledger.replaceChildren();
@@ -318,5 +318,6 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
             }
         },
     });
-    window.aintrixAurora.prepare(page, 'Inspect recorded accounting actuals and reconciliation evidence. Forecasts remain separate.', 'Select a company and reporting dates, then run the relevant accounting report.');
+    window.aintrixAurora.prepare(page, 'Inspect recorded accounting actuals and reconciliation evidence. Forecasts remain separate.', 'Select a company and reporting dates, then run the relevant accounting report.', { invalidate: () => { ++ledgerSequence; }, regions: [ledger], statuses: [ledgerStatus] });
+    checks.removeAttribute('data-empty-message');
 };
