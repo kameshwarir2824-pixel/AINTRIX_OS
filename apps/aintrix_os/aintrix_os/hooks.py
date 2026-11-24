@@ -78,3 +78,5 @@ doc_events = {
         "before_submit": "aintrix_os.lab_commercial.validate_purchase_draft",
     },
 }
+
+update_website_context = "aintrix_os.login_branding.update_context"
