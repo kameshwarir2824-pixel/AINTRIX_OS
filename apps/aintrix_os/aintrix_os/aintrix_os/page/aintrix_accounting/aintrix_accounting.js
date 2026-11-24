@@ -263,7 +263,7 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
         if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_accounting.aintrix_accounting.export_ledger?'
             + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
-    });
+    }, __('Export'));
     let selected;
     const button = (label, open) => {
         const element = document.createElement('button');
@@ -318,4 +318,5 @@ frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
             }
         },
     });
+    window.aintrixAurora.prepare(page, 'Inspect recorded accounting actuals and reconciliation evidence. Forecasts remain separate.', 'Select a company and reporting dates, then run the relevant accounting report.');
 };

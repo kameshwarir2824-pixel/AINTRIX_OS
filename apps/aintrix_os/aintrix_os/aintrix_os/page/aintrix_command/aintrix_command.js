@@ -99,4 +99,5 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
     page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company', change: refresh });
     page.add_field({ label: __('Recorded From'), fieldname: 'from_date', fieldtype: 'Date', change: refresh });
     page.add_field({ label: __('Recorded To'), fieldname: 'to_date', fieldtype: 'Date', change: refresh });
+    window.aintrixAurora.prepare(page, 'Company indicators, pending decisions and recorded activity.', 'Select a company to review recorded indicators. Add dates to narrow the reporting period.');
 };

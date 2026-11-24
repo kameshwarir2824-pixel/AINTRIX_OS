@@ -22,7 +22,7 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
         if (!filters.company) return frappe.msgprint(__('Select a Company.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_operations.aintrix_operations.export_operations?'
             + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
-    });
+    }, __('Export'));
     status.textContent = __('Select a Company.');
     page.add_inner_button(__('Show Operations'), async () => {
         const { company, assignee } = page.get_form_values();
@@ -72,4 +72,5 @@ frappe.pages['aintrix-operations'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Operations could not be loaded.');
         }
     });
+    window.aintrixAurora.prepare(page, 'Keep projects, tasks, risks and mitigations in view.', 'Select a company, then choose Show Operations to review actionable work.');
 };

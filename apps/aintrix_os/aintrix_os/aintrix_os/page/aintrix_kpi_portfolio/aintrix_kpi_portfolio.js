@@ -18,7 +18,7 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
         if (!filters.company || !filters.from_date || !filters.to_date) return frappe.msgprint(__('Select a Company and reporting dates.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_kpi_portfolio.aintrix_kpi_portfolio.export_portfolio?'
             + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
-    });
+    }, __('Export'));
     const link = (label, type, name) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -150,4 +150,5 @@ frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Goal comparisons could not be loaded.');
         }
     });
+    window.aintrixAurora.prepare(page, 'Compare strategic goals and recorded measures across reporting periods.', 'Select a company and reporting dates, then choose Compare to review goal progress.');
 };

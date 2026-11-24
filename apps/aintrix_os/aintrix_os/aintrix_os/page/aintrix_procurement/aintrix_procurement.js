@@ -26,7 +26,7 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
         if (!filters.company || !filters.request_name) return frappe.msgprint(__('Select a Company and a draft Purchase request.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_procurement.aintrix_procurement.export_comparison?'
             + new URLSearchParams({ ...filters, file_type }), '_blank', 'noopener');
-    });
+    }, __('Export'));
     page.add_inner_button(__('Compare Quotes'), async () => {
         const filters = page.get_form_values();
         const current = ++sequence;
@@ -83,4 +83,5 @@ frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
             if (current === sequence) status.textContent = __('Quote comparison could not be loaded.');
         }
     });
+    window.aintrixAurora.prepare(page, 'Compare supplier responses and draft quotations. Financial execution remains gated.', 'Select a company and the relevant request to compare recorded supplier responses.');
 };

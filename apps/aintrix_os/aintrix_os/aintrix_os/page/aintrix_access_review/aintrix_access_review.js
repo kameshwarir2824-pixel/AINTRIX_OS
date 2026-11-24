@@ -17,7 +17,7 @@ frappe.pages['aintrix-access-review'].on_page_load = wrapper => {
         if (!filters.company) return frappe.msgprint(__('Select a Company.'));
         window.open('/api/method/aintrix_os.aintrix_os.page.aintrix_access_review.aintrix_access_review.export_review?'
             + new URLSearchParams(filters), '_blank', 'noopener');
-    });
+    }, __('Export'));
     page.add_inner_button(__('Show Access Review'), async () => {
         const { company, state, text, principal } = page.get_form_values();
         const request = ++sequence;
@@ -62,4 +62,5 @@ frappe.pages['aintrix-access-review'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Access reviews could not be loaded.');
         }
     });
+    window.aintrixAurora.prepare(page, 'Review access requests and audit evidence. Preview authority does not grant permissions.', 'Select a company, then choose Show Access Review to open the review queue.');
 };

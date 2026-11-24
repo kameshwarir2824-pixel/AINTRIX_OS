@@ -59,4 +59,5 @@ frappe.pages['aintrix-search'].on_page_load = wrapper => {
             if (request === sequence) status.textContent = __('Search could not be completed.');
         }
     }
+    window.aintrixAurora.prepare(page, 'Find authorized company records across AINTRIX workspaces.', 'Choose a company and enter a search term to find authorized records.');
 };

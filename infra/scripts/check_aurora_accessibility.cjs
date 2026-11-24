@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
-const base = 'http://127.0.0.1:18088';
+const base = process.env.AINTRIX_AURORA_URL || 'http://127.0.0.1:18088';
 const company = 'Workflow Test Venture';
 
 (async () => {
@@ -34,7 +34,7 @@ const company = 'Workflow Test Venture';
             }
             if (button) await page.getByRole('button', { name: button, exact: true }).click();
             if (route === 'aintrix-home') await page.getByRole('region', { name: 'Available modules' }).getByRole('link').first().waitFor();
-            else if (route === 'aintrix-crm') await page.getByRole('link', { name: /weighted estimate/ }).first().waitFor();
+            else if (route === 'aintrix-crm') await page.getByRole('table').waitFor();
             else if (route === 'aintrix-kpi-portfolio') await page.locator('article').first().waitFor();
             else await page.getByText(/Recorded capacity/).first().waitFor();
             for (const width of [1280, 768, 390, 320]) for (const theme of ['light', 'dark']) {

@@ -15,6 +15,14 @@ before_request = [
     "aintrix_os.registry_files.guard_v2_agreement_upload",
 ]
 app_include_css = ["/assets/aintrix_os/css/registry.css"]
+app_include_js = ["/assets/aintrix_os/js/aurora_shell.js"]
+app_home = "/desk/aintrix-home"
+app_logo_url = "/assets/aintrix_os/images/aintrix.svg"
+add_to_apps_screen = [{
+    "name": app_name, "title": app_title, "logo": app_logo_url,
+    "route": app_home, "sequence_id": 0.5,
+    "has_permission": "aintrix_os.aurora.has_app_permission",
+}]
 
 override_whitelisted_methods = {
     "frappe.core.doctype.user_permission.user_permission.clear_user_permissions": "aintrix_os.lab_governance.clear_user_permissions",
