@@ -1,3 +1,5 @@
+from aintrix_os.ui_assets import asset_url
+
 app_name = "aintrix_os"
 app_title = "AINTRIX OS"
 app_publisher = "AINTRIX"
@@ -14,8 +16,11 @@ before_request = [
     "aintrix_os.lab_pdf.set_lab_pdf_origin",
     "aintrix_os.registry_files.guard_v2_agreement_upload",
 ]
-app_include_css = ["/assets/aintrix_os/css/registry.css"]
-app_include_js = ["/assets/aintrix_os/js/aurora_shell.js"]
+app_include_css = [
+    asset_url("css/aurora.css"),
+    asset_url("css/registry.css")
+]
+app_include_js = [asset_url("js/aurora_shell.js")]
 app_home = "/desk/aintrix-home"
 app_logo_url = "/assets/aintrix_os/images/aintrix.svg"
 add_to_apps_screen = [{

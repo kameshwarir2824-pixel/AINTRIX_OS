@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import frappe
 from frappe.tests import IntegrationTestCase
 from aintrix_os.login_branding import update_context
+from aintrix_os.ui_assets import asset_url
 
 
 class TestLoginBranding(IntegrationTestCase):
@@ -19,8 +20,8 @@ class TestLoginBranding(IntegrationTestCase):
         self.assertIn('aintrix-login',context.body_class)
         self.assertEqual(context.logo,'/assets/aintrix_os/images/aintrix.svg')
         self.assertEqual(context.disable_signup,1)
-        self.assertEqual(context.web_include_css,['/assets/aintrix_os/css/login.css'])
-        self.assertEqual(context.web_include_js,['/assets/aintrix_os/js/login_branding.js'])
+        self.assertEqual(context.web_include_css,[asset_url('css/login.css')])
+        self.assertEqual(context.web_include_js,[asset_url('js/login_branding.js')])
 
     def test_protected_baseline_unchanged(self):
         context=self.context();before=dict(context)

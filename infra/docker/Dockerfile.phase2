@@ -4,3 +4,5 @@ COPY --chown=frappe:frappe apps/aintrix_os/aintrix_os/ apps/aintrix_os/aintrix_o
 COPY --chown=frappe:frappe frontend/styles/tokens.css /tmp/aintrix-tokens.css
 RUN sed -e 's/:root/.aintrix-registry-actions/g' -e 's/\(\[data-theme="[^"]*"\]\) {/\1 .aintrix-registry-actions {/' /tmp/aintrix-tokens.css > apps/aintrix_os/aintrix_os/public/css/registry-tokens.css \
     && ln -sfn /home/frappe/frappe-bench/apps/aintrix_os/aintrix_os/public assets/aintrix_os
+
+RUN /home/frappe/frappe-bench/env/bin/python apps/aintrix_os/aintrix_os/ui_assets.py
