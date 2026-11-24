@@ -1,6 +1,17 @@
 @import url("./aurora.css");
 @import url("./registry-tokens.css");
 
+.aintrix-registry-actions:empty,
+.aintrix-registry-actions:not(:has(*)) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
 .aintrix-registry-actions {
     display: flex;
     flex-wrap: wrap;

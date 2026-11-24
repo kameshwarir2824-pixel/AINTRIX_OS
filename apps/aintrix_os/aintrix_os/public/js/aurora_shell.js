@@ -133,6 +133,81 @@
         return false;
     }
 
+    function normalizeSlug(str) {
+        if (!str) return '';
+        return String(str).toLowerCase().replace(/[_ \/]+/g, '-').trim();
+    }
+
+    function isNavLinkActive(a) {
+        const rawTarget = a.dataset.route || '';
+        const targetSlug = normalizeSlug(rawTarget);
+        if (!targetSlug) return false;
+
+        // 1. Check window pathname & hash (e.g. /desk/aintrix-os/aintrix-compliance-obligation)
+        const path = normalizeSlug(window.location.pathname);
+        const hash = normalizeSlug(decodeURIComponent(window.location.hash || ''));
+        if (path.includes(targetSlug) || hash.includes(targetSlug)) {
+            return true;
+        }
+
+        // 2. Check Frappe Router state
+        const route = frappe.get_route() || [];
+        if (!route.length) return false;
+
+        const normRoute = route.map(normalizeSlug);
+
+        // Direct segment match
+        if (normRoute.includes(targetSlug)) return true;
+
+        const viewType = normRoute[0] || '';
+        const docTypeSlug = normRoute[1] || '';
+
+        // If on a DocType List or Form
+        if (docTypeSlug) {
+            if (docTypeSlug === targetSlug) return true;
+            if (targetSlug.includes(docTypeSlug) || docTypeSlug.includes(targetSlug)) return true;
+
+            // Cross-mapping DocTypes to Navigation Items
+            const doctypeMap = {
+                'aintrix-compliance-obligation': 'aintrix-compliance-obligation',
+                'aintrix-compliance-reminder': 'aintrix-compliance-obligation',
+                'aintrix-operations-issue': 'aintrix-operations',
+                'aintrix-operations-task': 'aintrix-operations',
+                'aintrix-agreement': 'aintrix-agreement',
+                'aintrix-agreement-revision': 'aintrix-agreement',
+                'aintrix-proposal-expiry': 'aintrix-agreement',
+                'aintrix-funding-request': 'aintrix-funding-request',
+                'aintrix-access-review': 'aintrix-access-review',
+                'aintrix-access-proposal': 'aintrix-access-review',
+                'aintrix-continuity-record': 'aintrix-continuity-record',
+                'aintrix-strategic-goal': 'aintrix-kpi-portfolio',
+                'aintrix-goal-measurement': 'aintrix-kpi-portfolio',
+                'aintrix-vendor-review': 'aintrix-procurement',
+                'aintrix-capacity-allocation': 'aintrix-organization',
+                'aintrix-working-calendar': 'aintrix-organization',
+                'aintrix-meeting-record': 'aintrix-organization',
+                'aintrix-entity-profile': 'aintrix-organization',
+                'company': 'company-view-tree',
+                'account': 'account-view-tree'
+            };
+
+            if (doctypeMap[docTypeSlug] && doctypeMap[docTypeSlug] === targetSlug) return true;
+            if (docTypeSlug === 'company' && targetSlug === 'aintrix-organization') return true;
+        }
+
+        // Tree view
+        if (viewType === 'tree' && docTypeSlug) {
+            if (targetSlug.includes(docTypeSlug) || targetSlug.includes('tree')) return true;
+        }
+
+        // Query report
+        if (viewType === 'query-report' && docTypeSlug) {
+            if (targetSlug.includes('general-ledger') && docTypeSlug.includes('general-ledger')) return true;
+        }
+
+        return false;
+    }
+
     function update() {
         if (frappe.boot?.sitename !== 'aintrix-phase2-workflow.localhost' || frappe.session.user !== 'Administrator') return;
         const owned = isAintrixRoute();
@@ -144,22 +219,37 @@
             build();
         }
 
-        const route = frappe.get_route() || [];
-        const active = route.find(r => r.startsWith('aintrix-')) || route[0] || '';
-
-        // Update active highlight on nav links
+        // Update active highlight on nav links with robust locator
+        let hasActive = false;
         document.querySelectorAll('#aurora-nav a').forEach(a => {
-            const selected = a.dataset.route === active || (active && a.href.includes(active));
+            const selected = isNavLinkActive(a);
             if (selected) {
                 a.setAttribute('aria-current', 'page');
+                a.classList.add('active');
+                hasActive = true;
             } else {
                 a.removeAttribute('aria-current');
+                a.classList.remove('active');
             }
         });
+
+        // Fallback: If no link matched, check href against current location
+        if (!hasActive) {
+            const loc = window.location.pathname.toLowerCase();
+            document.querySelectorAll('#aurora-nav a').forEach(a => {
+                const h = (a.getAttribute('href') || '').toLowerCase();
+                if (h && h !== '/desk' && loc.includes(h)) {
+                    a.setAttribute('aria-current', 'page');
+                    a.classList.add('active');
+                }
+            });
+        }
 
         // Update top header title breadcrumb dynamically for all 100+ subpages
         const titleEl = document.querySelector('#aurora-current-title');
         if (titleEl) {
+            const route = frappe.get_route() || [];
+            const activeSlug = normalizeSlug(route.find(r => r.startsWith('aintrix-')) || route[0] || '');
             const titles = {
                 'aintrix-home': 'Executive Workspace',
                 'aintrix-command': 'Group Command Centre',
@@ -171,10 +261,13 @@
                 'aintrix-operations': 'Operations & Risks',
                 'aintrix-organization': 'Entity & Organization',
                 'aintrix-procurement': 'Procurement Governance',
-                'aintrix-search': 'Unified Executive Search'
+                'aintrix-search': 'Unified Executive Search',
+                'aintrix-compliance-obligation': 'Compliance Obligations',
+                'aintrix-agreement': 'Agreement Register',
+                'aintrix-funding-request': 'Funding Governance'
             };
-            if (titles[active]) {
-                titleEl.textContent = titles[active];
+            if (titles[activeSlug]) {
+                titleEl.textContent = titles[activeSlug];
             } else if (route[0] === 'Form' && route[1]) {
                 titleEl.textContent = `${route[1]} / ${route[2] || 'New'}`;
             } else if (route[0] === 'List' && route[1]) {
@@ -184,7 +277,7 @@
             } else if (route[0] === 'query-report' && route[1]) {
                 titleEl.textContent = `${decodeURIComponent(route[1])} Report`;
             } else {
-                titleEl.textContent = active ? (active.charAt(0).toUpperCase() + active.slice(1)) : 'AINTRIX Operations';
+                titleEl.textContent = activeSlug ? (activeSlug.charAt(0).toUpperCase() + activeSlug.slice(1).replace(/-/g, ' ')) : 'AINTRIX Operations';
             }
         }
 
@@ -428,7 +521,7 @@
         update();
     });
     frappe.router?.on('change', () => setTimeout(update, 0));
-    frappe.ready(() => {
+    $(document).ready(() => {
         update();
         setTimeout(update, 100);
         setTimeout(update, 500);

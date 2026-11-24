@@ -96,6 +96,14 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
     };
 
     let selected;
+    // Helper to toggle section header visibility cleanly
+    const toggleHeaders = (show) => {
+        panelsHeader.style.display = show ? '' : 'none';
+        recentHeader.style.display = show ? '' : 'none';
+        summaryHeader.style.display = show ? '' : 'none';
+    };
+    toggleHeaders(false);
+
     let requestSequence = 0;
     let ready;
 
@@ -130,6 +138,7 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
         panels.replaceChildren();
         recent.replaceChildren();
         summary.textContent = '';
+        toggleHeaders(false);
 
         if (!company && scope === 'Company') {
             status.textContent = __('Select a Company.');
@@ -152,6 +161,7 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
             });
             if (request !== requestSequence) return;
             ready = args;
+            toggleHeaders(true);
             status.textContent = scope === 'Group'
                 ? __('Synthetic Group records as of {0}', [message.as_of])
                 : __('Synthetic lab records as of {0}', [message.as_of]);
@@ -178,8 +188,18 @@ frappe.pages['aintrix-command'].on_page_load = wrapper => {
     }
 
     page.add_field({ label: __('View'), fieldname: 'scope', fieldtype: 'Select', options: 'Company\nGroup', change: refresh });
-    page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company', change: refresh });
+    const companyField = page.add_field({ label: __('Company'), fieldname: 'company', fieldtype: 'Link', options: 'Company', change: refresh });
     page.add_field({ label: __('Recorded From'), fieldname: 'from_date', fieldtype: 'Date', change: refresh });
     page.add_field({ label: __('Recorded To'), fieldname: 'to_date', fieldtype: 'Date', change: refresh });
     window.aintrixAurora.prepare(page, 'Company indicators, pending decisions and recorded activity.', 'Select a company to review recorded indicators. Add dates to narrow the reporting period.');
+
+    // Auto-select initial company from user context if available
+    window.aintrixAurora.context().then(context => {
+        if (context.companies && context.companies.length) {
+            const current = companyField.get_value();
+            if (!current) {
+                companyField.set_value(context.companies[0]);
+            }
+        }
+    }).catch(() => {});
 };

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-24T10:30:22Z",
+  "timestamp": "2026-11-24T11:55:21Z",
   "environment": {
     "target_url": "http://127.0.0.1:18088",
     "company": "Workflow Test Venture",
@@ -10,20 +10,20 @@
       "endpoint": "/",
       "auth": "Guest",
       "status_code": 200,
-      "latency_ms": 30181.76,
-      "response_bytes": 33087
+      "latency_ms": 842.57,
+      "response_bytes": 33093
     },
     "login_flow_admin": {
       "endpoint": "/api/method/login",
       "auth": "User Login Form",
       "samples": 10,
       "percentiles_ms": {
-        "p50": 620.98,
-        "p95": 21084.93,
-        "p99": 21084.93,
-        "min": 259.74,
-        "max": 21084.93,
-        "mean": 3087.81
+        "p50": 339.94,
+        "p95": 429.08,
+        "p99": 429.08,
+        "min": 241.29,
+        "max": 429.08,
+        "mean": 341.42
       },
       "avg_bytes": 70.0,
       "error_rate_pct": 0.0
@@ -34,12 +34,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 24.2,
-        "p95": 42.94,
-        "p99": 47.83,
-        "min": 13.21,
-        "max": 47.83,
-        "mean": 25.89
+        "p50": 48.7,
+        "p95": 120.47,
+        "p99": 178.84,
+        "min": 28.48,
+        "max": 178.84,
+        "mean": 56.66
       },
       "avg_bytes": 27.0,
       "sql_statement_count": 2,
@@ -51,12 +51,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 43.82,
-        "p95": 147.43,
-        "p99": 268.56,
-        "min": 28.69,
-        "max": 268.56,
-        "mean": 56.34
+        "p50": 73.33,
+        "p95": 175.65,
+        "p99": 371.01,
+        "min": 36.77,
+        "max": 371.01,
+        "mean": 91.11
       },
       "avg_bytes": 4058.0,
       "sql_statement_count": 14,
@@ -68,14 +68,14 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 98.54,
-        "p95": 187.32,
-        "p99": 280.69,
-        "min": 68.69,
-        "max": 280.69,
-        "mean": 104.93
+        "p50": 107.91,
+        "p95": 175.21,
+        "p99": 220.32,
+        "min": 59.35,
+        "max": 220.32,
+        "mean": 121.0
       },
-      "avg_bytes": 49454.0,
+      "avg_bytes": 49963.0,
       "sql_statement_count": 45,
       "error_rate_pct": 0.0
     },
@@ -85,12 +85,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 28.08,
-        "p95": 61.62,
-        "p99": 84.93,
-        "min": 21.37,
-        "max": 84.93,
-        "mean": 33.72
+        "p50": 41.11,
+        "p95": 129.5,
+        "p99": 146.86,
+        "min": 19.86,
+        "max": 146.86,
+        "mean": 50.05
       },
       "avg_bytes": 1570.0,
       "sql_statement_count": 10,
@@ -102,12 +102,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 31.32,
-        "p95": 68.59,
-        "p99": 78.16,
-        "min": 19.21,
-        "max": 78.16,
-        "mean": 35.08
+        "p50": 25.04,
+        "p95": 55.3,
+        "p99": 60.92,
+        "min": 14.69,
+        "max": 60.92,
+        "mean": 28.85
       },
       "avg_bytes": 1370.0,
       "sql_statement_count": 8,
@@ -119,14 +119,14 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 29.64,
-        "p95": 49.29,
-        "p99": 81.56,
-        "min": 20.2,
-        "max": 81.56,
-        "mean": 32.39
+        "p50": 32.92,
+        "p95": 50.74,
+        "p99": 90.06,
+        "min": 15.65,
+        "max": 90.06,
+        "mean": 34.8
       },
-      "avg_bytes": 2700.0,
+      "avg_bytes": 2608.0,
       "sql_statement_count": 7,
       "error_rate_pct": 0.0
     },
@@ -136,14 +136,14 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 27.65,
-        "p95": 46.0,
-        "p99": 95.29,
-        "min": 20.35,
-        "max": 95.29,
-        "mean": 30.64
+        "p50": 40.1,
+        "p95": 67.72,
+        "p99": 79.36,
+        "min": 25.03,
+        "max": 79.36,
+        "mean": 44.28
       },
-      "avg_bytes": 2537.0,
+      "avg_bytes": 2519.0,
       "sql_statement_count": 9,
       "error_rate_pct": 0.0
     },
@@ -153,12 +153,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 30.25,
-        "p95": 42.43,
-        "p99": 56.37,
-        "min": 22.09,
-        "max": 56.37,
-        "mean": 31.94
+        "p50": 36.42,
+        "p95": 88.22,
+        "p99": 117.61,
+        "min": 18.49,
+        "max": 117.61,
+        "mean": 42.28
       },
       "avg_bytes": 1306.0,
       "sql_statement_count": 6,
@@ -170,12 +170,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 35.57,
-        "p95": 46.21,
-        "p99": 47.19,
-        "min": 20.95,
-        "max": 47.19,
-        "mean": 35.8
+        "p50": 35.22,
+        "p95": 69.69,
+        "p99": 122.22,
+        "min": 19.49,
+        "max": 122.22,
+        "mean": 39.82
       },
       "avg_bytes": 212.0,
       "sql_statement_count": 11,
@@ -187,12 +187,12 @@
       "auth": "Administrator",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 22.63,
-        "p95": 31.94,
-        "p99": 5259.54,
-        "min": 14.11,
-        "max": 5259.54,
-        "mean": 129.31
+        "p50": 36.59,
+        "p95": 87.75,
+        "p99": 113.53,
+        "min": 16.71,
+        "max": 113.53,
+        "mean": 42.2
       },
       "avg_bytes": 181.0,
       "sql_statement_count": 4,
@@ -204,12 +204,12 @@
       "auth": "Administrator",
       "samples": 25,
       "percentiles_ms": {
-        "p50": 47.59,
-        "p95": 82.24,
-        "p99": 378.75,
-        "min": 30.34,
-        "max": 378.75,
-        "mean": 60.96
+        "p50": 42.97,
+        "p95": 66.92,
+        "p99": 67.53,
+        "min": 24.54,
+        "max": 67.53,
+        "mean": 43.58
       },
       "avg_bytes": 1569.0,
       "sql_statement_count": 16,
@@ -217,16 +217,16 @@
     },
     "counterparty_portal_session": {
       "name": "External Counterparty Portal Session",
-      "endpoint": "/api/method/aintrix_os.counterparty_portal.get_counterparty_portal_session?token=vl8jx9s9dOb-lXBYtPnUBsKo6YFu4ptIZ6P8Ev5ttJ0",
+      "endpoint": "/api/method/aintrix_os.counterparty_portal.get_counterparty_portal_session?token=PIO6NnGHN1HsOHi2tq6NwFIdKJrP6QSfEzE2dQsZBaU",
       "auth": "External Guest Token",
       "samples": 50,
       "percentiles_ms": {
-        "p50": 25.57,
-        "p95": 63.9,
-        "p99": 82.6,
-        "min": 17.01,
-        "max": 82.6,
-        "mean": 30.27
+        "p50": 25.59,
+        "p95": 42.48,
+        "p99": 58.07,
+        "min": 15.1,
+        "max": 58.07,
+        "mean": 26.61
       },
       "avg_bytes": 1766.0,
       "sql_statement_count": 4,
@@ -238,15 +238,15 @@
       "auth": "Administrator",
       "total_requests": 20,
       "concurrency": 5,
-      "wall_time_ms": 1144.7,
-      "throughput_rps": 17.47,
+      "wall_time_ms": 516.55,
+      "throughput_rps": 38.72,
       "percentiles_ms": {
-        "p50": 235.27,
-        "p95": 412.78,
-        "p99": 433.37,
-        "min": 131.51,
-        "max": 433.37,
-        "mean": 264.03
+        "p50": 108.79,
+        "p95": 146.67,
+        "p99": 149.31,
+        "min": 67.7,
+        "max": 149.31,
+        "mean": 110.33
       },
       "error_rate_pct": 0.0
     }

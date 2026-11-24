@@ -1,0 +1,44 @@
+@import url("./aurora.da43b58fd36276fe.css");
+@import url("./registry-tokens.da43b58fd36276fe.css");
+
+.aintrix-registry-actions:empty,
+.aintrix-registry-actions:not(:has(*)) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.aintrix-registry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .75rem;
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-divider);
+    border-radius: .5rem;
+    margin-bottom: .75rem;
+}
+
+.aintrix-registry-actions button,
+.aintrix-registry-actions a.btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    max-inline-size: 100%;
+    padding: .4rem .75rem;
+    white-space: normal;
+    color: var(--color-button-text);
+    background: var(--color-button-accent);
+    border: 1px solid var(--color-control-border);
+    border-radius: .375rem;
+}
+
+.aintrix-registry-actions button:focus-visible,
+.aintrix-registry-actions a.btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
