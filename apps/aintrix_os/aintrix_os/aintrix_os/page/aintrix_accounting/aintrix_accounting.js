@@ -1,21 +1,75 @@
 frappe.pages['aintrix-accounting'].on_page_load = wrapper => {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Accounting Inspection'), single_column: true });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive Accounting Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.accounting || '') + '<span>' + __('STATUTORY TREASURY & GENERAL LEDGER') + '</span>';
+
+    const heroTitle = el('h1', 'Financial Accounting Lab');
+    const heroDesc = el('p', 'Inspect 13 core statutory balances, native General Ledger entries, reconciliation evidence, and validate private financial source files.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnBudget = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnBudget.href = '/desk/aintrix-budget-inspection';
+    btnBudget.innerHTML = (icons.budget || '') + '<span>' + __('Budget & Runway') + '</span>';
+
+    const btnFunding = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnFunding.href = '/desk/aintrix-funding-request';
+    btnFunding.innerHTML = (icons.funding || '') + '<span>' + __('Funding Governance') + '</span>';
+
+    heroActions.append(btnCmd, btnBudget, btnFunding);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
+    status.className = 'aurora-status-pill';
     status.textContent = __('Select a Company.');
+
+    const checksHeader = el('div', null, 'aurora-section-header');
+    checksHeader.append(
+        el('h3', 'Statutory Accounting Health Checks', 'aurora-section-title'),
+        el('p', '13 core statutory balances, chart of accounts, and cost center configuration.', 'aurora-section-subtitle')
+    );
+    page.main.append(checksHeader);
+
     const checks = document.createElement('section');
     checks.className = 'aintrix-registry-actions';
     checks.setAttribute('aria-label', __('Company accounting checks'));
     page.main.append(status, checks);
+
     page.add_field({ label: __('From Date'), fieldname: 'from_date', fieldtype: 'Date' });
     page.add_field({ label: __('To Date'), fieldname: 'to_date', fieldtype: 'Date' });
     page.add_field({ label: __('Account'), fieldname: 'account', fieldtype: 'Link', options: 'Account' });
     page.add_field({ label: __('Cost Center'), fieldname: 'cost_center', fieldtype: 'Link', options: 'Cost Center' });
+
+    const ledgerHeader = el('div', null, 'aurora-section-header');
+    ledgerHeader.append(
+        el('h3', 'Native General Ledger & Reconciliation Diagnostics', 'aurora-section-title'),
+        el('p', 'Double-entry ledger inspects, debit/credit balance checks, and source validation evidence.', 'aurora-section-subtitle')
+    );
+    page.main.append(ledgerHeader);
+
     const ledger = document.createElement('section');
     ledger.className = 'aintrix-registry-actions';
     ledger.setAttribute('aria-label', __('Native GL inspection'));
     const ledgerStatus = document.createElement('p');
     ledgerStatus.setAttribute('role', 'status');
+    ledgerStatus.className = 'aurora-status-pill';
     page.main.append(ledgerStatus, ledger);
     let ledgerSequence = 0;
     page.add_inner_button(__('Validate Financial Source'), () => {

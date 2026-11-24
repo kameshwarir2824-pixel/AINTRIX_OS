@@ -1,0 +1,1714 @@
+/* ==========================================================================
+   AINTRIX OS — AURORA EXECUTIVE DESIGN SYSTEM & SHELL
+   Inspired by UI/UX Pro Max & Web Interface Guidelines
+   ========================================================================== */
+
+:root {
+    --au-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --au-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --au-radius-sm: 6px;
+    --au-radius-md: 10px;
+    --au-radius-lg: 14px;
+    --au-radius-full: 9999px;
+    --au-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    --au-transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    --au-transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- THEME PALETTES --- */
+/* Executive Slate Dark (Default) */
+body.aurora-active,
+[data-theme="dark"] body.aurora-active {
+    --au-bg: #090d16;
+    --au-surface: #111827;
+    --au-surface-card: #182235;
+    --au-surface-card-hover: #1f2c44;
+    --au-surface-hover: #1f2c44;
+    --au-surface-elevated: #24324d;
+    --au-ink: #f8fafc;
+    --au-ink-secondary: #cbd5e1;
+    --au-muted: #94a3b8;
+    --au-line: #1e293b;
+    --au-line-highlight: #334155;
+    --au-control: #334155;
+    --au-control-hover: #475569;
+    
+    /* Executive Brand & Accent */
+    --au-gold: #d8965d;
+    --au-gold-light: #f5b985;
+    --au-gold-dark: #b57640;
+    --au-gold-bg: rgba(216, 150, 93, 0.12);
+    --au-gold-glow: rgba(216, 150, 93, 0.28);
+    
+    /* Semantic Colors */
+    --au-blue: #3b82f6;
+    --au-blue-bg: rgba(59, 130, 246, 0.12);
+    --au-green: #10b981;
+    --au-green-bg: rgba(16, 185, 129, 0.12);
+    --au-success: #10b981;
+    --au-amber: #f59e0b;
+    --au-amber-bg: rgba(245, 158, 11, 0.12);
+    --au-red: #ef4444;
+    --au-red-bg: rgba(239, 68, 68, 0.12);
+    --au-purple: #8b5cf6;
+    --au-purple-bg: rgba(139, 92, 246, 0.12);
+
+    --au-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --au-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --au-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --au-shadow-glow: 0 0 20px -3px var(--au-gold-glow);
+
+    background: var(--au-bg);
+    color: var(--au-ink);
+}
+
+/* Executive Light Theme */
+[data-theme="light"] body.aurora-active {
+    --au-bg: #f8fafc;
+    --au-surface: #ffffff;
+    --au-surface-card: #ffffff;
+    --au-surface-card-hover: #f8fafc;
+    --au-surface-hover: #f1f5f9;
+    --au-surface-elevated: #f1f5f9;
+    --au-ink: #0f172a;
+    --au-ink-secondary: #334155;
+    --au-muted: #64748b;
+    --au-line: #e2e8f0;
+    --au-line-highlight: #cbd5e1;
+    --au-control: #e2e8f0;
+    --au-control-hover: #cbd5e1;
+    
+    --au-gold: #c47d44;
+    --au-gold-light: #d8965d;
+    --au-gold-dark: #9a5824;
+    --au-gold-bg: rgba(196, 125, 68, 0.10);
+    --au-gold-glow: rgba(196, 125, 68, 0.20);
+    
+    --au-blue: #2563eb;
+    --au-blue-bg: rgba(37, 99, 235, 0.08);
+    --au-green: #059669;
+    --au-green-bg: rgba(5, 150, 105, 0.08);
+    --au-success: #059669;
+    --au-amber: #d97706;
+    --au-amber-bg: rgba(217, 119, 6, 0.08);
+    --au-red: #dc2626;
+    --au-red-bg: rgba(220, 38, 38, 0.08);
+    --au-purple: #7c3aed;
+    --au-purple-bg: rgba(124, 58, 237, 0.08);
+
+    --au-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    --au-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --au-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    --au-shadow-glow: 0 0 20px -3px var(--au-gold-glow);
+
+    background: var(--au-bg);
+    color: var(--au-ink);
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes auroraFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes auroraFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes auroraPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.95); }
+}
+
+@keyframes auroraGlow {
+    0%, 100% { box-shadow: 0 0 15px -2px var(--au-gold-glow); }
+    50% { box-shadow: 0 0 25px 2px var(--au-gold-glow); }
+}
+
+@keyframes auroraInputFocusGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(216, 150, 93, 0.28), 0 4px 14px rgba(0, 0, 0, 0.25);
+        border-color: var(--au-gold);
+    }
+    50% {
+        box-shadow: 0 0 0 4.5px rgba(216, 150, 93, 0.45), 0 6px 18px rgba(216, 150, 93, 0.2);
+        border-color: var(--au-gold-light);
+    }
+}
+
+@keyframes auroraBadgePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 5px rgba(239, 68, 68, 0);
+    }
+}
+
+@keyframes auroraDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes auroraCardPop {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes auroraShimmer {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(250%) rotate(25deg); }
+}
+
+@keyframes auroraTitleSlide {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+    .aurora-active *,
+    .aurora-active *::before,
+    .aurora-active *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- GLOBAL APP SHELL (NAVBAR & HEADER) --- */
+.aurora-nav, .aurora-menu, .aurora-global-header {
+    display: none;
+}
+
+.aurora-active .aurora-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 256px;
+    z-index: 1040;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--au-surface);
+    border-right: 1px solid var(--au-line);
+    padding: 20px 14px;
+    gap: 8px;
+    box-shadow: var(--au-shadow-md);
+    transition: transform var(--au-transition-normal), width var(--au-transition-normal);
+}
+
+/* Sidebar Custom Scrollbar */
+.aurora-nav::-webkit-scrollbar {
+    width: 5px;
+}
+.aurora-nav::-webkit-scrollbar-thumb {
+    background: var(--au-line);
+    border-radius: var(--au-radius-full);
+}
+
+/* Brand Header */
+.aurora-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: var(--au-radius-md);
+    color: var(--au-ink);
+    text-decoration: none !important;
+    transition: background var(--au-transition-fast);
+}
+.aurora-brand:hover {
+    background: var(--au-surface-card);
+}
+.aurora-brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--au-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+}
+.aurora-brand-logo img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+.aurora-brand-text {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--au-ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.aurora-brand-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+    border: 1px solid var(--au-gold-glow);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Environment Notice */
+.aurora-environment-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--au-muted);
+    padding: 6px 12px;
+    border-radius: var(--au-radius-sm);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    margin-bottom: 12px;
+}
+.aurora-environment-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--au-green);
+    animation: auroraPulse 2s infinite ease-in-out;
+}
+
+/* Nav Sections & Headings */
+.aurora-nav section {
+    margin: 4px 0 10px;
+}
+.aurora-nav h2 {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--au-muted);
+    margin: 10px 10px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Nav Links */
+.aurora-nav a,
+.aurora-nav details a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--au-radius-sm);
+    min-height: 38px;
+    color: var(--au-ink-secondary);
+    text-decoration: none !important;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all var(--au-transition-fast);
+}
+.aurora-nav a svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    opacity: 0.8;
+    transition: transform var(--au-transition-fast), opacity var(--au-transition-fast);
+}
+.aurora-nav a:hover {
+    background: var(--au-surface-card-hover);
+    color: var(--au-ink);
+}
+.aurora-nav a:hover svg {
+    opacity: 1;
+    transform: translateX(2px);
+}
+.aurora-nav a[aria-current="page"] {
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 0 var(--au-gold);
+}
+.aurora-nav a[aria-current="page"] svg {
+    stroke: var(--au-gold);
+    opacity: 1;
+}
+
+/* Bottom Nav Tools */
+.aurora-nav-tools {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--au-line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.aurora-nav-tools button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    border: 1px solid var(--au-line);
+    border-radius: var(--au-radius-sm);
+    background: var(--au-surface-card);
+    color: var(--au-ink);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--au-transition-fast);
+}
+.aurora-nav-tools button:hover {
+    background: var(--au-surface-card-hover);
+    border-color: var(--au-control-hover);
+}
+
+/* Mobile Nav Drawer */
+.aurora-mobile-close {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--au-muted);
+    font-size: 20px;
+    cursor: pointer;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+/* --- TOP EXECUTIVE HEADER --- */
+.aurora-active .aurora-global-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    height: 58px;
+    padding: 0 28px;
+    position: fixed;
+    inset: 0 0 auto 256px;
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--au-line);
+    box-shadow: 0 1px 0 0 rgba(216, 150, 93, 0.18), var(--au-shadow-sm);
+    color: var(--au-ink);
+    z-index: 1030;
+    transition: left var(--au-transition-normal), background var(--au-transition-fast);
+}
+
+[data-theme="light"] body.aurora-active .aurora-global-header {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.aurora-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.aurora-header-breadcrumb {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--au-ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.aurora-breadcrumb-brand {
+    color: var(--au-muted);
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none !important;
+    transition: color var(--au-transition-fast);
+}
+.aurora-breadcrumb-brand:hover {
+    color: var(--au-gold);
+}
+.aurora-breadcrumb-sep {
+    color: var(--au-line-highlight);
+    font-weight: 400;
+    margin: 0 2px;
+}
+#aurora-current-title {
+    color: var(--au-ink);
+    font-weight: 700;
+    font-size: 14px;
+    animation: auroraTitleSlide 200ms ease-out;
+}
+.aurora-header-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+    border: 1px solid var(--au-gold-glow);
+    letter-spacing: 0.06em;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+.aurora-header-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--au-green);
+    animation: auroraPulse 2s infinite ease-in-out;
+}
+
+.aurora-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Header Action Buttons */
+.aurora-header-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--au-radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--au-ink-secondary);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aurora-header-btn:hover {
+    background: var(--au-surface-card-hover);
+    color: var(--au-ink);
+    border-color: var(--au-gold);
+    transform: translateY(-1.5px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(216, 150, 93, 0.2);
+}
+.aurora-header-btn:active {
+    transform: scale(0.97);
+}
+.aurora-header-btn svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Notification Bell Wrap & Pulsing Badge */
+.aurora-bell-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.aurora-notif-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--au-red);
+    border: 2px solid var(--au-surface);
+    animation: auroraBadgePulse 2s infinite ease-in-out;
+}
+.aurora-header-btn:hover .aurora-bell-wrap svg {
+    transform: rotate(14deg);
+}
+
+.aurora-search-kbd {
+    font-size: 11px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: var(--au-bg);
+    border: 1px solid var(--au-line);
+    color: var(--au-muted);
+    font-family: var(--au-font-mono);
+    transition: border-color var(--au-transition-fast), color var(--au-transition-fast);
+}
+.aurora-header-btn:hover .aurora-search-kbd {
+    border-color: var(--au-gold);
+    color: var(--au-gold);
+}
+
+/* Profile Dropdown */
+.aurora-profile-menu {
+    position: relative;
+}
+.aurora-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px 0 6px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--au-ink);
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aurora-profile-trigger:hover {
+    border-color: var(--au-gold);
+    background: var(--au-surface-card-hover);
+    box-shadow: 0 0 0 2px var(--au-gold-glow);
+    transform: translateY(-1px);
+}
+.aurora-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--au-gold-light), var(--au-gold));
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px rgba(216, 150, 93, 0.3);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aurora-profile-trigger:hover .aurora-avatar {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 2px var(--au-gold);
+}
+.aurora-profile-chevron {
+    display: flex;
+    align-items: center;
+    color: var(--au-muted);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aurora-profile-menu.open .aurora-profile-chevron {
+    transform: rotate(180deg);
+}
+.aurora-profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    background: var(--au-surface);
+    border: 1px solid var(--au-line-highlight);
+    border-radius: var(--au-radius-md);
+    box-shadow: var(--au-shadow-lg), 0 0 20px rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    display: none;
+    z-index: 1050;
+    animation: auroraDropdownFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aurora-profile-menu.open .aurora-profile-dropdown {
+    display: block;
+}
+.aurora-create-dropdown {
+    width: 290px !important;
+    max-height: 480px !important;
+    overflow-y: auto !important;
+}
+.aurora-create-cat {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: var(--au-gold) !important;
+    padding: 10px 12px 4px !important;
+    border-top: 1px solid var(--au-line) !important;
+}
+.aurora-create-cat:first-child {
+    border-top: none !important;
+    padding-top: 4px !important;
+}
+.aurora-create-dropdown .aurora-dropdown-item {
+    font-size: 13px !important;
+    padding: 7px 12px !important;
+    border-radius: var(--au-radius-sm) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+.aurora-create-dropdown .aurora-dropdown-item::after {
+    content: '+';
+    font-size: 14px;
+    color: var(--au-muted);
+    font-weight: 600;
+    transition: color var(--au-transition-fast);
+}
+.aurora-create-dropdown .aurora-dropdown-item:hover::after {
+    color: var(--au-gold);
+}
+.aurora-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--au-radius-sm);
+    color: var(--au-ink);
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    transition: background var(--au-transition-fast), color var(--au-transition-fast);
+}
+.aurora-dropdown-item:hover {
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+}
+
+/* --- MAIN SECTION CONTENT WRAPPER --- */
+.aurora-active .body-sidebar,
+.aurora-active .desk-sidebar,
+.aurora-active .layout-side-section {
+    display: none !important;
+}
+.aurora-active .main-section {
+    margin-left: 256px !important;
+    padding-top: 58px !important;
+    min-height: 100vh;
+    background: var(--au-bg);
+    transition: margin-left var(--au-transition-normal);
+}
+.aurora-active .layout-main-section {
+    padding: 24px 32px 64px !important;
+    background: var(--au-bg);
+}
+.aurora-active .layout-main-section-wrapper {
+    margin-left: 0 !important;
+    min-width: 0;
+}
+.aurora-active .page-container,
+.aurora-active .page-body {
+    background: var(--au-bg) !important;
+}
+
+/* Native Desk Clutter Cleanup */
+.aurora-active .page-head {
+    background: transparent !important;
+    border-bottom: 1px solid var(--au-line) !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 20px !important;
+}
+.aurora-active .page-title h3 {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: var(--au-ink) !important;
+    letter-spacing: -0.02em;
+}
+.aurora-active .sidebar-toggle-btn.navbar-brand,
+.aurora-active #small-search-button {
+    display: none !important;
+}
+
+/* --- EXECUTIVE CARD & COMPONENT STYLES --- */
+
+/* Hero Banner */
+.aurora-hero {
+    background: linear-gradient(135deg, var(--au-surface) 0%, var(--au-surface-card) 100%);
+    border: 1px solid var(--au-line);
+    border-radius: var(--au-radius-lg);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--au-shadow-sm);
+    animation: auroraFadeInUp var(--au-transition-normal);
+}
+.aurora-hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--au-gold-glow) 0%, transparent 70%);
+    pointer-events: none;
+}
+.aurora-hero-tagline {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--au-gold);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.aurora-hero h1, .aurora-hero h2 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--au-ink);
+    margin: 0 0 8px;
+    line-height: 1.25;
+}
+.aurora-hero-desc {
+    font-size: 14.5px;
+    color: var(--au-muted);
+    line-height: 1.6;
+    max-width: 680px;
+    margin: 0 0 20px;
+}
+.aurora-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Buttons */
+.aurora-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: var(--au-radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all var(--au-transition-fast);
+}
+.aurora-btn:active {
+    transform: scale(0.97);
+}
+.aurora-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+.aurora-btn-primary {
+    background: var(--au-gold);
+    color: #111827 !important;
+    border-color: var(--au-gold-dark);
+    box-shadow: 0 2px 8px -1px var(--au-gold-glow);
+}
+.aurora-btn-primary:hover {
+    background: var(--au-gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 var(--au-gold-glow);
+}
+.aurora-btn-secondary {
+    background: var(--au-surface-card);
+    color: var(--au-ink) !important;
+    border-color: var(--au-line);
+}
+.aurora-btn-secondary:hover {
+    background: var(--au-surface-card-hover);
+    border-color: var(--au-line-highlight);
+    color: var(--au-ink) !important;
+}
+
+/* Stat & KPI Cards Grid */
+.aurora-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.aurora-stat-card {
+    background: var(--au-surface);
+    border: 1px solid var(--au-line);
+    border-radius: var(--au-radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--au-shadow-sm);
+    transition: all var(--au-transition-normal);
+    position: relative;
+    overflow: hidden;
+    animation: auroraFadeInUp var(--au-transition-normal);
+}
+.aurora-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--au-gold);
+    box-shadow: var(--au-shadow-md), var(--au-shadow-glow);
+}
+.aurora-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.aurora-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--au-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.aurora-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--au-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+}
+.aurora-stat-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+.aurora-stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--au-ink);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+}
+.aurora-stat-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--au-muted);
+    margin-top: 4px;
+}
+
+/* Section Header */
+.aurora-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--au-line);
+}
+.aurora-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--au-ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+.aurora-section-subtitle {
+    font-size: 13px;
+    color: var(--au-muted);
+    margin: 4px 0 0;
+}
+
+/* Module Grid & Cards */
+.aurora-module-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 16px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.aurora-card {
+    background: var(--au-surface);
+    border: 1px solid var(--au-line);
+    border-radius: var(--au-radius-md);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none !important;
+    box-shadow: var(--au-shadow-sm);
+    transition: all var(--au-transition-normal);
+    position: relative;
+    cursor: pointer;
+    min-height: 160px;
+    animation: auroraFadeInUp var(--au-transition-normal);
+}
+.aurora-card:hover {
+    transform: translateY(-3px);
+    background: var(--au-surface-card-hover);
+    border-color: var(--au-gold);
+    box-shadow: var(--au-shadow-md), var(--au-shadow-glow);
+}
+.aurora-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.aurora-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--au-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--au-gold-bg);
+    color: var(--au-gold);
+    transition: transform var(--au-transition-fast);
+}
+.aurora-card:hover .aurora-card-icon {
+    transform: scale(1.08);
+}
+.aurora-card-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+.aurora-card-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    color: var(--au-ink-secondary);
+    font-variant-numeric: tabular-nums;
+}
+.aurora-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--au-ink);
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.aurora-card-arrow {
+    font-size: 14px;
+    color: var(--au-muted);
+    transition: transform var(--au-transition-fast), color var(--au-transition-fast);
+}
+.aurora-card:hover .aurora-card-arrow {
+    transform: translateX(4px);
+    color: var(--au-gold);
+}
+.aurora-card-desc {
+    font-size: 13px;
+    color: var(--au-muted);
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+.aurora-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--au-line);
+    font-size: 11.5px;
+    color: var(--au-muted);
+}
+
+/* Activity & Timeline Feed */
+.aurora-feed {
+    background: var(--au-surface);
+    border: 1px solid var(--au-line);
+    border-radius: var(--au-radius-md);
+    padding: 16px 20px;
+    box-shadow: var(--au-shadow-sm);
+}
+.aurora-feed-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--au-line);
+    transition: background var(--au-transition-fast);
+}
+.aurora-feed-item:last-child {
+    border-bottom: none;
+}
+.aurora-feed-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.aurora-feed-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--au-gold);
+    flex-shrink: 0;
+}
+.aurora-feed-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--au-ink);
+    text-decoration: none !important;
+}
+.aurora-feed-title:hover {
+    color: var(--au-gold);
+}
+.aurora-feed-time {
+    font-size: 12px;
+    color: var(--au-muted);
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+    .aurora-active .aurora-nav {
+        transform: translateX(-100%);
+    }
+    .aurora-active.aurora-drawer-open .aurora-nav {
+        transform: translateX(0);
+        box-shadow: 0 0 0 100vmax rgba(0,0,0,0.6);
+    }
+    .aurora-active .aurora-global-header {
+        left: 0;
+    }
+    .aurora-active .main-section {
+        margin-left: 0 !important;
+    }
+    .aurora-mobile-close {
+        display: block;
+    }
+    .aurora-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1045;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--au-gold);
+        color: #111827;
+        box-shadow: var(--au-shadow-lg);
+        border: none;
+        cursor: pointer;
+    }
+}
+
+/* Strict SVG Icon normalization */
+.aurora-active svg,
+.aurora-hero svg,
+.aurora-card svg,
+.aurora-stat-card svg,
+.aurora-stat-icon svg,
+.aurora-card-icon svg,
+.aurora-btn svg,
+.aurora-nav svg,
+.aurora-header-btn svg {
+    display: inline-block;
+    vertical-align: middle;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+.aurora-stat-icon svg,
+.aurora-card-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+.aurora-hero-tagline svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+.aurora-nav a svg {
+    width: 17px !important;
+    height: 17px !important;
+}
+
+/* Modernized .aintrix-registry-actions and .aurora-module styling */
+.aurora-active .aintrix-registry-actions {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 16px !important;
+    background: var(--au-surface) !important;
+    border: 1px solid var(--au-line) !important;
+    border-radius: var(--au-radius-md) !important;
+    padding: 20px !important;
+    margin-bottom: 24px !important;
+    box-shadow: var(--au-shadow-sm) !important;
+}
+
+.aurora-active .aintrix-registry-actions button.btn-default,
+.aurora-active .aintrix-registry-actions button.btn,
+.aurora-active .aintrix-registry-actions a.btn-default {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px 18px !important;
+    background: var(--au-surface-card) !important;
+    border: 1px solid var(--au-line) !important;
+    border-radius: var(--au-radius-sm) !important;
+    color: var(--au-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: all var(--au-transition-fast) !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+    min-height: 48px !important;
+    white-space: normal !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.aurora-active .aintrix-registry-actions button.btn-default:hover,
+.aurora-active .aintrix-registry-actions a.btn-default:hover {
+    background: var(--au-surface-hover) !important;
+    border-color: var(--au-gold) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--au-shadow-md) !important;
+    color: var(--au-ink) !important;
+}
+
+/* Screen reader only utility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Status Pill */
+.aurora-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    color: var(--au-ink-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    box-shadow: var(--au-shadow-sm);
+}
+
+/* Action Rows & Action Cards */
+.aurora-action-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+}
+.aurora-action-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--au-radius-sm);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    color: var(--au-ink) !important;
+    text-decoration: none !important;
+    transition: all var(--au-transition-fast);
+}
+.aurora-action-card:hover {
+    background: var(--au-surface-hover);
+    border-color: var(--au-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--au-shadow-md);
+}
+.aurora-action-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--au-gold);
+    color: #111827;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.aurora-action-info {
+    flex: 1;
+    min-width: 0;
+}
+.aurora-action-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--au-ink);
+}
+.aurora-action-sub {
+    font-size: 11.5px;
+    color: var(--au-muted);
+}
+.aurora-action-arrow {
+    color: var(--au-muted);
+    transition: transform var(--au-transition-fast);
+}
+.aurora-action-card:hover .aurora-action-arrow {
+    transform: translateX(4px);
+    color: var(--au-gold);
+}
+
+/* Recent Activity List */
+.aurora-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+.aurora-recent-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--au-radius-sm);
+    background: var(--au-surface-card);
+    border: 1px solid var(--au-line);
+    font-size: 13px;
+}
+.aurora-doctype-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--au-radius-full);
+    background: var(--au-surface-hover);
+    color: var(--au-gold);
+    border: 1px solid var(--au-line);
+}
+.aurora-recent-link {
+    color: var(--au-ink) !important;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.aurora-recent-time {
+    color: var(--au-muted);
+    font-size: 12px;
+}
+.aurora-overview-tag {
+    font-size: 12.5px;
+    color: var(--au-muted);
+    margin-top: 8px;
+}
+.aurora-success-note {
+    color: var(--au-success);
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+/* ==========================================================================
+   EXECUTIVE FORM CONTROLS & TEXT BOX ANIMATIONS
+   Modern Input Fields, Glowing Focus Rings, Autocomplete & Modals
+   ========================================================================== */
+
+/* Page Form Container */
+body.aurora-active .page-form.row,
+body.aurora-active .page-form {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+    gap: 16px !important;
+    padding: 16px 22px !important;
+    margin: 0 0 24px 0 !important;
+    background: var(--au-surface) !important;
+    border: 1px solid var(--au-line) !important;
+    border-radius: var(--au-radius-md) !important;
+    box-shadow: var(--au-shadow-sm) !important;
+    transition: border-color var(--au-transition-normal), box-shadow var(--au-transition-normal) !important;
+    animation: auroraFadeInUp 250ms ease-out !important;
+}
+
+body.aurora-active .page-form:focus-within {
+    border-color: var(--au-line-highlight) !important;
+    box-shadow: var(--au-shadow-md), 0 0 15px rgba(216, 150, 93, 0.1) !important;
+}
+
+/* Individual Form Control Group */
+body.aurora-active .page-form .form-group.frappe-control,
+body.aurora-active .frappe-control {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 1 1 200px !important;
+    min-width: 180px !important;
+    max-width: 320px !important;
+    position: relative !important;
+}
+
+/* Form Control Labels */
+body.aurora-active .page-form .control-label,
+body.aurora-active .frappe-control .control-label,
+body.aurora-active .form-group label {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: var(--au-muted) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .frappe-control:focus-within .control-label,
+body.aurora-active .form-group:focus-within label {
+    color: var(--au-gold) !important;
+    transform: translateX(2px) !important;
+}
+
+/* Text Boxes, Link Fields, Selects, and Textareas */
+body.aurora-active .form-control,
+body.aurora-active input.input-with-feedback,
+body.aurora-active select.form-control,
+body.aurora-active textarea.form-control,
+body.aurora-active input[type="text"],
+body.aurora-active input[type="search"],
+body.aurora-active input[type="password"],
+body.aurora-active input[type="number"],
+body.aurora-active .link-field input {
+    height: 42px !important;
+    min-height: 42px !important;
+    line-height: 40px !important;
+    padding: 0 16px !important;
+    background: var(--au-surface-card) !important;
+    border: 1.5px solid var(--au-line) !important;
+    border-radius: var(--au-radius-sm) !important;
+    color: var(--au-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    font-family: var(--au-font-sans) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+    outline: none !important;
+    transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                background 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active textarea.form-control {
+    height: auto !important;
+    min-height: 84px !important;
+    line-height: 1.5 !important;
+    padding: 10px 16px !important;
+}
+
+/* Placeholders */
+body.aurora-active .form-control::placeholder,
+body.aurora-active input::placeholder,
+body.aurora-active textarea::placeholder {
+    color: var(--au-muted) !important;
+    opacity: 0.75 !important;
+    font-size: 13px !important;
+    transition: opacity 150ms ease !important;
+}
+
+body.aurora-active .form-control:focus::placeholder {
+    opacity: 0.35 !important;
+}
+
+/* Hover Animation on Inputs & Text Boxes */
+body.aurora-active .form-control:hover,
+body.aurora-active input.input-with-feedback:hover,
+body.aurora-active select.form-control:hover,
+body.aurora-active textarea.form-control:hover,
+body.aurora-active input[type="text"]:hover,
+body.aurora-active input[type="search"]:hover,
+body.aurora-active .link-field input:hover {
+    border-color: rgba(216, 150, 93, 0.6) !important;
+    background: var(--au-surface-card-hover) !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(216, 150, 93, 0.2) !important;
+    transform: translateY(-1.5px) !important;
+}
+
+/* Focus / Selected Box Animation with Golden Glow */
+body.aurora-active .form-control:focus,
+body.aurora-active input.input-with-feedback:focus,
+body.aurora-active select.form-control:focus,
+body.aurora-active textarea.form-control:focus,
+body.aurora-active input[type="text"]:focus,
+body.aurora-active input[type="search"]:focus,
+body.aurora-active .link-field input:focus,
+body.aurora-active .input-focused {
+    border-color: var(--au-gold) !important;
+    background: var(--au-surface) !important;
+    color: var(--au-ink) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(216, 150, 93, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    transform: translateY(-2px) !important;
+    animation: auroraInputFocusGlow 2.5s infinite ease-in-out !important;
+}
+
+/* Link Field Trigger & Search Action Icons */
+body.aurora-active .link-field .btn-open-link,
+body.aurora-active .link-field .link-btn,
+body.aurora-active .control-input .link-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 10px !important;
+    color: var(--au-muted) !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .link-field:hover .link-btn,
+body.aurora-active .link-field:hover .btn-open-link {
+    color: var(--au-gold) !important;
+    transform: translateY(-50%) scale(1.15) !important;
+}
+
+/* Awesomplete Autocomplete Dropdown */
+body.aurora-active .awesomplete > ul {
+    background: var(--au-surface) !important;
+    border: 1px solid var(--au-gold) !important;
+    border-radius: var(--au-radius-md) !important;
+    box-shadow: var(--au-shadow-lg), 0 0 25px rgba(216, 150, 93, 0.25) !important;
+    padding: 6px !important;
+    margin-top: 6px !important;
+    z-index: 1060 !important;
+    animation: auroraDropdownFade 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .awesomplete > ul > li {
+    color: var(--au-ink) !important;
+    padding: 8px 12px !important;
+    border-radius: var(--au-radius-sm) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .awesomplete > ul > li:hover,
+body.aurora-active .awesomplete > ul > li[aria-selected="true"] {
+    background: var(--au-gold-bg) !important;
+    color: var(--au-gold) !important;
+    font-weight: 600 !important;
+    transform: translateX(4px) !important;
+}
+
+/* Flatpickr Date Picker Calendar Styling */
+.aurora-active .flatpickr-calendar,
+body.aurora-active .flatpickr-calendar {
+    background: var(--au-surface) !important;
+    border: 1px solid var(--au-gold) !important;
+    border-radius: var(--au-radius-md) !important;
+    box-shadow: var(--au-shadow-lg), 0 0 25px rgba(216, 150, 93, 0.25) !important;
+    color: var(--au-ink) !important;
+    padding: 8px !important;
+}
+
+body.aurora-active .flatpickr-day {
+    color: var(--au-ink) !important;
+    border-radius: var(--au-radius-sm) !important;
+    transition: all 150ms ease !important;
+}
+
+body.aurora-active .flatpickr-day:hover {
+    background: var(--au-gold-bg) !important;
+    color: var(--au-gold) !important;
+    border-color: var(--au-gold) !important;
+}
+
+body.aurora-active .flatpickr-day.selected {
+    background: var(--au-gold) !important;
+    color: #111827 !important;
+    font-weight: 700 !important;
+}
+
+/* Page Action & Inner Buttons */
+body.aurora-active .page-actions .btn,
+body.aurora-active .page-actions .btn-default,
+body.aurora-active .inner-group-button {
+    height: 38px !important;
+    padding: 0 16px !important;
+    background: var(--au-surface-card) !important;
+    border: 1px solid var(--au-line) !important;
+    border-radius: var(--au-radius-sm) !important;
+    color: var(--au-ink) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .page-actions .btn:hover,
+body.aurora-active .page-actions .btn-default:hover,
+body.aurora-active .inner-group-button:hover {
+    background: var(--au-surface-card-hover) !important;
+    border-color: var(--au-gold) !important;
+    color: var(--au-gold) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(216, 150, 93, 0.2) !important;
+}
+
+body.aurora-active .page-actions .btn:active,
+body.aurora-active .page-actions .btn-default:active,
+body.aurora-active .inner-group-button:active {
+    transform: scale(0.97) !important;
+}
+
+body.aurora-active .page-actions .btn-primary,
+body.aurora-active .primary-action {
+    height: 38px !important;
+    padding: 0 18px !important;
+    background: var(--au-gold) !important;
+    border: 1px solid var(--au-gold-dark) !important;
+    border-radius: var(--au-radius-sm) !important;
+    color: #111827 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px -1px var(--au-gold-glow) !important;
+    cursor: pointer !important;
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+body.aurora-active .page-actions .btn-primary:hover,
+body.aurora-active .primary-action:hover {
+    background: var(--au-gold-light) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 4px 14px 0 var(--au-gold-glow) !important;
+}
+
+/* Primary Button Shimmer Highlight */
+body.aurora-active .aurora-btn-primary::after,
+body.aurora-active .page-actions .btn-primary::after,
+body.aurora-active .primary-action::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -50% !important;
+    left: -80% !important;
+    width: 50% !important;
+    height: 200% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent) !important;
+    transform: rotate(25deg) !important;
+    transition: left 600ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+    pointer-events: none !important;
+}
+
+body.aurora-active .aurora-btn-primary:hover::after,
+body.aurora-active .page-actions .btn-primary:hover::after,
+body.aurora-active .primary-action:hover::after {
+    left: 130% !important;
+}
+
+/* Modals & Dialogs */
+body.aurora-active .modal-dialog .modal-content {
+    background: var(--au-surface) !important;
+    border: 1px solid var(--au-line-highlight) !important;
+    border-radius: var(--au-radius-lg) !important;
+    box-shadow: var(--au-shadow-lg), 0 0 35px rgba(0, 0, 0, 0.6) !important;
+    color: var(--au-ink) !important;
+    animation: auroraCardPop 250ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.aurora-active .modal-header {
+    border-bottom: 1px solid var(--au-line) !important;
+    padding: 18px 24px !important;
+}
+
+body.aurora-active .modal-title {
+    color: var(--au-ink) !important;
+    font-weight: 700 !important;
+    font-size: 17px !important;
+    letter-spacing: -0.01em !important;
+}
+
+body.aurora-active .modal-body {
+    padding: 24px !important;
+    color: var(--au-ink-secondary) !important;
+}
+
+body.aurora-active .modal-footer {
+    border-top: 1px solid var(--au-line) !important;
+    padding: 16px 24px !important;
+}
+
+/* Staggered Card Entrance Animations */
+.aurora-stat-card {
+    animation: auroraCardPop 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+.aurora-stats-grid .aurora-stat-card:nth-child(1) { animation-delay: 40ms !important; }
+.aurora-stats-grid .aurora-stat-card:nth-child(2) { animation-delay: 80ms !important; }
+.aurora-stats-grid .aurora-stat-card:nth-child(3) { animation-delay: 120ms !important; }
+.aurora-stats-grid .aurora-stat-card:nth-child(4) { animation-delay: 160ms !important; }
+
+.aurora-card {
+    animation: auroraCardPop 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+.aurora-module-grid .aurora-card:nth-child(1) { animation-delay: 40ms !important; }
+.aurora-module-grid .aurora-card:nth-child(2) { animation-delay: 80ms !important; }
+.aurora-module-grid .aurora-card:nth-child(3) { animation-delay: 120ms !important; }
+.aurora-module-grid .aurora-card:nth-child(4) { animation-delay: 160ms !important; }
+.aurora-module-grid .aurora-card:nth-child(5) { animation-delay: 200ms !important; }
+.aurora-module-grid .aurora-card:nth-child(6) { animation-delay: 240ms !important; }
+.aurora-module-grid .aurora-card:nth-child(7) { animation-delay: 280ms !important; }
+.aurora-module-grid .aurora-card:nth-child(8) { animation-delay: 320ms !important; }
+
+.aurora-action-card {
+    animation: auroraCardPop 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+.aurora-action-row .aurora-action-card:nth-child(1) { animation-delay: 50ms !important; }
+.aurora-action-row .aurora-action-card:nth-child(2) { animation-delay: 100ms !important; }
+.aurora-action-row .aurora-action-card:nth-child(3) { animation-delay: 150ms !important; }
+.aurora-action-row .aurora-action-card:nth-child(4) { animation-delay: 200ms !important; }
+
+body.aurora-active .aintrix-registry-actions button.btn-default,
+body.aurora-active .aintrix-registry-actions button.btn,
+body.aurora-active .aintrix-registry-actions a.btn-default {
+    animation: auroraCardPop 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+body.aurora-active .aintrix-registry-actions button:nth-child(1) { animation-delay: 40ms !important; }
+body.aurora-active .aintrix-registry-actions button:nth-child(2) { animation-delay: 80ms !important; }
+body.aurora-active .aintrix-registry-actions button:nth-child(3) { animation-delay: 120ms !important; }
+body.aurora-active .aintrix-registry-actions button:nth-child(4) { animation-delay: 160ms !important; }
+body.aurora-active .aintrix-registry-actions button:nth-child(5) { animation-delay: 200ms !important; }
+body.aurora-active .aintrix-registry-actions button:nth-child(6) { animation-delay: 240ms !important; }
+

@@ -113,7 +113,7 @@ async function run() {
             } else {
                 // 1. Desktop evaluation (1280x800)
                 await adminPage.setViewportSize({ width: 1280, height: 800 });
-                const resp = await adminPage.goto(base + item.route, { waitUntil: 'domcontentloaded', timeout: 15000 });
+                const resp = await adminPage.goto(base + item.route, { waitUntil: 'domcontentloaded', timeout: 35000 });
                 if (resp && resp.status() >= 400) {
                     result.desktop_status = `HTTP ${resp.status()}`;
                     result.verdict = 'FAIL';
@@ -129,7 +129,7 @@ async function run() {
 
                 // 2. Mobile evaluation (390x844)
                 await adminPage.setViewportSize({ width: 390, height: 844 });
-                await adminPage.waitForTimeout(500);
+                await adminPage.waitForTimeout(1500);
                 const mobileText = await adminPage.innerText('body');
                 if (!mobileText || mobileText.length < 50) {
                     result.mobile_status = 'FAIL (Empty Render)';

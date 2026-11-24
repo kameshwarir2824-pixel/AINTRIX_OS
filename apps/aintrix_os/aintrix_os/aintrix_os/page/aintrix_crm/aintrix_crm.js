@@ -1,11 +1,46 @@
 frappe.pages['aintrix-crm'].on_page_load = wrapper => {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __('CRM Pipeline'), single_column: true });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive CRM Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.crm || '') + '<span>' + __('COMMERCIAL DEAL VELOCITY & PIPELINE') + '</span>';
+
+    const heroTitle = el('h1', 'Commercial CRM Pipeline');
+    const heroDesc = el('p', 'Manage enterprise leads, inspect 9-stage opportunity velocity, track weighted revenue estimates, and steer sales follow-ups.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnProc = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnProc.href = '/desk/aintrix-procurement';
+    btnProc.innerHTML = (icons.procurement || '') + '<span>' + __('Procurement') + '</span>';
+
+    const btnKpi = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnKpi.href = '/desk/aintrix-kpi-portfolio';
+    btnKpi.innerHTML = (icons.kpi || '') + '<span>' + __('KPI Portfolio') + '</span>';
+
+    heroActions.append(btnCmd, btnProc, btnKpi);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const results = document.createElement('section');
     results.className = 'aintrix-registry-actions';
     results.setAttribute('aria-label', __('Opportunities'));
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
-    const {el} = window.aintrixAurora;
+    status.className = 'aurora-status-pill';
     results.classList.add('aurora-crm');
     const description=el('p','Manage leads, review opportunities and keep follow-ups moving. Isolated development uses synthetic records.','aurora-description');
     page.main.append(description, status, results);

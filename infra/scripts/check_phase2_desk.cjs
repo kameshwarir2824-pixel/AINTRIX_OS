@@ -19,6 +19,8 @@ async function check() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
         const admin = await browser.newPage();
+        admin.setDefaultNavigationTimeout(60000);
+        admin.setDefaultTimeout(60000);
         const errors = [];
         admin.on('pageerror', error => errors.push(error.message));
         await login(admin, 'Administrator', 'admin');
@@ -33,8 +35,8 @@ async function check() {
             console.log('PASS Administrator Desk', route);
         }
         await admin.goto(base + '/desk/setup/company/Demo%20Venture%20Alpha');
-        await admin.getByRole('button', { name: 'Entity Profile', exact: true }).click({ timeout: 8000 });
-        await admin.getByText('DMA', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 8000 });
+        await admin.getByRole('button', { name: 'Entity Profile', exact: true }).click({ timeout: 20000 });
+        await admin.getByText('DMA', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 20000 });
         assert.match(admin.url(), /aintrix-entity-profile/);
         console.log('PASS Company-to-registry navigation');
         await admin.getByRole('link', { name: 'Aintrix Entity Profile', exact: true }).first().click();

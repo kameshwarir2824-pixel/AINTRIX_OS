@@ -4,9 +4,53 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
         title: __('Synthetic Budget & Cash Inspection'),
         single_column: true
     });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive Budget Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.budget || '') + '<span>' + __('SCENARIO MODELING & TREASURY RUNWAY') + '</span>';
+
+    const heroTitle = el('h1', 'Budget & Runway Inspection');
+    const heroDesc = el('p', 'Inspect synthetic cash flow projections, calculate runway exhaustion horizons, compare scenario versions, and analyze variance against native expense entries.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnAcc = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnAcc.href = '/desk/aintrix-accounting';
+    btnAcc.innerHTML = (icons.accounting || '') + '<span>' + __('Accounting Lab') + '</span>';
+
+    const btnFunding = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnFunding.href = '/desk/aintrix-funding-request';
+    btnFunding.innerHTML = (icons.funding || '') + '<span>' + __('Funding Governance') + '</span>';
+
+    heroActions.append(btnCmd, btnAcc, btnFunding);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
+    status.className = 'aurora-status-pill';
     status.textContent = __('Select a Company and reporting dates.');
+
+    const secHeader = el('div', null, 'aurora-section-header');
+    secHeader.append(
+        el('h3', 'Cash Projections & Version Comparisons', 'aurora-section-title'),
+        el('p', 'Multi-period roll-forwards, category breakdowns, and assumption change tracking.', 'aurora-section-subtitle')
+    );
+    page.main.append(secHeader);
+
     const results = document.createElement('section');
     results.className = 'aintrix-registry-actions';
     results.setAttribute('aria-label', __('Budget and cash projections'));
@@ -63,12 +107,12 @@ frappe.pages['aintrix-budget-inspection'].on_page_load = wrapper => {
 
             for (const row of message) {
                 const card = document.createElement('article');
-                card.className = 'aintrix-card';
-                card.style.border = '1px solid var(--border-light, #d1c9bf)';
-                card.style.borderRadius = '6px';
-                card.style.padding = '12px';
-                card.style.marginBottom = '12px';
-                card.style.background = 'var(--color-surface, #f4eee5)';
+                card.className = 'aintrix-card aurora-card';
+                card.style.border = '1px solid var(--au-line)';
+                card.style.borderRadius = 'var(--au-radius-md)';
+                card.style.padding = '18px 20px';
+                card.style.marginBottom = '16px';
+                card.style.background = 'var(--au-surface-card)';
 
                 const header = document.createElement('div');
                 header.style.display = 'flex';

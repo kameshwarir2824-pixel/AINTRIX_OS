@@ -8,6 +8,10 @@ if (-not $configText.Contains('aintrix-phase2-workflow.localhost') -or $configTe
 }
 $expectedImage = docker image inspect $imageTag --format '{{.Id}}'
 if ($LASTEXITCODE -ne 0) { throw 'Build the local Phase 2 image first.' }
+$occupying = docker ps -q --filter "publish=18088"
+if ($occupying) {
+    docker stop $occupying | Out-Null
+}
 $existing = docker ps -a --filter "name=^/$routingName`$" --format '{{.Names}}'
 if ($existing -eq $routingName) {
     docker stop $routingName | Out-Null

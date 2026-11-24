@@ -1,8 +1,52 @@
 frappe.pages['aintrix-kpi-portfolio'].on_page_load = wrapper => {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Synthetic KPI Portfolio'), single_column: true });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive KPI Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.kpi || '') + '<span>' + __('STRATEGIC OBJECTIVES & ATOMIC MEASURES') + '</span>';
+
+    const heroTitle = el('h1', 'Strategy & KPI Portfolio');
+    const heroDesc = el('p', 'Inspect corporate strategic milestones, measure target performance against recorded actuals, and compare multi-period variances.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnOps = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnOps.href = '/desk/aintrix-operations';
+    btnOps.innerHTML = (icons.operations || '') + '<span>' + __('Operations') + '</span>';
+
+    const btnCrm = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCrm.href = '/desk/aintrix-crm';
+    btnCrm.innerHTML = (icons.crm || '') + '<span>' + __('CRM Pipeline') + '</span>';
+
+    heroActions.append(btnCmd, btnOps, btnCrm);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
+    status.className = 'aurora-status-pill';
     status.textContent = __('Select a Company and reporting dates.');
+
+    const secHeader = el('div', null, 'aurora-section-header');
+    secHeader.append(
+        el('h3', 'Period Target Comparisons & Goals', 'aurora-section-title'),
+        el('p', 'Historical snapshot deltas, direction targets, and measurement breakdown.', 'aurora-section-subtitle')
+    );
+    page.main.append(secHeader);
+
     const results = document.createElement('section');
     results.className = 'aintrix-registry-actions';
     results.setAttribute('aria-label', __('Goal comparisons'));

@@ -1,8 +1,67 @@
 frappe.pages['aintrix-organization'].on_page_load = wrapper => {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Synthetic Organization'), single_column: true });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive Organization Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.organization || '') + '<span>' + __('CORPORATE STRUCTURE & CAPACITY') + '</span>';
+
+    const heroTitle = el('h1', 'Entity & Organization Hub');
+    const heroDesc = el('p', 'Inspect corporate hierarchy, statutory entity taxonomy, departments, headcount capacity, and project resource allocation.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+
+    const btnNewCompany = el('button', null, 'aurora-btn aurora-btn-primary');
+    btnNewCompany.type = 'button';
+    btnNewCompany.innerHTML = (icons.plus || '+') + '<span>' + __('New Company') + '</span>';
+    btnNewCompany.onclick = () => frappe.new_doc('Company');
+
+    const btnNewProfile = el('button', null, 'aurora-btn aurora-btn-secondary');
+    btnNewProfile.type = 'button';
+    btnNewProfile.innerHTML = (icons.plus || '+') + '<span>' + __('New Entity Profile') + '</span>';
+    btnNewProfile.onclick = () => frappe.new_doc('Aintrix Entity Profile');
+
+    const btnTree = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnTree.href = '/desk/company/view/tree';
+    btnTree.innerHTML = (icons.organization || '') + '<span>' + __('Company Tree') + '</span>';
+
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnAccess = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnAccess.href = '/desk/aintrix-access-review';
+    btnAccess.innerHTML = (icons.access || '') + '<span>' + __('Access Review') + '</span>';
+
+    const btnOps = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnOps.href = '/desk/aintrix-operations';
+    btnOps.innerHTML = (icons.operations || '') + '<span>' + __('Operations') + '</span>';
+
+    heroActions.append(btnNewCompany, btnNewProfile, btnTree, btnCmd, btnAccess, btnOps);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
+    status.className = 'aurora-status-pill';
     status.textContent = __('Select a Company.');
+
+    const secHeader = el('div', null, 'aurora-section-header');
+    secHeader.append(
+        el('h3', 'Directory & Resource Allocation', 'aurora-section-title'),
+        el('p', 'Headcount, project capacity pools, and utilization window evidence.', 'aurora-section-subtitle')
+    );
+    page.main.append(secHeader);
+
     const results = document.createElement('section');
     results.className = 'aintrix-registry-actions';
     results.setAttribute('aria-label', __('Organization and project capacity'));

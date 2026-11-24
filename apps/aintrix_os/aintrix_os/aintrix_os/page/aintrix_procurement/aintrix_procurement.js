@@ -1,8 +1,52 @@
 frappe.pages['aintrix-procurement'].on_page_load = wrapper => {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __('Draft Procurement Comparison'), single_column: true });
+
+    const aurora = window.aintrixAurora || {};
+    const el = aurora.el || ((t, text, c) => {
+        const n = document.createElement(t);
+        if (text) n.textContent = __(text);
+        if (c) n.className = c;
+        return n;
+    });
+    const icons = aurora.icons || {};
+
+    // Executive Procurement Hero
+    const hero = el('section', null, 'aurora-hero');
+    const heroTag = el('div', null, 'aurora-hero-tagline');
+    heroTag.innerHTML = (icons.procurement || '') + '<span>' + __('SUPPLIER QUOTATIONS & SOURCING') + '</span>';
+
+    const heroTitle = el('h1', 'Procurement Comparison & Governance');
+    const heroDesc = el('p', 'Inspect supplier quotation variances, missing RFQ responses, unquoted inventory items, and audit vendor qualification history.', 'aurora-hero-desc');
+
+    const heroActions = el('div', null, 'aurora-hero-actions');
+    const btnCmd = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnCmd.href = '/desk/aintrix-command';
+    btnCmd.innerHTML = (icons.command || '') + '<span>' + __('Command Centre') + '</span>';
+
+    const btnAcc = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnAcc.href = '/desk/aintrix-accounting';
+    btnAcc.innerHTML = (icons.accounting || '') + '<span>' + __('Accounting Lab') + '</span>';
+
+    const btnBudget = el('a', null, 'aurora-btn aurora-btn-secondary');
+    btnBudget.href = '/desk/aintrix-budget-inspection';
+    btnBudget.innerHTML = (icons.budget || '') + '<span>' + __('Budget & Runway') + '</span>';
+
+    heroActions.append(btnCmd, btnAcc, btnBudget);
+    hero.append(heroTag, heroTitle, heroDesc, heroActions);
+    page.main.append(hero);
+
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
+    status.className = 'aurora-status-pill';
     status.textContent = __('Select a Company and a draft Purchase request.');
+
+    const secHeader = el('div', null, 'aurora-section-header');
+    secHeader.append(
+        el('h3', 'Supplier Quotations & Comparative Analysis', 'aurora-section-title'),
+        el('p', 'Material request line comparisons, currency conversions, and vendor audit trails.', 'aurora-section-subtitle')
+    );
+    page.main.append(secHeader);
+
     const section = document.createElement('section');
     section.className = 'aintrix-registry-actions';
     section.setAttribute('aria-label', __('Draft quote lines'));
