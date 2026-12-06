@@ -13,12 +13,10 @@ Verifies:
 - EXEC-12-008: Approval-ready integration interfaces for signing and execution.
 """
 
-from hashlib import sha256
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, getdate, today
+from frappe.utils import add_days, today
 
 from aintrix_os.agreement_lifecycle import (
     export_agreements_report,

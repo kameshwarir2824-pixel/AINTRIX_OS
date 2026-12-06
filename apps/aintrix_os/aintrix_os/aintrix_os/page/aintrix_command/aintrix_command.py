@@ -170,13 +170,3 @@ def get_cash_runway(company=None, scope="Company"):
 
 
 # Re-export Command Centre master APIs from command_centre.py
-from aintrix_os.command_centre import (
-    get_command_centre,
-    get_financial_snapshot,
-    get_venture_performance,
-    get_risk_radar,
-    get_attention_inbox,
-    get_composite_health_score,
-    export_command_centre,
-    get_default_home_page,
-)

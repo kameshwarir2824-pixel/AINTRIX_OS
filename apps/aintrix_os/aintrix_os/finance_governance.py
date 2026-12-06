@@ -10,40 +10,31 @@ Implements all 108 Phase 5 requirements across:
 """
 
 import csv
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import hashlib
 import io
 import json
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, getdate, now, now_datetime, today
+from frappe.utils import add_days, flt, getdate, now, today
 
 from aintrix_os.authority_governance import is_group_authority
 from aintrix_os.command_centre import (
-    LAB_SITE,
-    VALIDATION_STATES,
     build_hero_figure,
     build_provenance_badge,
     resolve_company_scope,
     sanitize_csv_cell,
 )
-from aintrix_os.financial_duplicates import find_candidates
 from aintrix_os.financial_import import (
-    HEADERS as IMPORT_HEADERS,
-    MAX_BYTES as IMPORT_MAX_BYTES,
-    MAX_ROWS as IMPORT_MAX_ROWS,
-    VALIDATOR_VERSION,
     TRANSACTION_STAGE_KEY_PREFIX,
     compare_ledger,
     get_history,
     preview as preview_import,
-    stage as stage_import,
 )
 from aintrix_os.lab_reporting import company_scope, reporting_dates
-from aintrix_os.ledger_reconciliation import inspect_rows
 
 # Approved Transaction Categories (SRS §7.3, SRS-CLAUSE-0179-A01)
 APPROVED_TRANSACTION_CATEGORIES = {

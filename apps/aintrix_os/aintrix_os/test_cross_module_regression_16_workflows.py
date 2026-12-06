@@ -6,25 +6,21 @@ Validates all 16 canonical business workflows across AINTRIX OS modules.
 import time
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import nowdate, add_days, getdate, today
+from frappe.utils import nowdate, add_days, today
 
 # Module imports
 from aintrix_os.authority_governance import (
     get_group_authority_overview,
-    validate_cross_venture_access,
-    can_venture_ceo_perform,
 )
 from aintrix_os.agreement_lifecycle import (
     record_legal_counsel_review,
     get_agreement_review_report,
-    prepare_agreement_for_signing,
     record_agreement_obligation,
 )
 from aintrix_os.counterparty_portal import (
     create_counterparty_invitation,
     submit_counterparty_signature,
     get_counterparty_portal_session,
-    get_counterparty_execution_receipt,
 )
 from aintrix_os.funding_governance import (
     create_funding_request,
@@ -34,12 +30,10 @@ from aintrix_os.funding_governance import (
     simulate_treasury_transfer,
 )
 from aintrix_os.financial_import import (
-    preview as preview_financial_import,
     get_history as get_financial_import_history,
 )
 from aintrix_os.finance_governance import (
     get_company_financial_dashboard,
-    get_trial_balance_reconciliation,
 )
 from aintrix_os.strategy_governance import (
     create_strategic_goal,
@@ -52,7 +46,6 @@ from aintrix_os.operations_governance import (
     record_operations_issue,
     assign_mitigation,
     resolve_operations_issue,
-    get_operations_dashboard,
 )
 from aintrix_os.commercial_governance import (
     create_commercial_lead,
@@ -72,7 +65,6 @@ from aintrix_os.enterprise_governance import (
     approve_resource_allocation,
     record_meeting_action,
     record_meeting_decision,
-    get_enterprise_dashboard,
 )
 from aintrix_os.command_centre import get_command_centre
 from aintrix_os.ai_governance import (

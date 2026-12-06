@@ -23,7 +23,6 @@ from frappe.tests import IntegrationTestCase
 from aintrix_os.command_centre import (
     HEALTH_SCORE_WEIGHTS,
     build_hero_figure,
-    build_provenance_badge,
     export_command_centre,
     get_attention_inbox,
     get_command_centre,

@@ -5,7 +5,6 @@ from frappe.tests import IntegrationTestCase
 from aintrix_os.registry_files import require_private_registry_file
 from aintrix_os.aintrix_os.doctype.aintrix_agreement.aintrix_agreement import (
     VALID_RETENTION_CLASSIFICATIONS,
-    STANDARD_DOCUMENT_CATEGORIES,
     STANDARD_AGREEMENT_TYPES,
     get_agreement_download_history,
 )

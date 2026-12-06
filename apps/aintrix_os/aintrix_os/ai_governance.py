@@ -25,16 +25,12 @@ STRICT AI PROHIBITION INVARIANTS (The system must NOT automatically):
 - SRS-CLAUSE-0535-A01: AI must NOT override permissions.
 """
 
-from datetime import datetime
-from decimal import Decimal
-from hashlib import sha256
 import json
-import re
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, Optional
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, getdate, now, today
+from frappe.utils import add_days, flt, now, today
 
 from aintrix_os.lab_reporting import company_scope
 

@@ -21,12 +21,10 @@ Verifies:
   - EXEC-12-027: Security-negative authorization tests (403 for restricted/guest).
 """
 
-import json
 import frappe
 from frappe.tests import IntegrationTestCase
 
 from aintrix_os.funding_governance import (
-    VALID_FUNDING_CLASSIFICATIONS,
     cancel_funding_request,
     create_funding_request,
     evaluate_funding_approval,

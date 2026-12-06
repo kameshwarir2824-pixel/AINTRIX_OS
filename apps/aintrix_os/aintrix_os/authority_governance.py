@@ -12,7 +12,6 @@ Implements and enforces:
 
 import hashlib
 import json
-import re
 
 import frappe
 from frappe import _

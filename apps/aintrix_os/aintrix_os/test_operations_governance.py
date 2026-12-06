@@ -8,20 +8,16 @@ Validates all 81 Phase 12 requirements across:
 - Negative authorization: Guest & restricted user denial
 """
 
-from decimal import Decimal
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, flt, today
+from frappe.utils import add_days, today
 
 from aintrix_os.lab_reporting import environment_identity
 from aintrix_os.operations_governance import (
     ESCALATION_LEVELS,
     INITIAL_PORTFOLIO_PRODUCTS,
     ISSUE_KINDS,
-    PRODUCT_STATUSES,
-    TASK_PRIORITIES,
     TASK_STATES,
     assign_mitigation,
     create_task,

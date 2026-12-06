@@ -3,7 +3,6 @@
 import json
 import frappe
 from frappe.tests import IntegrationTestCase
-from aintrix_os.lab_commercial import SITE
 from aintrix_os.lab_reporting import environment_identity
 
 

@@ -14,8 +14,6 @@ from frappe.tests import IntegrationTestCase
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Item", "Brand", "Department", "Project"]
 
 from aintrix_os.entity_taxonomy import (
-    INITIAL_VENTURE_ENTITIES,
-    STRUCTURAL_TAXONOMY_TIERS,
     assert_not_separate_company,
     export_entity_taxonomy,
     get_entity_taxonomy,

@@ -19,16 +19,13 @@ Validates all 41 Phase 8 Category C requirements across V2 Page 33:
 - V2-P33-B23-A02 to A04: Stamping, registration or legal review; external fees/requirements.
 """
 
-from hashlib import sha256
-import json
 import time
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, add_to_date, now_datetime, today
+from frappe.utils import add_days, today
 
 from aintrix_os.counterparty_portal import (
-    PORTAL_SAFETY_NOTICE,
     create_counterparty_invitation,
     download_counterparty_document,
     get_counterparty_execution_receipt,
@@ -37,7 +34,6 @@ from aintrix_os.counterparty_portal import (
     submit_counterparty_signature,
 )
 from aintrix_os.lab_reporting import environment_identity
-from aintrix_os.signing_governance import initiate_signing_sequence
 
 
 MINIMAL_VALID_PDF = (

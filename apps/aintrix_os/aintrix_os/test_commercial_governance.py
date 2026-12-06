@@ -7,19 +7,15 @@ Validates all 81 Phase 13 requirements across:
 - Negative authorization: Guest & restricted user denial
 """
 
-from decimal import Decimal
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, flt, today
+from frappe.utils import add_days, today
 
 from aintrix_os.commercial_governance import (
     SALES_FUNNEL_STAGES,
-    SUPPLIER_STATUSES,
     compare_draft_quotations,
     create_commercial_lead,
-    export_commercial_dashboard,
     get_commercial_dashboard,
     get_commercial_revenue_breakdown,
     register_vendor_details,

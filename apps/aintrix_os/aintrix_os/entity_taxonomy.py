@@ -2,7 +2,6 @@
 
 import csv
 import io
-import re
 
 import frappe
 from frappe import _

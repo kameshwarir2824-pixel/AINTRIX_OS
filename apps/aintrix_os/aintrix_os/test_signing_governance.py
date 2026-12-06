@@ -10,16 +10,13 @@ Verifies:
 
 from hashlib import sha256
 import hmac
-import json
 import time
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, getdate, today
+from frappe.utils import add_days, today
 
 from aintrix_os.signing_governance import (
-    MANDATORY_AUDIT_TRAIL_FIELDS,
-    SUPPORTED_SIGNING_MODALITIES,
     assemble_signing_audit_evidence,
     cancel_signing_request,
     dispatch_to_signing_provider,

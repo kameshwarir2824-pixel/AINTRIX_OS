@@ -19,19 +19,17 @@ Governs V2 Architecture Page 33 (External Counterparty Portal Experience):
 - V2-P33-B23-A02 to A04: Stamping, registration or legal review; provider fees and legal requirements remain external.
 """
 
-from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import secrets
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_to_date, getdate, now, now_datetime, today
+from frappe.utils import add_to_date, now, now_datetime
 
 from aintrix_os.aintrix_os.doctype.aintrix_mock_signature.aintrix_mock_signature import (
-    request_name as get_request_name,
     transition,
 )
 

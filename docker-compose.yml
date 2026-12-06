@@ -1,0 +1,201 @@
+name: aintrix-os
+
+x-app: &app
+  image: aintrix-os/erpnext:v16.19.1
+  build:
+    context: .
+    dockerfile: infra/docker/Dockerfile
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+  environment:
+    - FRAPPE_SITE_NAME_HEADER=${AINTRIX_SITE_NAME:-aintrix.localhost}
+    - SHELL=/bin/bash
+  networks:
+    - aintrix-internal
+
+x-runtime: &runtime
+  <<: *app
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+
+services:
+  # --------------------------------------------------------------------------
+  # Configurator: Performs one-time setup of database and redis endpoints
+  # --------------------------------------------------------------------------
+  configurator:
+    <<: *app
+    restart: "no"
+    entrypoint: [bash, -ec]
+    command:
+      - |
+        printf '%s\n' frappe erpnext aintrix_os > sites/apps.txt
+        bench set-config -g db_host ${DB_HOST:-db}
+        bench set-config -gp db_port ${DB_PORT:-3306}
+        bench set-config -g redis_cache ${REDIS_CACHE:-redis://redis-cache:6379}
+        bench set-config -g redis_queue ${REDIS_QUEUE:-redis://redis-queue:6379}
+        bench set-config -g redis_socketio ${REDIS_SOCKETIO:-redis://redis-queue:6379}
+        bench set-config -gp socketio_port ${SOCKETIO_PORT:-9000}
+        bench set-config -g chromium_path ${CHROMIUM_PATH:-/usr/lib/chromium/chromium-headless-shell}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+      redis-queue:
+        condition: service_healthy
+
+  # --------------------------------------------------------------------------
+  # Backend: WSGI / Gunicorn Python Application Server
+  # --------------------------------------------------------------------------
+  backend:
+    <<: *runtime
+    command: [bench, serve, --port, "8000"]
+    healthcheck:
+      test: [CMD, curl, "-fsS", "http://127.0.0.1:8000/api/method/ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  # --------------------------------------------------------------------------
+  # Frontend: Production Nginx Reverse Proxy with SSL Termination & Cache
+  # --------------------------------------------------------------------------
+  frontend:
+    image: nginx:alpine-slim
+    restart: unless-stopped
+    ports:
+      - "${AINTRIX_HTTP_PORT:-80}:80"
+      - "${AINTRIX_HTTPS_PORT:-443}:443"
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites:ro
+      - ./deploy/nginx/aintrix.conf:/etc/nginx/conf.d/default.conf:ro
+      - ssl-certs:/etc/letsencrypt:ro
+      - certbot-challenge:/var/www/certbot:ro
+    depends_on:
+      backend:
+        condition: service_started
+      websocket:
+        condition: service_started
+    networks:
+      - aintrix-internal
+    healthcheck:
+      test: [CMD, wget, "-qO-", "http://127.0.0.1/api/method/ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # --------------------------------------------------------------------------
+  # WebSocket: Real-time Desk Notifications & Events (Node.js)
+  # --------------------------------------------------------------------------
+  websocket:
+    <<: *runtime
+    command: [node, /home/frappe/frappe-bench/apps/frappe/socketio.js]
+
+  # --------------------------------------------------------------------------
+  # Background Workers & Scheduler
+  # --------------------------------------------------------------------------
+  queue-short:
+    <<: *runtime
+    command: [bench, worker, --queue, "short,default"]
+
+  queue-default:
+    <<: *runtime
+    command: [bench, worker, --queue, default]
+
+  queue-long:
+    <<: *runtime
+    command: [bench, worker, --queue, long]
+
+  scheduler:
+    <<: *runtime
+    command: [bench, schedule]
+
+  # --------------------------------------------------------------------------
+  # Database: MariaDB 11.8 with persistent storage and tuned settings
+  # --------------------------------------------------------------------------
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+      - --max_allowed_packet=128M
+      - --innodb_buffer_pool_size=1G
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret_change_me}
+      MARIADB_DATABASE: ${DB_NAME:-aintrix_db}
+      MARIADB_USER: ${DB_USER:-aintrix_user}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-db_secret_change_me}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./deploy/mariadb/my.cnf:/etc/mysql/conf.d/aintrix.cnf:ro
+    networks:
+      - aintrix-internal
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --------------------------------------------------------------------------
+  # Caching & Queue Brokers: Redis Alpine instances
+  # --------------------------------------------------------------------------
+  redis-cache:
+    image: redis:8.6-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-cache-data:/data
+    networks:
+      - aintrix-internal
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis-queue:
+    image: redis:8.6-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-queue-data:/data
+    networks:
+      - aintrix-internal
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # --------------------------------------------------------------------------
+  # Certbot: Automated Let's Encrypt Certificate Renewal
+  # --------------------------------------------------------------------------
+  certbot:
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - ssl-certs:/etc/letsencrypt
+      - certbot-challenge:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - aintrix-internal
+
+networks:
+  aintrix-internal:
+    driver: bridge
+
+volumes:
+  sites:
+  logs:
+  db-data:
+  redis-cache-data:
+  redis-queue-data:
+  ssl-certs:
+  certbot-challenge:

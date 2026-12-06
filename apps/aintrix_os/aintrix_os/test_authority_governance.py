@@ -10,7 +10,6 @@ Verifies:
 - SRS §28 Case 25: Developer maintenance actions are logged (SRS-CLAUSE-0663-A01/A02).
 """
 
-import json
 import frappe
 from frappe.tests import IntegrationTestCase
 
@@ -23,7 +22,6 @@ from aintrix_os.authority_governance import (
     evaluate_dual_approval_requirement,
     filter_sensitive_data_for_role,
     get_group_authority_overview,
-    is_group_authority,
     log_developer_maintenance_action,
     process_governed_transaction_approval,
     validate_cross_venture_access,

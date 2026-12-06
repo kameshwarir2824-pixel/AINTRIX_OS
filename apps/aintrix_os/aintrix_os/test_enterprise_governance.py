@@ -9,12 +9,10 @@ Validates all 104 requirements across:
 - Enterprise Dashboards, Hero Figures, SHA-256 Provenance & Formula-safe CSV Exports.
 """
 
-from decimal import Decimal
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, getdate, today
+from frappe.utils import add_days, today
 
 from aintrix_os.enterprise_governance import (
     COMPLIANCE_CATEGORIES,

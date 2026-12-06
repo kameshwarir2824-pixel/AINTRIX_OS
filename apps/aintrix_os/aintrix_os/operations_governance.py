@@ -16,26 +16,22 @@ Implements all 81 Phase 12 requirements across:
 
 from collections import defaultdict
 import csv
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal
-import hashlib
 import io
-import json
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
 
 import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, now, today
 
-from aintrix_os.authority_governance import is_group_authority
 from aintrix_os.command_centre import (
-    VALIDATION_STATES,
     build_hero_figure,
     build_provenance_badge,
     resolve_company_scope,
     sanitize_csv_cell,
 )
-from aintrix_os.lab_reporting import company_scope, reporting_dates
+from aintrix_os.lab_reporting import company_scope
 
 # 6 Canonical Task States (SRS-CLAUSE-0306 through 0311)
 TASK_STATES = [

@@ -19,19 +19,16 @@ Governs Phase 10 Command Centre requirements (SRS §4 p.3–5, §28 Cases 5 & 24
 """
 
 import csv
-from datetime import date, datetime
 import hashlib
 import io
-import json
-from math import isfinite
 from typing import Any, Dict, List, Optional, Tuple
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, getdate, now, now_datetime, today
+from frappe.utils import add_days, flt, now_datetime, today
 
 from aintrix_os.authority_governance import is_group_authority
-from aintrix_os.lab_reporting import company_scope, reporting_dates
+from aintrix_os.lab_reporting import company_scope
 
 LAB_SITE = "aintrix-phase2-workflow.localhost"
 

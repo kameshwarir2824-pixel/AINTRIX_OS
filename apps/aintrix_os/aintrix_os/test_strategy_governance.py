@@ -10,12 +10,10 @@ Validates all 45 Phase 11 requirements across:
 - Negative authorization: Guest & restricted user denial
 """
 
-from decimal import Decimal
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, flt, today
+from frappe.utils import add_days, today
 
 from aintrix_os.lab_reporting import environment_identity
 from aintrix_os.strategy_governance import (

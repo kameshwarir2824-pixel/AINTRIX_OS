@@ -1,16 +1,11 @@
 """Unit and integration test suite for Phase 5 Finance & Accounting Governance."""
 
-from datetime import date
-from decimal import Decimal
-import io
-import json
 
 import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import flt
 
 from aintrix_os.finance_governance import (
-    APPROVED_TRANSACTION_CATEGORIES,
     DASHBOARD_METRIC_KEYS,
     create_adjustment_entry,
     create_reversal_entry,
