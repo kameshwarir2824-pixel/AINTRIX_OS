@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Palette comes from frontend/styles/tokens.css: cream #f4eee5, ink #1a1a1a, copper #d8965d, border #d1c9bf; dark #0d0d0d, border #333.
+   Status colours are not in the tokens; chosen to pass WCAG 2.1 AA on both themes. */
+:root, [data-theme="light"] {
+  --bg:#f4eee5; --surface:#fbf8f3; --text:#1a1a1a; --muted:#666666; --line:#d1c9bf; --hover:#e9e1d4;
+  --accent:#d8965d; --onaccent:#1a1a1a;
+  --ok:#1d6b3b; --okbg:#dfeadb; --warn:#7f5200; --warnbg:#f5e5c2; --bad:#a3271a; --badbg:#f5d9d3; --info:#1f4e8c; --infobg:#dbe5f3;
+  --c1:#b0662a; --c2:#8f8577;
+}
+[data-theme="dark"] {
+  --bg:#0d0d0d; --surface:#171717; --text:#ffffff; --muted:#d1c9bf; --line:#333333; --hover:#262626;
+  --accent:#d8965d; --onaccent:#1a1a1a;
+  --ok:#6fd195; --okbg:#143222; --warn:#f0c26b; --warnbg:#3a2c0e; --bad:#ff9a8c; --badbg:#3d1813; --info:#9dc0f5; --infobg:#16263f;
+  --c1:#d8965d; --c2:#7d746a;
+}
+@layer base {
+  body { @apply bg-page text-ink font-sans text-[13px] antialiased; margin:0; }
+  button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+@layer components {
+  .card { @apply bg-surface border border-line rounded-[10px]; }
+  .pill { @apply inline-block rounded-full px-2.5 py-[3px] text-xs font-medium whitespace-nowrap; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg border border-ink px-4 min-h-[44px] font-semibold; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

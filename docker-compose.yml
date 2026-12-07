@@ -74,6 +74,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites:ro
       - ./deploy/nginx/aintrix.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/console/dist:/usr/share/aintrix-console:ro
       - ssl-certs:/etc/letsencrypt:ro
       - certbot-challenge:/var/www/certbot:ro
     depends_on:
